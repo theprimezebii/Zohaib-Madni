@@ -22,7 +22,7 @@ export default function SectionOG() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#00ff66" }}>
           <span>ZOLF // NEXUS · PROJECT ARCHIVE</span>
-          <span>zohaibmadni.vercel.app</span>
+          <span>zohaibmadni.pages.dev</span>
         </div>
         <div style={{ fontSize: 60, fontWeight: 700 }}>Zohaib Madni</div>
         <div style={{ fontSize: 26, color: "#38bdf8" }}>Systems, Security Tools & Builds</div>
