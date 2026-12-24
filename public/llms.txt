@@ -1,0 +1,16 @@
+# Zohaib Madni (zolf-nexus)
+
+> Personal cybersecurity portfolio, projects, and CTF write-ups by Zohaib Madni (theprimezebii / Zolf).
+
+## Write-ups & Blog
+- All Write-ups: https://zohaibmadni.pages.dev/blog
+- SQ10 Scaling of Mt. Ransummit: https://zohaibmadni.pages.dev/blog/sq10-scaling-of-mt-ransummit
+- SQ2 Box Office: https://zohaibmadni.pages.dev/blog/sq2-box-office
+- SQ1 The Unwinnable Game: https://zohaibmadni.pages.dev/blog/sq1-the-unwinnable-game
+- Day 24 The Queue at Reception (pingmynetwork): https://zohaibmadni.pages.dev/blog/day-24-the-queue-at-reception-pingmynetwork
+
+## Projects
+- GuardLoop (AI Red Team Agent): https://zohaibmadni.pages.dev/projects/guardloop
+- CyberSaathi: https://zohaibmadni.pages.dev/projects/cybersaathi
+- EZO Platform: https://zohaibmadni.pages.dev/projects/ezo-platform
+- Digest: https://zohaibmadni.pages.dev/projects/digest

@@ -15,6 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  verification: {
+    google: "z5LGhr-sHT9LZjV8zUHUjn0Clq283hTHVpDpku8JgyE",
+  },
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
     default: "Zohaib's Portfolio",
