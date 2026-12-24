@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
   const rawTitle = (searchParams.get("title") || "Zohaib Madni").slice(0, 90);
   const tag = (searchParams.get("tag") || "ZOLF // NEXUS").slice(0, 32);
   const subtitle = (
-    searchParams.get("subtitle") || "Software Engineering · Cybersecurity · AI Systems"
+    searchParams.get("subtitle") || "Offensive Security · SOC Workflows · MAPTA · Next.js"
   ).slice(0, 110);
 
   return new ImageResponse(
@@ -19,28 +19,24 @@ export async function GET(req: NextRequest) {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "56px 64px",
-          background: "linear-gradient(135deg, #070b10 0%, #0d1520 62%, #091d1a 100%)",
-          color: "#e6edf3",
+          justifyContent: "center",
+          padding: "72px 84px",
+          background:
+            "radial-gradient(circle at 85% 20%, rgba(0,255,102,0.18), transparent 45%), linear-gradient(135deg, #050811 0%, #0b1320 65%, #07191d 100%)",
+          color: "#f1f5f9",
           fontFamily: "system-ui, sans-serif",
+          borderTop: "8px solid #ff4d00",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#00ff66" }}>
-          <span>{tag}</span>
-          <span>zohaibmadni.vercel.app</span>
+        <div style={{ fontSize: 22, letterSpacing: "0.22em", color: "#00ff66", marginBottom: 18 }}>
+          {tag}
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 58, fontWeight: 700, lineHeight: 1.12, letterSpacing: "-0.02em" }}>
-            {rawTitle}
-          </div>
-          <div style={{ fontSize: 26, color: "#9fb0c3" }}>{subtitle}</div>
+        <div style={{ fontSize: 70, fontWeight: 800, lineHeight: 1.06, letterSpacing: "-0.03em" }}>
+          {rawTitle}
         </div>
-
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#38bdf8" }}>
-          <span>ZOLF // NEXUS</span>
-          <span>Next.js 16 · App Router</span>
+        <div style={{ fontSize: 28, color: "#94a3b8", marginTop: 20 }}>{subtitle}</div>
+        <div style={{ fontSize: 24, color: "#38bdf8", marginTop: 36 }}>
+          zohaibmadni.vercel.app
         </div>
       </div>
     ),

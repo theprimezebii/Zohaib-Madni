@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   openGraph: {
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, type: "image/png" }],
     type: "website",
     locale: "en_US",
     url: SITE_CONFIG.url,
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
     siteName: "Zohaib's Portfolio",
   },
   twitter: {
+      images: ["/opengraph-image"],
     card: "summary_large_image",
     title: "Zohaib's Portfolio",
     description: SITE_CONFIG.description,
