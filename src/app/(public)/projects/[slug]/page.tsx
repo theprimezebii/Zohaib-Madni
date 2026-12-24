@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, GitBranch, Layers, ShieldCheck } from "lucide-react";
@@ -45,6 +45,7 @@ export async function generateMetadata({
     title,
     description,
     openGraph: {
+      images: [{ url: /api/og?tag=PROJECT&title=, width: 1200, height: 630 }],
       title,
       description,
       type: "website",
