@@ -15,6 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "./",
+  },
   verification: {
     google: "z5LGhr-sHT9LZjV8zUHUjn0Clq283hTHVpDpku8JgyE",
   },
