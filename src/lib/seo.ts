@@ -2,7 +2,7 @@ export function getSiteUrl(): string {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.SITE_URL ||
-    "https://zolf-nexus.vercel.app";
+    "https://zohaibmadni.pages.dev";
   return raw.replace(/\/+$/, "");
 }
 
