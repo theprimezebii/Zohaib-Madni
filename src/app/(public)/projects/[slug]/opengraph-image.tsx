@@ -25,7 +25,7 @@ export default async function ProjectOG({ params }: { params: Promise<{ slug: st
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#38bdf8" }}>
           <span>ZOLF // NEXUS · PROJECT</span>
-          <span>zohaibmadni.vercel.app</span>
+          <span>zohaibmadni.pages.dev</span>
         </div>
         <div style={{ fontSize: 56, fontWeight: 700, textTransform: "capitalize" }}>{title}</div>
         <div style={{ fontSize: 22, color: "#00ff66" }}>Architecture · Implementation · Telemetry</div>
