@@ -1,9 +1,11 @@
-export const SITE_CONFIG = {
+﻿export const SITE_CONFIG = {
   name: "ZOLF // NEXUS",
-  title: "ZOLF // NEXUS — Zohaib Madni",
+  title: "ZOLF // NEXUS â€” Zohaib Madni",
   description:
     "Offensive security tooling, SOC workflows, MAPTA agents, and full-stack Next.js systems.",
-  url: "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),,
   author: "Zohaib Madni",
   handle: "ZOLF",
   nav: [
@@ -84,3 +86,4 @@ export const SOCIAL_CHANNELS = [
     href: "https://pingmynetwork.com/profile/Z0lf",
   },
 ];
+
