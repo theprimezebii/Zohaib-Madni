@@ -1,3 +1,4 @@
+import { getSession } from "@/lib/auth/session";
 ﻿import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connect";
 import { Category } from "@/lib/models/Category";
@@ -47,6 +48,9 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   await connectDB();
   const body = await req.json().catch(() => ({}));
   const scope = String(body.scope || "gallery").toLowerCase();
@@ -80,6 +84,9 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   await connectDB();
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");

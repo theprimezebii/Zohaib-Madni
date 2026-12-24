@@ -121,6 +121,25 @@ function renderInline(text: string): ReactNode[] {
   });
 }
 
+
+function parseTableRow(raw: string): string[] {
+  return raw
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
+}
+
+function parseAlignRow(raw: string): ("left" | "center" | "right")[] {
+  return parseTableRow(raw).map((cell) => {
+    const t = cell.trim();
+    if (t.startsWith(":") && t.endsWith(":")) return "center";
+    if (t.endsWith(":")) return "right";
+    return "left";
+  });
+}
+
 export function BlogContentRenderer({ content }: { content: string }) {
   const lines = content.split(/\r?\n/);
   const blocks: ReactNode[] = [];
@@ -128,6 +147,64 @@ export function BlogContentRenderer({ content }: { content: string }) {
 
   while (i < lines.length) {
     const line = lines[i];
+
+    // Markdown pipe table
+    if (
+      line.trim().includes("|") &&
+      i + 1 < lines.length &&
+      /^\|?\s*:?-+:?(\s*\|\s*:?-+:?)+\s*\|?$/.test(lines[i + 1].trim())
+    ) {
+      const headers = parseTableRow(line);
+      const aligns = parseAlignRow(lines[i + 1]);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length) {
+        const rowLine = lines[i].trim();
+        if (!rowLine || !rowLine.includes("|")) break;
+        const cells = parseTableRow(rowLine);
+        while (cells.length < headers.length) cells.push("");
+        rows.push(cells.slice(0, headers.length));
+        i += 1;
+      }
+      blocks.push(
+        <div
+          key={`tbl-${i}`}
+          className="my-5 overflow-x-auto border-2 border-[#0f172a] bg-white shadow-[4px_4px_0_#0f172a] dark:border-slate-700 dark:bg-[#0b1120]"
+        >
+          <table className="w-full min-w-[480px] border-collapse text-left font-mono text-xs">
+            <thead className="border-b-2 border-[#0f172a] bg-[#0f172a] text-[10px] uppercase tracking-widest text-white dark:border-slate-700">
+              <tr>
+                {headers.map((h, hi) => (
+                  <th
+                    key={hi}
+                    style={{ textAlign: aligns[hi] || "left" }}
+                    className="px-4 py-3 font-bold"
+                  >
+                    {renderInline(h)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              {rows.map((row, ri) => (
+                <tr key={ri} className="hover:bg-slate-50 dark:hover:bg-slate-900/60">
+                  {row.map((cell, ci) => (
+                    <td
+                      key={ci}
+                      style={{ textAlign: aligns[ci] || "left" }}
+                      className="px-4 py-3 font-sans text-xs text-slate-800 dark:text-slate-200"
+                    >
+                      {renderInline(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
 
     // Fenced code block
     if (line.trim().startsWith("```")) {

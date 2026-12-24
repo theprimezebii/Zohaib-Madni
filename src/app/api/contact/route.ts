@@ -1,3 +1,4 @@
+import { getSession } from "@/lib/auth/session";
 ﻿import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connect";
 import { Message } from "@/lib/models/Message";
@@ -13,6 +14,9 @@ const ALLOWED_TOPICS = new Set([
 ]);
 
 export async function GET() {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   try {
     await connectDB();
     const docs = await Message.find({}).sort({ createdAt: -1 }).lean();

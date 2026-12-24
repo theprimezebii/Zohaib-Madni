@@ -101,6 +101,60 @@ export async function generateMetadata({
   };
 }
 
+function extractSqNumber(title?: string): number | null {
+  if (!title) return null;
+  const m = title.match(/\bSQ(\d+)\b/i);
+  return m ? Number(m[1]) : null;
+}
+
+function getFolderOrderForPath(
+  post: { folderOrders?: Record<string, number> | Map<string, number> | null },
+  folderKey: string
+): number | null {
+  if (!folderKey || !post.folderOrders) return null;
+  const target = folderKey.toLowerCase();
+  if (post.folderOrders instanceof Map) {
+    for (const [k, v] of post.folderOrders.entries()) {
+      if (String(k).toLowerCase() === target && typeof v === "number" && Number.isFinite(v)) {
+        return v;
+      }
+    }
+    return null;
+  }
+  for (const [k, v] of Object.entries(post.folderOrders)) {
+    if (String(k).toLowerCase() === target && typeof v === "number" && Number.isFinite(v)) {
+      return v;
+    }
+  }
+  return null;
+}
+
+function sortFolderBriefings<
+  T extends {
+    title?: string;
+    folderOrders?: Record<string, number> | Map<string, number> | null;
+    publishedAt?: string | Date | null;
+    createdAt?: string | Date | null;
+  }
+>(items: T[], folderKey = ""): T[] {
+  return [...items].sort((a, b) => {
+    const ordA = getFolderOrderForPath(a, folderKey);
+    const ordB = getFolderOrderForPath(b, folderKey);
+    if (ordA != null && ordB != null && ordA !== ordB) return ordB - ordA;
+    if (ordA != null && ordB == null) return -1;
+    if (ordA == null && ordB != null) return 1;
+
+    const sqA = extractSqNumber(a.title);
+    const sqB = extractSqNumber(b.title);
+    if (sqA != null && sqB != null && sqA !== sqB) return sqB - sqA;
+
+    const tA = new Date(a.publishedAt ?? a.createdAt ?? 0).getTime();
+    const tB = new Date(b.publishedAt ?? b.createdAt ?? 0).getTime();
+    if (tA !== tB) return tB - tA;
+
+    return String(a.title ?? "").localeCompare(String(b.title ?? ""));
+  });
+}
 export default async function BlogCatchAllPage({
   params,
 }: {
@@ -271,9 +325,10 @@ export default async function BlogCatchAllPage({
     .sort({ publishedAt: -1, createdAt: -1 })
     .lean();
 
-  const directPosts = allPosts.filter(
+  const rawDirectPosts = allPosts.filter(
     (p) => normalizeFolderToSlugPath(p.folderPath) === currentPath
   );
+  const directPosts = sortFolderBriefings(rawDirectPosts, currentPath);
 
   const childFolderMap = new Map<
     string,
@@ -307,7 +362,31 @@ export default async function BlogCatchAllPage({
     }
   }
 
-  const childFolders = Array.from(childFolderMap.values());
+  
+function sortChildFolders<T extends { label: string; slug: string }>(folders: T[]): T[] {
+  const preferred = new Map<string, number>([
+    ["side-quests", 1],
+    ["advent-of-cyber-2026", 2],
+    ["tryhackme", 3],
+    ["hack-the-box", 4],
+  ]);
+
+  return [...folders].sort((a, b) => {
+    const rankA = preferred.get(a.slug.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
+    const rankB = preferred.get(b.slug.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
+    if (rankA !== rankB) return rankA - rankB;
+
+    const numA = a.label.match(/(\d+)/);
+    const numB = b.label.match(/(\d+)/);
+    if (numA && numB && numA[1] !== numB[1]) {
+      return Number(numA[1]) - Number(numB[1]);
+    }
+
+    return a.label.localeCompare(b.label);
+  });
+}
+
+  const childFolders = sortChildFolders(Array.from(childFolderMap.values()));
   if (directPosts.length === 0 && childFolders.length === 0) {
     notFound();
   }

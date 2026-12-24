@@ -17,6 +17,7 @@ export const projectSchema = z.object({
   slug: z.string().min(2).max(120),
   category: z.string().min(2).max(60),
   folderPath: z.string().trim().optional().default(""),
+  folderOrders: z.record(z.string(), z.number().int()).optional().default({}),
   summary: z.string().min(5).max(300),
   description: z.string().optional().default(""),
   techStack: z.array(z.string()).default([]),

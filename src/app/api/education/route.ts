@@ -1,3 +1,4 @@
+import { getSession } from "@/lib/auth/session";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connect";
 import { Education } from "@/lib/models/Education";
@@ -14,6 +15,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   try {
     await connectDB();
     const body = await req.json();

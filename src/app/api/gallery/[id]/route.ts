@@ -1,3 +1,4 @@
+import { getSession } from "@/lib/auth/session";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connect";
 import { GalleryItem } from "@/lib/models/GalleryItem";
@@ -46,6 +47,9 @@ export async function PATCH(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   return updateGalleryItem(req, context);
 }
 
@@ -53,6 +57,9 @@ export async function PUT(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   return updateGalleryItem(req, context);
 }
 
@@ -60,6 +67,9 @@ export async function DELETE(
   _req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   try {
     await connectDB();
     const { id } = await context.params;

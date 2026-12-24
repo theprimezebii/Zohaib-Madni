@@ -19,6 +19,7 @@ interface BlogItem {
   coverImage?: string;
   category: string;
   folderPath?: string;
+  folderOrders?: Record<string, number>;
   tags: string[];
   readTime: string;
   published: boolean;
@@ -28,6 +29,37 @@ interface BlogItem {
 function estimateReadTime(text: string): string {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.ceil(words / 200))} min read`;
+}
+
+
+function getFolderOrderKey(folderPath?: string): string {
+  return String(folderPath || "")
+    .split("/")
+    .map((s) => s.trim().toLowerCase().replace(/\s+/g, "-"))
+    .filter(Boolean)
+    .join("/");
+}
+
+function getPostFolderOrder(item: { folderOrders?: Record<string, number> | Map<string, number> | null }, key: string): number | null {
+  if (!key || !item.folderOrders) return null;
+  if (item.folderOrders instanceof Map) {
+    const val = item.folderOrders.get(key);
+    return typeof val === "number" && Number.isFinite(val) ? val : null;
+  }
+  const val = item.folderOrders[key];
+  return typeof val === "number" && Number.isFinite(val) ? val : null;
+}
+
+function getNextFolderOrder(items: Array<{ _id?: string; folderOrders?: Record<string, number> | Map<string, number> | null }>, key: string): number {
+  if (!key) return 1;
+  const used = new Set<number>();
+  for (const it of items) {
+    const n = getPostFolderOrder(it, key);
+    if (n != null && n >= 1) used.add(Math.trunc(n));
+  }
+  let candidate = 1;
+  while (used.has(candidate)) candidate += 1;
+  return candidate;
 }
 
 export default function AdminBlogsPage() {
@@ -40,6 +72,7 @@ export default function AdminBlogsPage() {
   const [slug, setSlug] = useState("");
   const [category, setCategory] = useState("WRITEUPS");
   const [folderPath, setFolderPath] = useState("");
+  const [folderOrders, setFolderOrders] = useState<Record<string, number>>({});
   const [coverImage, setCoverImage] = useState("");
   const [publishedAt, setPublishedAt] = useState(() => new Date().toISOString().slice(0, 10));
   const [excerpt, setExcerpt] = useState("");
@@ -75,6 +108,7 @@ export default function AdminBlogsPage() {
     setSlug("");
     setCategory(categories[0]?.name || "WRITEUPS");
     setFolderPath("");
+    setFolderOrders({});
     setCoverImage("");
     setPublishedAt(new Date().toISOString().slice(0, 10));
     setExcerpt("");
@@ -89,6 +123,7 @@ export default function AdminBlogsPage() {
     setSlug(item.slug || "");
     setCategory(item.category || "WRITEUPS");
     setFolderPath(item.folderPath || "");
+    setFolderOrders(item.folderOrders && typeof item.folderOrders === "object" ? item.folderOrders : {});
     setCoverImage(item.coverImage || "");
     setPublishedAt(
       item.publishedAt
@@ -106,6 +141,10 @@ export default function AdminBlogsPage() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (duplicateFolderOrderConflict) {
+      setError(`Order #${activeFolderOrder} is already taken in this folder by "${duplicateFolderOrderConflict.title}".`);
+      return;
+    }
     setError(null);
     setNotice(null);
 
@@ -147,6 +186,7 @@ export default function AdminBlogsPage() {
         slug: cleanSlug,
         category: category.trim().toUpperCase(),
         folderPath: folderPath.trim(),
+        folderOrders,
         coverImage: coverCheck.value,
         excerpt: cleanExcerpt,
         content: cleanContent,
@@ -209,6 +249,12 @@ export default function AdminBlogsPage() {
       toast("Could not delete blog post.", "error");
     }
   }
+
+  const activeFolderKey = getFolderOrderKey(folderPath);
+  const activeFolderOrder = activeFolderKey ? getPostFolderOrder({ folderOrders }, activeFolderKey) : null;
+  const duplicateFolderOrderConflict = activeFolderKey && activeFolderOrder != null
+    ? items.find((it) => it._id !== editingId && getPostFolderOrder(it, activeFolderKey) === activeFolderOrder)
+    : null;
 
   return (
     <div className="space-y-6">
@@ -320,6 +366,35 @@ export default function AdminBlogsPage() {
               </option>
             ))}
           </select>
+        </div>
+        <div>
+          <label className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            Order in Selected Folder (optional)
+          </label>
+          <input
+            type="number"
+            disabled={!folderPath.trim()}
+            value={(() => {
+              const k = folderPath.trim().toLowerCase().split("/").map((s) => s.trim().replace(/\s+/g, "-")).filter(Boolean).join("/");
+              return k && (folderOrders ?? {})[k] != null ? String((folderOrders ?? {})[k]) : "";
+            })()}
+            onChange={(e) => {
+              const k = folderPath.trim().toLowerCase().split("/").map((s) => s.trim().replace(/\s+/g, "-")).filter(Boolean).join("/");
+              if (!k) return;
+              const raw = e.target.value.trim();
+              setFolderOrders((prev: Record<string, number>) => {
+                const next = { ...(prev ?? {}) };
+                if (raw === "") {
+                  delete next[k];
+                } else {
+                  next[k] = Number(raw);
+                }
+                return next;
+              });
+            }}
+            placeholder={folderPath.trim() ? "1, 2, 3..." : "Select a folder first"}
+            className="w-full border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs text-[#0f172a] outline-none focus:border-[#ff4d00] disabled:opacity-50 dark:border-slate-700 dark:bg-[#0b1120] dark:text-white"
+          />
         </div>
 
         <div>

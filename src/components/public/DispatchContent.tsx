@@ -233,8 +233,12 @@ function parseMarkdown(raw: string): Block[] {
       const headers = parseRow(trimmed);
       i += 2; // skip header + separator
       const rows: string[][] = [];
-      while (i < lines.length && lines[i].trim().includes("|")) {
-        rows.push(parseRow(lines[i]));
+      while (i < lines.length) {
+        const rowLine = lines[i].trim();
+        if (!rowLine || !rowLine.includes("|")) break;
+        const cells = parseRow(rowLine);
+        while (cells.length < headers.length) cells.push("");
+        rows.push(cells.slice(0, headers.length));
         i++;
       }
       blocks.push({ type: "table", headers, rows });

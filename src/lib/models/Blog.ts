@@ -8,6 +8,7 @@ export interface IBlog {
   coverImage: string;
   category: string;
   folderPath: string;
+  folderOrders?: Record<string, number>;
   tags: string[];
   readTime: string;
   published: boolean;
@@ -25,6 +26,7 @@ const BlogSchema = new Schema<IBlog>(
     coverImage: { type: String, default: "" },
     category: { type: String, default: "CYBERSECURITY", trim: true, uppercase: true },
     folderPath: { type: String, default: "", trim: true },
+    folderOrders: { type: Map, of: Number, default: {} },
     tags: { type: [String], default: [] },
     readTime: { type: String, default: "5 min read" },
     published: { type: Boolean, default: false },

@@ -3,9 +3,12 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { connectDB } from "@/lib/db/connect";
 import { User } from "@/lib/models/User";
-import { verifySession, SESSION_COOKIE } from "@/lib/auth/session";
+import { getSession, verifySession, SESSION_COOKIE } from "@/lib/auth/session";
 
 export async function POST(req: Request) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get(SESSION_COOKIE)?.value;
