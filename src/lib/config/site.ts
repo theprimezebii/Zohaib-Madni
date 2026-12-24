@@ -5,7 +5,7 @@
     "Offensive security tooling, SOC workflows, MAPTA agents, and full-stack Next.js systems.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),,
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
   author: "Zohaib Madni",
   handle: "ZOLF",
   nav: [
@@ -86,4 +86,5 @@ export const SOCIAL_CHANNELS = [
     href: "https://pingmynetwork.com/profile/Z0lf",
   },
 ];
+
 
