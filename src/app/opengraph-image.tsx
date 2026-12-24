@@ -1,6 +1,6 @@
 ﻿import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const alt = "Zohaib Madni — ZOLF // NEXUS";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -47,3 +47,4 @@ export default function OpenGraphImage() {
     { ...size }
   );
 }
+
