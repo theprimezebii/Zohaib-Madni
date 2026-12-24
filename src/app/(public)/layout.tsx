@@ -1,0 +1,58 @@
+import { PublicPageTracker } from "@/components/public/PublicPageTracker";
+import { NexusAssistant } from "@/components/public/NexusAssistant";
+import { VisitorCertificate } from "@/components/public/VisitorCertificate";
+import { BlueprintCursor } from "@/components/public/BlueprintCursor";
+import { connectDB } from "@/lib/db/connect";
+import { Profile } from "@/lib/models/Profile";
+import { Navbar } from "@/components/shared/Navbar";
+import { Footer } from "@/components/shared/Footer";
+import { SignalCanvas } from "@/components/public/SignalCanvas";
+
+export const dynamic = "force-dynamic";
+
+export default async function PublicLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  await connectDB();
+  const profile = await Profile.findOne({ key: "primary" }).lean();
+
+  const brandTitle = profile?.brandTitle || undefined;
+  const navLinks = Array.isArray(profile?.navLinks)
+    ? profile.navLinks.map((n: { code?: string; label?: string; href?: string }) => ({
+        code: n.code || "00",
+        label: n.label || "",
+        href: n.href || "/",
+      }))
+    : undefined;
+
+  const socialChannels = Array.isArray(profile?.socialChannels)
+    ? profile.socialChannels.map(
+        (c: { code?: string; label?: string; sub?: string; href?: string }) => ({
+          code: c.code || "CH-01",
+          label: c.label || "",
+          sub: c.sub || "",
+          href: c.href || "",
+        })
+      )
+    : undefined;
+
+  return (
+    <div className="relative flex min-h-screen flex-col text-[#0f172a]">
+      <SignalCanvas />
+      <Navbar brandTitle={brandTitle} navLinks={navLinks} />
+      <BlueprintCursor />
+      <VisitorCertificate />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-24 sm:px-6 sm:pt-28">
+        {children}
+      </main>
+      <NexusAssistant />
+      <Footer
+        brandTitle={brandTitle}
+        navLinks={navLinks}
+        socialChannels={socialChannels}
+      />
+    </div>
+  );
+}
