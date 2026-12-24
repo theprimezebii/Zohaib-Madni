@@ -426,3 +426,10 @@ export default async function BlogCatchAllPage({
     </div>
   );
 }
+
+// Dynamic OG helper for /api/og
+export function buildBlogOgUrl(slugParts?: string[]) {
+  const title = decodeURIComponent((slugParts ?? []).join(" / ")).replace(/[-_]+/g, " ") || "Dispatch";
+  const params = new URLSearchParams({ tag: "LOG", title, subtitle: "Zohaib Madni · Technical Notes" });
+  return `/api/og?${params.toString()}`;
+}
