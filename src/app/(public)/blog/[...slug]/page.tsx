@@ -77,16 +77,20 @@ export async function generateMetadata({
       title,
       description,
       openGraph: {
+        images: [{ url: `/api/og?tag=LOG&title=${encodeURIComponent(title)}`, width: 1200, height: 630 }],
         title,
         description,
         type: "article",
-        ...(cover ? { images: [{ url: cover, alt: post.title }] } : {}),
+        ...(cover ? {
+} : {}),
       },
       twitter: {
+        images: [`/api/og?tag=LOG&title=${encodeURIComponent(title)}`],
         card: cover ? "summary_large_image" : "summary",
         title,
         description,
-        ...(cover ? { images: [cover] } : {}),
+        ...(cover ? {
+} : {}),
       },
     };
   }
