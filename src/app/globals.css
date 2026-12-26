@@ -1,4 +1,4 @@
-@custom-variant dark (&:where(.dark, .dark *));
+﻿@custom-variant dark (&:where(.dark, .dark *));
 @import "tailwindcss";
 
 :root {
@@ -200,3 +200,9 @@ html.dark.has-blueprint-cursor [data-cursor="hud"] {
   border-color: #2563eb !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65) !important;
 }
+@media (max-width: 640px) {
+  html {
+    font-size: 13.5px;
+  }
+}
+

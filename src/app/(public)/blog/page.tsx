@@ -1,4 +1,4 @@
-export const metadata = { title: "Briefings" };
+﻿export const metadata = { title: "Briefings" };
 
 import Link from "next/link";
 import { FolderOpen, FileText, ArrowUpRight, BookOpen } from "lucide-react";
@@ -22,7 +22,7 @@ function slugifySegment(raw: string): string {
 export default async function BlogIndexPage() {
   await connectDB();
   const allPosts = await Blog.find({ published: { $ne: false } })
-    .sort({ publishedAt: -1, createdAt: -1 })
+    .select("-content").sort({ publishedAt: -1, createdAt: -1 })
     .lean();
 
   const rootPosts = allPosts.filter(
@@ -158,5 +158,6 @@ export default async function BlogIndexPage() {
     </div>
   );
 }
+
 
 

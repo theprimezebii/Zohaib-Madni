@@ -1,21 +1,21 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
-  ArrowUpRight,
   Calendar,
   Clock,
   FolderOpen,
   Tag,
   ChevronRight,
-  FileText,
   BookOpen,
 } from "lucide-react";
 import { connectDB } from "@/lib/db/connect";
 import { Blog } from "@/lib/models/Blog";
 import { MotionFade } from "@/components/public/MotionFade";
+import { PageHero, PageDispatch } from "@/components/public/PageShell";
 import { BlogContentRenderer } from "@/components/public/BlogContentRenderer";
+import { BlogFolderBrowserClient } from "@/components/public/BlogFolderBrowserClient";
 
 export const dynamic = "force-dynamic";
 
@@ -81,16 +81,12 @@ export async function generateMetadata({
         title,
         description,
         type: "article",
-        ...(cover ? {
-} : {}),
       },
       twitter: {
         images: [`/api/og?tag=LOG&title=${encodeURIComponent(title)}`],
         card: cover ? "summary_large_image" : "summary",
         title,
         description,
-        ...(cover ? {
-} : {}),
       },
     };
   }
@@ -155,6 +151,30 @@ function sortFolderBriefings<
     return String(a.title ?? "").localeCompare(String(b.title ?? ""));
   });
 }
+
+function sortChildFolders<T extends { label: string; slug: string }>(folders: T[]): T[] {
+  const preferred = new Map<string, number>([
+    ["side-quests", 1],
+    ["advent-of-cyber-2026", 2],
+    ["tryhackme", 3],
+    ["hack-the-box", 4],
+  ]);
+
+  return [...folders].sort((a, b) => {
+    const rankA = preferred.get(a.slug.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
+    const rankB = preferred.get(b.slug.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
+    if (rankA !== rankB) return rankA - rankB;
+
+    const numA = a.label.match(/(\d+)/);
+    const numB = b.label.match(/(\d+)/);
+    if (numA && numB && numA[1] !== numB[1]) {
+      return Number(numA[1]) - Number(numB[1]);
+    }
+
+    return a.label.localeCompare(b.label);
+  });
+}
+
 export default async function BlogCatchAllPage({
   params,
 }: {
@@ -170,7 +190,7 @@ export default async function BlogCatchAllPage({
 
   await connectDB();
 
-  // 1. Check if this URL is an exact blog post
+  // 1. Exact blog post read page — NO PageHero, NO toolbar (unchanged)
   const exactPost = await Blog.findOne({
     slug: lastSeg,
     published: { $ne: false },
@@ -209,7 +229,6 @@ export default async function BlogCatchAllPage({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
 
-          {/* Clickable Breadcrumbs + Back */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               <Link href="/blog" className="hover:text-[#ff4d00]">
@@ -242,7 +261,6 @@ export default async function BlogCatchAllPage({
             </Link>
           </div>
 
-          {/* Dedicated Article Hero built from post data */}
           <MotionFade>
             <header className="overflow-hidden border-2 border-[#0f172a] bg-white shadow-[8px_8px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827]">
               <div className="grid gap-0 lg:grid-cols-12">
@@ -289,14 +307,18 @@ export default async function BlogCatchAllPage({
                 </div>
 
                 {cover && (
-                  <div className="relative min-h-[240px] border-t-2 border-[#0f172a] bg-slate-100 dark:border-slate-700 dark:bg-[#0b1120] lg:col-span-5 lg:border-l-2 lg:border-t-0">
-                    <img
-                      src={cover}
-                      alt={exactPost.title}
-                      className="h-full w-full object-cover"
-                    />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 py-3 font-mono text-[9px] font-bold uppercase tracking-widest text-white">
-                      <span className="inline-flex items-center gap-1">
+                  <div className="flex flex-col justify-between gap-3 border-t-2 border-[#0f172a] bg-[#0b1120] p-4 sm:p-5 lg:col-span-5 lg:border-l-2 lg:border-t-0">
+                    <div className="flex flex-1 items-center justify-center">
+                      <div className="w-full overflow-hidden border border-slate-700/80 bg-[#05080f]">
+                        <img
+                          src={cover}
+                          alt={exactPost.title}
+                          className="block h-auto w-full"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between border-t border-slate-800 pt-2.5 font-mono text-[9px] font-bold uppercase tracking-widest text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-slate-200">
                         <BookOpen className="h-3 w-3 text-[#ff4d00]" />
                         Field Briefing
                       </span>
@@ -308,7 +330,6 @@ export default async function BlogCatchAllPage({
             </header>
           </MotionFade>
 
-          {/* Main Reading Container */}
           <MotionFade delay={0.05}>
             <div className="flex items-center gap-3 pt-1 sm:pt-2"><span className="h-[2px] w-8 bg-[#ff4d00]" /><span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dispatch Content</span><span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" /></div>
             <article className="w-full border-2 border-[#0f172a] bg-white p-5 dark:border-slate-700 dark:bg-[#111827] sm:p-8 lg:p-10">
@@ -320,8 +341,9 @@ export default async function BlogCatchAllPage({
     }
   }
 
-  // 2. Otherwise render this URL as a Folder Page
+  // 2. Folder Page at ANY depth — PageHero + breadcrumb below + persistent IndexToolbar + sort toggle
   const allPosts = await Blog.find({ published: { $ne: false } })
+    .select('-content')
     .sort({ publishedAt: -1, createdAt: -1 })
     .lean();
 
@@ -362,150 +384,78 @@ export default async function BlogCatchAllPage({
     }
   }
 
-  
-function sortChildFolders<T extends { label: string; slug: string }>(folders: T[]): T[] {
-  const preferred = new Map<string, number>([
-    ["side-quests", 1],
-    ["advent-of-cyber-2026", 2],
-    ["tryhackme", 3],
-    ["hack-the-box", 4],
-  ]);
-
-  return [...folders].sort((a, b) => {
-    const rankA = preferred.get(a.slug.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
-    const rankB = preferred.get(b.slug.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
-    if (rankA !== rankB) return rankA - rankB;
-
-    const numA = a.label.match(/(\d+)/);
-    const numB = b.label.match(/(\d+)/);
-    if (numA && numB && numA[1] !== numB[1]) {
-      return Number(numA[1]) - Number(numB[1]);
-    }
-
-    return a.label.localeCompare(b.label);
-  });
-}
-
   const childFolders = sortChildFolders(Array.from(childFolderMap.values()));
   if (directPosts.length === 0 && childFolders.length === 0) {
     notFound();
   }
 
+  const currentFolderTitle = displayLabels[displayLabels.length - 1];
+  const nestedCount = childFolders.reduce((sum, f) => sum + f.count, 0);
+
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-        <Link href="/blog" className="hover:text-[#ff4d00]">
-          Blog
-        </Link>
-        {segments.map((seg, idx) => {
-          const href = `/blog/${segments.slice(0, idx + 1).join("/")}`;
-          const isLast = idx === segments.length - 1;
-          return (
-            <span key={href} className="inline-flex items-center gap-2">
-              <ChevronRight className="h-3 w-3 text-[#ff4d00]" />
-              {isLast ? (
-                <span className="text-[#ff4d00]">{displayLabels[idx]}</span>
-              ) : (
-                <Link href={href} className="hover:text-[#ff4d00]">
-                  {displayLabels[idx]}
-                </Link>
-              )}
+    <div className="space-y-10">
+      <PageHero
+        eyebrow="KNOWLEDGE BASE // BRIEFINGS"
+        statusText="INDEX ACTIVE"
+        title={currentFolderTitle}
+        subtitle={`Directory // ${displayLabels.join(" / ")}`}
+        description="Structured technical archive organized by folders and nested writeup collections. Click any folder to drill into its subcategories and posts."
+        aside={
+          <>
+            <span className="inline-flex items-center gap-2">
+              <FolderOpen className="h-3.5 w-3.5 text-[#ff4d00]" />
+              Folders: Nested Directory Tree
             </span>
-          );
-        })}
-      </div>
+            <span className="inline-flex items-center gap-2">
+              <BookOpen className="h-3.5 w-3.5 text-[#ff4d00]" />
+              Scope: Direct Posts Only Per Level
+            </span>
+          </>
+        }
+        stats={[
+          { label: "DIRECT POSTS", value: String(directPosts.length).padStart(2, "0") },
+          {
+            label: "SUBFOLDERS",
+            value: String(childFolders.length).padStart(2, "0"),
+            accent: true,
+          },
+          { label: "NESTED TOTAL", value: String(nestedCount + directPosts.length).padStart(2, "0") },
+        ]}
+      />
 
-      <h1 className="text-3xl font-black uppercase tracking-tight text-[#0f172a] dark:text-white">
-        {displayLabels[displayLabels.length - 1]}
-      </h1>
+      <MotionFade delay={0.05}>
+        <BlogFolderBrowserClient
+          currentPath={currentPath}
+          breadcrumbs={segments.map((seg, idx) => ({
+            label: displayLabels[idx] || seg.replace(/-/g, " "),
+            href: `/blog/${segments.slice(0, idx + 1).join("/")}`,
+            isLast: idx === segments.length - 1,
+          }))}
+          folders={childFolders}
+          posts={directPosts.map((post) => ({
+            id: String(post._id),
+            slug: post.slug,
+            title: post.title,
+            excerpt: post.excerpt || "",
+            category: post.category || "GENERAL",
+            readTime: post.readTime || "4 min read",
+            coverImage: safeCoverUrl(post.coverImage),
+            tags: Array.isArray(post.tags) ? post.tags.slice(0, 3) : [],
+            folderOrder: getFolderOrderForPath(post, currentPath),
+            sqNumber: extractSqNumber(post.title),
+            publishedAtMs: new Date(
+              post.publishedAt ?? (post as { createdAt?: Date }).createdAt ?? 0
+            ).getTime(),
+          }))}
+        />
+      </MotionFade>
 
-      {childFolders.length > 0 && (
-        <div className="space-y-3">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
-            Subcategories
-          </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {childFolders.map((folder) => (
-              <Link
-                key={folder.slug}
-                href={`/blog/${currentPath}/${folder.slug}`}
-                className="flex items-center justify-between border-2 border-[#0f172a] bg-white p-4 transition hover:border-[#ff4d00] hover:shadow-[4px_4px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827]"
-              >
-                <span className="inline-flex items-center gap-2 font-bold uppercase text-[#0f172a] dark:text-white">
-                  <FolderOpen className="h-4 w-4 text-[#ff4d00]" />
-                  {folder.label}
-                </span>
-                <span className="font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                  {folder.count}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {directPosts.length > 0 && (
-        <div className="space-y-4">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
-            Briefings in this Folder
-          </p>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {directPosts.map((post) => {
-              const cardCover = safeCoverUrl(post.coverImage);
-              const cardTags = Array.isArray(post.tags) ? post.tags.slice(0, 3) : [];
-              return (
-                <Link
-                  key={String(post._id)}
-                  href={`/blog/${currentPath}/${post.slug}`}
-                  className="group flex flex-col overflow-hidden border-2 border-[#0f172a] bg-white transition hover:border-[#ff4d00] hover:shadow-[6px_6px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827]"
-                >
-                  {cardCover && (
-                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b-2 border-[#0f172a] bg-slate-100 dark:border-slate-700 dark:bg-[#0b1120]">
-                      <img
-                        src={cardCover}
-                        alt={post.title}
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-1 flex-col justify-between gap-3 p-5">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-[#ff4d00]">
-                        <span>{post.category}</span>
-                        <span className="text-slate-500 dark:text-slate-400">
-                          {post.readTime || "4 min read"}
-                        </span>
-                      </div>
-                      <h2 className="flex items-center justify-between gap-2 text-lg font-black text-[#0f172a] dark:text-white">
-                        <span className="inline-flex items-center gap-2">
-                          <FileText className="h-4 w-4 shrink-0 text-[#ff4d00]" />
-                          {post.title}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#ff4d00] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </h2>
-                      <p className="line-clamp-2 text-xs text-slate-600 dark:text-slate-300">
-                        {post.excerpt}
-                      </p>
-                    </div>
-                    {cardTags.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 border-t border-slate-200 pt-3 dark:border-slate-800">
-                        {cardTags.map((t) => (
-                          <span
-                            key={t}
-                            className="bg-slate-100 px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
+      <PageDispatch
+        primaryLabel="Projects"
+        primaryHref="/projects"
+        secondaryLabel="Gallery"
+        secondaryHref="/gallery"
+      />
     </div>
   );
 }
@@ -516,3 +466,8 @@ export function buildBlogOgUrl(slugParts?: string[]) {
   const params = new URLSearchParams({ tag: "LOG", title, subtitle: "Zohaib Madni · Technical Notes" });
   return `/api/og?${params.toString()}`;
 }
+
+
+
+
+

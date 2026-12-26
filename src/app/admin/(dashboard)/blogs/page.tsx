@@ -4,8 +4,8 @@ import { ImageUploadInput } from "@/components/admin/ImageUploadInput";
 
 import { BlogToolbarEditor } from "@/components/admin/BlogToolbarEditor";
 
-import { useEffect, useState, type FormEvent } from "react";
-import { Plus, Trash2, Eye, EyeOff, Pencil, X, AlertCircle, CheckCircle2 } from "lucide-react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Plus, Trash2, Eye, EyeOff, Pencil, X, AlertCircle, CheckCircle2, ChevronDown, FolderOpen, ArrowDownWideNarrow, ArrowUpNarrowWide } from "lucide-react";
 import { useAdminUI } from "@/components/admin/AdminUIProvider";
 import { normalizeSlug, normalizeSafeUrl, parseCsvTags, isValidDateInput } from "@/lib/validation/cms";
 import { TaxonomyManager, type TaxOption } from "@/components/admin/TaxonomyManager";
@@ -82,6 +82,8 @@ export default function AdminBlogsPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [openFolderKey, setOpenFolderKey] = useState<string | null>(null);
+  const [folderSortDirs, setFolderSortDirs] = useState<Record<string, "DESC" | "ASC">>({});
 
   async function loadTaxonomy() {
     const [cRes, fRes] = await Promise.all([
@@ -267,7 +269,7 @@ export default function AdminBlogsPage() {
         </h1>
       </div>
 
-      {/* OUTSIDE Managers â€” never nested inside the blog form */}
+      {/* OUTSIDE Managers - never nested inside the blog form */}
       <div className="grid gap-4 lg:grid-cols-2">
         <TaxonomyManager
           scope="blogs"
@@ -315,7 +317,7 @@ export default function AdminBlogsPage() {
             maxLength={120}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Day 01 â€” Prompt Injection Triage"
+            placeholder="Day 01 - Prompt Injection Triage"
             className="w-full border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-[#0f172a] outline-none focus:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white"
           />
         </div>
@@ -356,10 +358,23 @@ export default function AdminBlogsPage() {
           </label>
           <select
             value={folderPath}
-            onChange={(e) => setFolderPath(e.target.value)}
+            onChange={(e) => {
+              const nextPath = e.target.value;
+              setFolderPath(nextPath);
+              if (!editingId && nextPath.trim()) {
+                const k = getFolderOrderKey(nextPath);
+                if (k) {
+                  const nextNum = getNextFolderOrder(items, k);
+                  setFolderOrders((prev) => ({
+                    ...(prev ?? {}),
+                    [k]: prev?.[k] != null ? prev[k] : nextNum,
+                  }));
+                }
+              }
+            }}
             className="w-full border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs text-[#0f172a] outline-none focus:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white"
           >
-            <option value="">â€” Top Level (No Folder) â€”</option>
+            <option value="">- Top Level (No Folder) -</option>
             {folders.map((f) => (
               <option key={f._id} value={f.name}>
                 {f.name.replace(/\s*\/\s*/g, " > ")}
@@ -453,7 +468,7 @@ export default function AdminBlogsPage() {
 
         <div className="sm:col-span-2">
           <label className="mb-1 block font-mono text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
-            Content â€” Est. {estimateReadTime(content)}
+            Content - Est. {estimateReadTime(content)}
           </label>
           <BlogToolbarEditor value={content} onChange={setContent} placeholder="Write your briefing or writeup..." />
         </div>
@@ -495,56 +510,175 @@ export default function AdminBlogsPage() {
       </div>
       </form>
 
-      <div className="grid gap-3">
-        {items.map((item) => (
-          <div
-            key={item._id}
-            className="flex items-start justify-between gap-4 border-2 border-[#0f172a] bg-white p-4 dark:border-slate-700 dark:bg-[#111827]"
-          >
-            <div>
-              <p className="font-mono text-[10px] font-bold uppercase text-[#ff4d00]">
-                {item.category}
-                {item.folderPath ? ` · ${item.folderPath.replace(/\s*\/\s*/g, " > ")}` : ""}
-                {" · "}
-                <span className={item.published ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400"}>
-                  {item.published ? "PUBLISHED" : "DRAFT"}
-                </span>
-              </p>
-              <h2 className="text-base font-bold text-[#0f172a] dark:text-white">{item.title}</h2>
-              {item.excerpt && (
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{item.excerpt}</p>
-              )}
-            </div>
-            <div className="flex shrink-0 gap-2">
-              <button
-                type="button"
-                onClick={() => togglePublish(item)}
-                className="border border-slate-300 p-2 text-slate-700 transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:text-slate-200"
-                title={item.published ? "Unpublish" : "Publish"}
+      <div className="space-y-3">
+        {(() => {
+          const groupMap = new Map<string, { key: string; label: string; posts: BlogItem[] }>();
+          for (const item of items) {
+            const k = getFolderOrderKey(item.folderPath) || "__root__";
+            const label = item.folderPath
+              ? item.folderPath.replace(/\s*\/\s*/g, " > ")
+              : "Top Level (No Folder)";
+            const existing = groupMap.get(k);
+            if (existing) {
+              existing.posts.push(item);
+            } else {
+              groupMap.set(k, { key: k, label, posts: [item] });
+            }
+          }
+          const groups = Array.from(groupMap.values()).sort((a, b) => {
+            if (a.key === "__root__") return -1;
+            if (b.key === "__root__") return 1;
+            return a.label.localeCompare(b.label);
+          });
+
+          return groups.map((group) => {
+            const isOpen = openFolderKey === group.key;
+            const sortDir = folderSortDirs[group.key] || "DESC";
+            const sortedPosts = [...group.posts].sort((a, b) => {
+              const dir = sortDir === "DESC" ? -1 : 1;
+              if (group.key !== "__root__") {
+                const ordA = getPostFolderOrder(a, group.key);
+                const ordB = getPostFolderOrder(b, group.key);
+                if (ordA != null && ordB != null && ordA !== ordB) {
+                  return (ordA - ordB) * dir;
+                }
+                if (ordA != null && ordB == null) return -1;
+                if (ordA == null && ordB != null) return 1;
+              }
+              const tA = new Date(a.publishedAt || 0).getTime();
+              const tB = new Date(b.publishedAt || 0).getTime();
+              if (tA !== tB) return (tA - tB) * dir;
+              return a.title.localeCompare(b.title);
+            });
+
+            return (
+              <div
+                key={group.key}
+                className="overflow-hidden border-2 border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827]"
               >
-                {item.published ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
-              <button
-                type="button"
-                onClick={() => startEdit(item)}
-                className="border border-slate-300 p-2 text-slate-700 transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:text-slate-200"
-              >
-                <Pencil className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDelete(item._id)}
-                className="border border-slate-300 p-2 text-red-500 transition hover:border-red-500 hover:bg-red-500/10 dark:border-slate-700"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        ))}
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3 dark:bg-[#0b1120]">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenFolderKey((prev) => (prev === group.key ? null : group.key))
+                    }
+                    className="flex flex-1 items-center gap-2.5 text-left"
+                  >
+                    <FolderOpen className="h-4 w-4 shrink-0 text-[#ff4d00]" />
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0f172a] dark:text-white">
+                      {group.label}
+                    </span>
+                    <span className="bg-[#0f172a] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-slate-800">
+                      {group.posts.length}
+                    </span>
+                    <ChevronDown
+                      className={`ml-auto h-4 w-4 text-slate-500 transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[#ff4d00]" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setFolderSortDirs((prev) => ({
+                          ...prev,
+                          [group.key]: sortDir === "DESC" ? "ASC" : "DESC",
+                        }));
+                      }}
+                      className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200"
+                    >
+                      {sortDir === "DESC" ? (
+                        <>
+                          <ArrowDownWideNarrow className="h-3.5 w-3.5 text-[#ff4d00]" />
+                          <span>High - Low</span>
+                        </>
+                      ) : (
+                        <>
+                          <ArrowUpNarrowWide className="h-3.5 w-3.5 text-[#ff4d00]" />
+                          <span>Low - High</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {isOpen && (
+                  <div className="divide-y divide-slate-200 border-t-2 border-[#0f172a] dark:divide-slate-800 dark:border-slate-700">
+                    {sortedPosts.map((item) => {
+                      const ord =
+                        group.key !== "__root__"
+                          ? getPostFolderOrder(item, group.key)
+                          : null;
+                      return (
+                        <div
+                          key={item._id}
+                          className="flex items-start justify-between gap-4 p-4"
+                        >
+                          <div>
+                            <p className="font-mono text-[10px] font-bold uppercase text-[#ff4d00]">
+                              {ord != null ? `#${ord} | ` : ""}
+                              {item.category}
+                              {" | "}
+                              <span
+                                className={
+                                  item.published
+                                    ? "text-emerald-600 dark:text-emerald-400"
+                                    : "text-slate-400"
+                                }
+                              >
+                                {item.published ? "PUBLISHED" : "DRAFT"}
+                              </span>
+                            </p>
+                            <h2 className="text-base font-bold text-[#0f172a] dark:text-white">
+                              {item.title}
+                            </h2>
+                            {item.excerpt && (
+                              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                                {item.excerpt}
+                              </p>
+                            )}
+                          </div>
+                          <div className="flex shrink-0 gap-2">
+                            <button
+                              type="button"
+                              onClick={() => togglePublish(item)}
+                              className="border border-slate-300 p-2 text-slate-700 transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:text-slate-200"
+                              title={item.published ? "Unpublish" : "Publish"}
+                            >
+                              {item.published ? (
+                                <EyeOff className="h-4 w-4" />
+                              ) : (
+                                <Eye className="h-4 w-4" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => startEdit(item)}
+                              className="border border-slate-300 p-2 text-slate-700 transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:text-slate-200"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(item._id)}
+                              className="border border-slate-300 p-2 text-red-500 transition hover:border-red-500 hover:bg-red-500/10 dark:border-slate-700"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          });
+        })()}
       </div>
     </div>
   );
 }
-
-
-

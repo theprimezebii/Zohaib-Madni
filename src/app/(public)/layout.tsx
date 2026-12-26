@@ -1,7 +1,9 @@
+﻿import { Suspense } from "react";
 import { PublicPageTracker } from "@/components/public/PublicPageTracker";
 import { NexusAssistant } from "@/components/public/NexusAssistant";
 import { VisitorCertificate } from "@/components/public/VisitorCertificate";
 import { BlueprintCursor } from "@/components/public/BlueprintCursor";
+import { NavigationProgressBar } from "@/components/public/NavigationProgressBar";
 import { connectDB } from "@/lib/db/connect";
 import { Profile } from "@/lib/models/Profile";
 import { Navbar } from "@/components/shared/Navbar";
@@ -16,7 +18,9 @@ export default async function PublicLayout({
   children: React.ReactNode;
 }) {
   await connectDB();
-  const profile = await Profile.findOne({ key: "primary" }).lean();
+  const profile = await Profile.findOne({ key: "primary" })
+    .select("brandTitle navLinks socialChannels")
+    .lean();
 
   const brandTitle = profile?.brandTitle || undefined;
   const navLinks = Array.isArray(profile?.navLinks)
@@ -40,6 +44,9 @@ export default async function PublicLayout({
 
   return (
     <div className="relative flex min-h-screen flex-col text-[#0f172a]">
+      <Suspense fallback={null}>
+        <NavigationProgressBar />
+      </Suspense>
       <SignalCanvas />
       <Navbar brandTitle={brandTitle} navLinks={navLinks} />
       <BlueprintCursor />
@@ -56,3 +63,5 @@ export default async function PublicLayout({
     </div>
   );
 }
+
+
