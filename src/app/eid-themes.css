@@ -495,3 +495,423 @@ html[data-flavor="scanline"] body::after {
   z-index: 35;
   box-shadow: inset 0 0 110px rgba(0, 212, 255, 0.12);
 }
+
+/* =========================================================
+   Flavor Ambient Animations & Hero Micro-Details (CSS-Only)
+   Strictly scoped to html[data-flavor="..."]
+   ========================================================= */
+
+@keyframes scanlineSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes flavorPulseGlow {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes zolfPageFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1. Tactical Scanline — slow horizontal radar sweep + hero HUD tag */
+html[data-flavor="scanline"] body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 140px;
+  pointer-events: none;
+  z-index: 34;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 212, 255, 0.08) 50%,
+    transparent 100%
+  );
+  animation: scanlineSweep 9s linear infinite;
+}
+
+html[data-flavor="scanline"] .eid-hero-shell::before {
+  content: "HUD // SYS: ONLINE";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 212, 255, 0.65);
+  background: rgba(5, 8, 15, 0.86);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #00d4ff;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* 2. Cyber Rain — subtle pulsing terminal edge glow on hero */
+html[data-flavor="cyber"] .eid-hero-shell {
+  box-shadow: 0 0 0 1px rgba(0, 255, 102, 0.25), 0 16px 36px -22px rgba(0, 255, 102, 0.35);
+  animation: flavorPulseGlow 4.5s ease-in-out infinite;
+}
+
+html[data-flavor="cyber"] .eid-hero-shell::before {
+  content: "MODE // CYBER RAIN";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 255, 102, 0.6);
+  background: rgba(3, 15, 8, 0.88);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #00ff66;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* 3. Winter / Snow — frost-rim top sheen on primary cards & hero */
+html[data-flavor="snow"] .eid-hero-shell {
+  border-top: 2px solid rgba(125, 211, 252, 0.85);
+  box-shadow: 0 -4px 20px -10px rgba(56, 189, 248, 0.45);
+}
+
+/* 4. Embers / Launch — warm bottom ember glow on hero */
+html[data-flavor="embers"] .eid-hero-shell {
+  border-bottom: 2px solid rgba(249, 115, 22, 0.75);
+  box-shadow: 0 14px 34px -18px rgba(249, 115, 22, 0.45);
+}
+
+/* 5. Smooth fade-up animation helper for paginated grid switches */
+.zolf-fade-up {
+  animation: zolfPageFadeUp 0.28s ease-out both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html[data-flavor="scanline"] body::before,
+  html[data-flavor="cyber"] .eid-hero-shell,
+  .zolf-fade-up {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   Tactile Button & Card Upgrades (Strictly data-flavor scoped)
+   ========================================================= */
+
+/* --- Upgrade: Winter / Snow (Frost-rim button caps & card sheen) --- */
+html[data-flavor="snow"] main button,
+html[data-flavor="snow"] main a[class*="border"] {
+  border-top-color: rgba(186, 230, 253, 0.9) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* --- Upgrade: Cyber Rain (Sharp neon trace hover & corner glow) --- */
+html[data-flavor="cyber"] main button:hover,
+html[data-flavor="cyber"] main a[class*="border"]:hover {
+  box-shadow: 0 0 0 1px rgba(0, 255, 102, 0.65), 0 0 18px -4px rgba(0, 255, 102, 0.45);
+}
+
+/* --- Upgrade: Embers / Launch (Heated bottom rim on hover) --- */
+html[data-flavor="embers"] main button:hover,
+html[data-flavor="embers"] main a[class*="border"]:hover {
+  border-bottom-color: #f97316 !important;
+  box-shadow: 0 8px 20px -8px rgba(249, 115, 22, 0.6);
+}
+
+/* --- Upgrade: Meethi Eid (Gold metallic shimmer border on buttons) --- */
+html[data-flavor="eid-fitr"] main button:hover,
+html[data-flavor="eid-fitr"] main a[class*="border"]:hover {
+  border-color: #eab308 !important;
+  box-shadow: 0 0 16px -6px rgba(234, 179, 8, 0.55);
+}
+
+/* --- Upgrade: Bakra Eid (Warm bronze inset sheen) --- */
+html[data-flavor="eid-adha"] main button:hover,
+html[data-flavor="eid-adha"] main a[class*="border"]:hover {
+  border-color: #d97706 !important;
+  box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.4), 0 8px 18px -10px rgba(217, 119, 6, 0.55);
+}
+
+/* --- Upgrade: Tactical Scanline (HUD lock-on outline on hover) --- */
+html[data-flavor="scanline"] main button:hover,
+html[data-flavor="scanline"] main a[class*="border"]:hover {
+  outline: 1px solid rgba(0, 212, 255, 0.7);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   NEW FLAVOR 1: Circuit / PCB Trace (pcb)
+   Chamfered hardware buttons + motherboard contact pads
+   ========================================================= */
+html[data-flavor="pcb"] body {
+  background-color: #f4f7f6;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 20px 20px, rgba(16, 185, 129, 0.25) 1.5px, transparent 1.5px);
+  background-size: 40px 40px, 40px 40px, 80px 80px;
+}
+
+html.dark[data-flavor="pcb"] body {
+  background-color: #050c0a;
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 102, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 102, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 20px 20px, rgba(0, 212, 255, 0.28) 1.5px, transparent 1.5px);
+  background-size: 40px 40px, 40px 40px, 80px 80px;
+}
+
+html[data-flavor="pcb"] main button,
+html[data-flavor="pcb"] main a[class*="border"] {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+html[data-flavor="pcb"] main button:hover,
+html[data-flavor="pcb"] main a[class*="border"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.6), 0 0 20px -6px rgba(0, 212, 255, 0.5);
+}
+
+/* =========================================================
+   NEW FLAVOR 2: Liquid Glass / Prism (glass)
+   Frosted cards + specular sheen sweep on buttons
+   ========================================================= */
+html[data-flavor="glass"] body {
+  background-color: #eef4fb;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.22), transparent 38%),
+    radial-gradient(circle at 86% 24%, rgba(168, 85, 247, 0.18), transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.18), transparent 42%);
+}
+
+html.dark[data-flavor="glass"] body {
+  background-color: #060913;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.16), transparent 38%),
+    radial-gradient(circle at 86% 24%, rgba(139, 92, 246, 0.16), transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(0, 212, 255, 0.12), transparent 42%);
+}
+
+html[data-flavor="glass"] .eid-hero-shell,
+html[data-flavor="glass"] main section > div[class*="border"] {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 32px -18px rgba(15, 23, 42, 0.45);
+}
+
+html[data-flavor="glass"] main button,
+html[data-flavor="glass"] main a[class*="border"] {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+html[data-flavor="glass"] main button::after,
+html[data-flavor="glass"] main a[class*="border"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.3) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+html[data-flavor="glass"] main button:hover::after,
+html[data-flavor="glass"] main a[class*="border"]:hover::after {
+  transform: translateX(120%);
+}
+
+/* =========================================================
+   NEW FLAVOR 3: Kinetic Blueprint / CAD (cad)
+   Precision dot-matrix + crisp drafting snap on buttons
+   ========================================================= */
+html[data-flavor="cad"] body {
+  background-color: #f2f7fd;
+  background-image:
+    radial-gradient(rgba(37, 99, 235, 0.24) 1px, transparent 1px),
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px, 80px 80px, 80px 80px;
+}
+
+html.dark[data-flavor="cad"] body {
+  background-color: #061224;
+  background-image:
+    radial-gradient(rgba(96, 165, 250, 0.22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px, 80px 80px, 80px 80px;
+}
+
+html[data-flavor="cad"] main button,
+html[data-flavor="cad"] main a[class*="border"] {
+  box-shadow: 3px 3px 0 rgba(59, 130, 246, 0.45);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+html[data-flavor="cad"] main button:hover,
+html[data-flavor="cad"] main a[class*="border"]:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(59, 130, 246, 0.75);
+}
+
+/* =========================================================
+   NEW FLAVOR 4: Magma / Forged Steel (forge)
+   Brushed matte surface + glowing heated bottom seam
+   ========================================================= */
+html[data-flavor="forge"] body {
+  background-color: #faf5f2;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.025) 0px,
+      rgba(15, 23, 42, 0.025) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+html.dark[data-flavor="forge"] body {
+  background-color: #0d0a09;
+  background-image:
+    radial-gradient(circle at 50% 100%, rgba(255, 77, 0, 0.14), transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+html[data-flavor="forge"] main button,
+html[data-flavor="forge"] main a[class*="border"] {
+  border-bottom: 2px solid #ff4d00 !important;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+html[data-flavor="forge"] main button:hover,
+html[data-flavor="forge"] main a[class*="border"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(255, 77, 0, 0.75), inset 0 -2px 10px rgba(255, 77, 0, 0.22);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html[data-flavor="glass"] main button::after,
+  html[data-flavor="glass"] main a[class*="border"]::after,
+  html[data-flavor="pcb"] main button,
+  html[data-flavor="cad"] main button,
+  html[data-flavor="forge"] main button {
+    transition: none;
+  }
+}
+
+/* Color Theme Variables: Tactical Scanline (HUD Cyan) */
+html[data-color-theme="scanline"] {
+  --zolf-accent: #00d4ff;
+  --zolf-accent-hover: #0891b2;
+}
+html.dark[data-color-theme="scanline"] {
+  --zolf-accent: #00d4ff;
+  --zolf-accent-hover: #22d3ee;
+}
+
+/* Color Theme Variables: Circuit / PCB Trace */
+html[data-color-theme="pcb"] {
+  --zolf-accent: #10b981;
+  --zolf-accent-hover: #059669;
+}
+html.dark[data-color-theme="pcb"] {
+  --zolf-accent: #00ff66;
+  --zolf-accent-hover: #34d399;
+}
+
+/* Color Theme Variables: Liquid Glass / Prism */
+html[data-color-theme="glass"] {
+  --zolf-accent: #38bdf8;
+  --zolf-accent-hover: #0284c7;
+}
+html.dark[data-color-theme="glass"] {
+  --zolf-accent: #7dd3fc;
+  --zolf-accent-hover: #38bdf8;
+}
+
+/* Color Theme Variables: Magma / Forged Steel */
+html[data-color-theme="forge"] {
+  --zolf-accent: #ff4d00;
+  --zolf-accent-hover: #ea580c;
+}
+html.dark[data-color-theme="forge"] {
+  --zolf-accent: #ff4d00;
+  --zolf-accent-hover: #fb923c;
+}
+
+/* =========================================================
+   High-Contrast Flavor Polish (Makes pcb, glass, cad, forge pop)
+   ========================================================= */
+
+/* PCB: sharp emerald/cyan hardware corners + glowing border on hero & cards */
+html[data-flavor="pcb"] .eid-hero-shell,
+html[data-flavor="pcb"] main article,
+html[data-flavor="pcb"] main section > div[class*="border"] {
+  border-color: rgba(16, 185, 129, 0.55) !important;
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.18), 0 14px 30px -18px rgba(16, 185, 129, 0.45);
+}
+
+/* GLASS: unmistakable frosted pane + prism top sheen */
+html[data-flavor="glass"] .eid-hero-shell,
+html[data-flavor="glass"] main article,
+html[data-flavor="glass"] main section > div[class*="border"] {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border-color: rgba(125, 211, 252, 0.45) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 20px 40px -22px rgba(56, 189, 248, 0.4);
+}
+html:not(.dark)[data-flavor="glass"] .eid-hero-shell,
+html:not(.dark)[data-flavor="glass"] main article,
+html:not(.dark)[data-flavor="glass"] main section > div[class*="border"] {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+/* CAD: crisp blueprint border + drafting offset shadow on cards & buttons */
+html[data-flavor="cad"] .eid-hero-shell,
+html[data-flavor="cad"] main article,
+html[data-flavor="cad"] main section > div[class*="border"] {
+  border-color: rgba(59, 130, 246, 0.7) !important;
+  box-shadow: 5px 5px 0 rgba(59, 130, 246, 0.35);
+}
+
+/* FORGE: brushed steel bottom glow + warm orange rim */
+html[data-flavor="forge"] .eid-hero-shell,
+html[data-flavor="forge"] main article,
+html[data-flavor="forge"] main section > div[class*="border"] {
+  border-bottom: 3px solid #ff4d00 !important;
+  box-shadow: 0 16px 36px -18px rgba(255, 77, 0, 0.55);
+}

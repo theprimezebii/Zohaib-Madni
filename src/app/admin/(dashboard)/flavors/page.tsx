@@ -24,7 +24,7 @@ type FlavorThemeId =
   | "cad"
   | "eid-fitr"
   | "eid-adha"
-  | "scanline";
+  | "scanline" | "pcb" | "glass" | "forge";
 
 interface SnowConfigState {
   enabled: boolean;
@@ -80,12 +80,105 @@ const COLOR_THEMES: {
   { id: "scanline", name: "HUD Cyan", hex: "#00d4ff" },
 ];
 
+const FLAVOR_COLOR_MAP: Record<string, string> = {
+  snow: "snow",
+  cyber: "cyber",
+  embers: "embers",
+  "eid-fitr": "eid-fitr",
+  "eid-adha": "eid-adha",
+  scanline: "scanline",
+  pcb: "emerald",
+  glass: "snow",
+  cad: "cad",
+  forge: "original",
+};
+
+function getIslamicDateISO(
+  targetMonth: number,
+  targetDay: number,
+  year: number
+): string | null {
+  try {
+    const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+      month: "numeric",
+      day: "numeric",
+    });
+    for (let m = 0; m < 12; m++) {
+      for (let d = 1; d <= 31; d++) {
+        const dt = new Date(Date.UTC(year, m, d));
+        if (dt.getUTCMonth() !== m) continue;
+        const parts = fmt.formatToParts(dt);
+        const im = Number(parts.find((p) => p.type === "month")?.value);
+        const id = Number(parts.find((p) => p.type === "day")?.value);
+        if (im === targetMonth && id === targetDay) {
+          return dt.toISOString().slice(0, 10);
+        }
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function addDaysISO(iso: string, days: number): string {
+  const dt = new Date(`${iso}T00:00:00Z`);
+  dt.setUTCDate(dt.getUTCDate() + days);
+  return dt.toISOString().slice(0, 10);
+}
+
+function getPresetDatesForFlavor(
+  flavor: "snow" | "cyber" | "embers" | "eid-fitr" | "eid-adha" | "scanline" | "pcb" | "glass" | "cad" | "forge"
+): { startDate: string; endDate: string } {
+  const today = new Date();
+  const year = today.getFullYear();
+  const todayISO = today.toISOString().slice(0, 10);
+
+  if (flavor === "eid-fitr") {
+    // Shawwal 1-3 (10th Islamic month)
+    let start = getIslamicDateISO(10, 1, year);
+    if (!start || addDaysISO(start, 2) < todayISO) {
+      start = getIslamicDateISO(10, 1, year + 1) ?? `${year + 1}-03-10`;
+    }
+    return { startDate: start, endDate: addDaysISO(start, 2) };
+  }
+
+  if (flavor === "eid-adha") {
+    // Dhul Hijjah 10-12 (12th Islamic month)
+    let start = getIslamicDateISO(12, 10, year);
+    if (!start || addDaysISO(start, 2) < todayISO) {
+      start = getIslamicDateISO(12, 10, year + 1) ?? `${year + 1}-05-16`;
+    }
+    return { startDate: start, endDate: addDaysISO(start, 2) };
+  }
+
+  if (flavor === "snow") {
+    // Winter season: Dec 21 - Jan 31
+    return {
+      startDate: `${year}-12-21`,
+      endDate: `${year + 1}-01-31`,
+    };
+  }
+
+  // Default 7-day window starting today for cyber / embers / scanline
+  return {
+    startDate: todayISO,
+    endDate: addDaysISO(todayISO, 6),
+  };
+}
+
 export default function AdminFlavorsPage() {
   const { toast } = useAdminUI();
   const [snow, setSnow] = useState<SnowConfigState>(DEFAULT_SNOW);
   const [cyber, setCyber] = useState<CyberConfigState>(DEFAULT_CYBER);
   const [embers, setEmbers] = useState<EmbersConfigState>(DEFAULT_EMBERS);
   const [flavorTheme, setFlavorTheme] = useState<FlavorThemeId>("original");
+  const [schedule, setSchedule] = useState({
+    enabled: false,
+    flavor: "snow" as "snow" | "cyber" | "embers" | "eid-fitr" | "eid-adha" | "scanline" | "pcb" | "glass" | "cad" | "forge",
+    startDate: "",
+    endDate: "",
+  });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -112,6 +205,14 @@ export default function AdminFlavorsPage() {
           }
           if (COLOR_THEMES.some((t) => t.id === data?.flavorTheme)) {
             setFlavorTheme(data.flavorTheme as FlavorThemeId);
+          }
+          if (data?.flavorSchedule) {
+            setSchedule({
+              enabled: Boolean(data.flavorSchedule.enabled),
+              flavor: (data.flavorSchedule.flavor ?? "snow") as "snow" | "cyber" | "embers" | "eid-fitr" | "eid-adha" | "scanline" | "pcb" | "glass" | "cad" | "forge",
+              startDate: String(data.flavorSchedule.startDate ?? ""),
+              endDate: String(data.flavorSchedule.endDate ?? ""),
+            });
           }
           if (data?.cyberConfig) {
             setCyber({
@@ -140,6 +241,7 @@ export default function AdminFlavorsPage() {
           snowConfig: snow,
           cyberConfig: cyber,
           embersConfig: embers,
+          flavorSchedule: schedule,
         }),
       });
       if (!res.ok) throw new Error("Failed to save flavor settings");
@@ -151,12 +253,17 @@ export default function AdminFlavorsPage() {
     }
   }
 
+  const mappedColorId = FLAVOR_COLOR_MAP[flavorTheme] ?? flavorTheme;
   const activeColor =
-    COLOR_THEMES.find((t) => t.id === flavorTheme) ?? COLOR_THEMES[0];
+    COLOR_THEMES.find((t) => t.id === mappedColorId) ?? COLOR_THEMES[0];
 
   const eidFitrEnabled = flavorTheme === "eid-fitr";
   const eidAdhaEnabled = flavorTheme === "eid-adha";
   const scanlineEnabled = flavorTheme === "scanline";
+  const pcbEnabled = flavorTheme === "pcb";
+  const glassEnabled = flavorTheme === "glass";
+  const cadEnabled = flavorTheme === "cad";
+  const forgeEnabled = flavorTheme === "forge";
 
   const activeEffects = [
     snow.enabled ? "Winter / Snow" : null,
@@ -165,8 +272,19 @@ export default function AdminFlavorsPage() {
     eidFitrEnabled ? "Meethi Eid" : null,
     eidAdhaEnabled ? "Bakra Eid" : null,
     scanlineEnabled ? "Tactical Scanline" : null,
+    pcbEnabled ? "Circuit / PCB Trace" : null,
+    glassEnabled ? "Liquid Glass / Prism" : null,
+    cadEnabled ? "Kinetic Blueprint / CAD" : null,
+    forgeEnabled ? "Magma / Forged Steel" : null,
   ].filter(Boolean) as string[];
 
+  const handleResetDefault = () => {
+    setFlavorTheme("original");
+    setSnow((s) => ({ ...s, enabled: false }));
+    setCyber((c) => ({ ...c, enabled: false }));
+    setEmbers((e) => ({ ...e, enabled: false }));
+    setSchedule((s) => ({ ...s, enabled: false, startDate: "", endDate: "" }));
+  };
   return (
     <form onSubmit={handleSave} className="space-y-8 pb-8">
       {/* Header with Save button inline in normal page flow (not sticky) */}
@@ -732,21 +850,370 @@ export default function AdminFlavorsPage() {
                   {scanlineEnabled ? "Disable" : "Enable"}
                 </button>
               </div>
+              {/* Circuit / PCB Trace Card */}
+              <div
+                className={`flex flex-col justify-between border-2 p-5 transition ${
+                  pcbEnabled
+                    ? "border-emerald-500 bg-emerald-500/5"
+                    : "border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827]"
+                }`}
+              >
+                <div>
+                  <div className="mb-3 flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="font-mono text-xs font-bold uppercase text-[#0f172a] dark:text-white">
+                        Circuit / PCB Trace
+                      </h3>
+                      <p className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                        Chamfered Hardware UI
+                      </p>
+                    </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                        pcbEnabled
+                          ? "border-emerald-500 bg-emerald-500 text-black"
+                          : "border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {pcbEnabled ? "ON" : "OFF"}
+                    </span>
+                  </div>
+                  <div
+                    className="mb-3 h-16 w-full border border-emerald-500/40 bg-[#050c0a]"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, rgba(0,255,102,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,255,102,0.12) 1px, transparent 1px), radial-gradient(circle at 12px 12px, rgba(0,212,255,0.45) 1.5px, transparent 1.5px)",
+                      backgroundSize: "16px 16px, 16px 16px, 32px 32px",
+                    }}
+                  />
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    45° chamfered buttons, solder-trace hover glow, and motherboard via-dot grid.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !pcbEnabled;
+                    setFlavorTheme(next ? "pcb" : "original");
+                    if (next) {
+                      setSnow((s) => ({ ...s, enabled: false }));
+                      setCyber((c) => ({ ...c, enabled: false }));
+                      setEmbers((e) => ({ ...e, enabled: false }));
+                    }
+                  }}
+                  className={`mt-5 w-full border-2 border-emerald-500 py-2 font-mono text-[11px] font-bold uppercase transition ${
+                    pcbEnabled
+                      ? "bg-emerald-500 text-black hover:bg-emerald-400"
+                      : "text-emerald-600 hover:bg-emerald-500 hover:text-black dark:text-emerald-400"
+                  }`}
+                >
+                  {pcbEnabled ? "Disable" : "Enable"}
+                </button>
+              </div>
+
+              {/* Liquid Glass / Prism Card */}
+              <div
+                className={`flex flex-col justify-between border-2 p-5 transition ${
+                  glassEnabled
+                    ? "border-sky-400 bg-sky-500/5"
+                    : "border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827]"
+                }`}
+              >
+                <div>
+                  <div className="mb-3 flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="font-mono text-xs font-bold uppercase text-[#0f172a] dark:text-white">
+                        Liquid Glass / Prism
+                      </h3>
+                      <p className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                        Frosted Sheen Sweep
+                      </p>
+                    </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                        glassEnabled
+                          ? "border-sky-400 bg-sky-400 text-black"
+                          : "border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {glassEnabled ? "ON" : "OFF"}
+                    </span>
+                  </div>
+                  <div
+                    className="mb-3 h-16 w-full border border-sky-400/40 bg-[#060913]"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at 20% 30%, rgba(56,189,248,0.35), transparent 55%), radial-gradient(circle at 80% 70%, rgba(168,85,247,0.35), transparent 55%)",
+                    }}
+                  />
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    Frosted glass cards with diagonal specular light sweep across buttons on hover.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !glassEnabled;
+                    setFlavorTheme(next ? "glass" : "original");
+                    if (next) {
+                      setSnow((s) => ({ ...s, enabled: false }));
+                      setCyber((c) => ({ ...c, enabled: false }));
+                      setEmbers((e) => ({ ...e, enabled: false }));
+                    }
+                  }}
+                  className={`mt-5 w-full border-2 border-sky-400 py-2 font-mono text-[11px] font-bold uppercase transition ${
+                    glassEnabled
+                      ? "bg-sky-400 text-black hover:bg-sky-300"
+                      : "text-sky-600 hover:bg-sky-400 hover:text-black dark:text-sky-400"
+                  }`}
+                >
+                  {glassEnabled ? "Disable" : "Enable"}
+                </button>
+              </div>
+
+              {/* Kinetic Blueprint / CAD Card */}
+              <div
+                className={`flex flex-col justify-between border-2 p-5 transition ${
+                  cadEnabled
+                    ? "border-blue-500 bg-blue-500/5"
+                    : "border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827]"
+                }`}
+              >
+                <div>
+                  <div className="mb-3 flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="font-mono text-xs font-bold uppercase text-[#0f172a] dark:text-white">
+                        Kinetic Blueprint / CAD
+                      </h3>
+                      <p className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                        Dot-Matrix + Snap Shadow
+                      </p>
+                    </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                        cadEnabled
+                          ? "border-blue-500 bg-blue-500 text-white"
+                          : "border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {cadEnabled ? "ON" : "OFF"}
+                    </span>
+                  </div>
+                  <div
+                    className="mb-3 h-16 w-full border border-blue-500/40 bg-[#061224]"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(rgba(96,165,250,0.45) 1px, transparent 1px), linear-gradient(to right, rgba(59,130,246,0.12) 1px, transparent 1px)",
+                      backgroundSize: "10px 10px, 28px 28px",
+                    }}
+                  />
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    Architectural dot-matrix canvas with crisp drafting offset shadows on buttons.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !cadEnabled;
+                    setFlavorTheme(next ? "cad" : "original");
+                    if (next) {
+                      setSnow((s) => ({ ...s, enabled: false }));
+                      setCyber((c) => ({ ...c, enabled: false }));
+                      setEmbers((e) => ({ ...e, enabled: false }));
+                    }
+                  }}
+                  className={`mt-5 w-full border-2 border-blue-500 py-2 font-mono text-[11px] font-bold uppercase transition ${
+                    cadEnabled
+                      ? "bg-blue-500 text-white hover:bg-blue-400"
+                      : "text-blue-600 hover:bg-blue-500 hover:text-white dark:text-blue-400"
+                  }`}
+                >
+                  {cadEnabled ? "Disable" : "Enable"}
+                </button>
+              </div>
+
+              {/* Magma / Forged Steel Card */}
+              <div
+                className={`flex flex-col justify-between border-2 p-5 transition ${
+                  forgeEnabled
+                    ? "border-[#ff4d00] bg-[#ff4d00]/5"
+                    : "border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827]"
+                }`}
+              >
+                <div>
+                  <div className="mb-3 flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="font-mono text-xs font-bold uppercase text-[#0f172a] dark:text-white">
+                        Magma / Forged Steel
+                      </h3>
+                      <p className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                        Brushed Metal + Glow Seam
+                      </p>
+                    </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                        forgeEnabled
+                          ? "border-[#ff4d00] bg-[#ff4d00] text-white"
+                          : "border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {forgeEnabled ? "ON" : "OFF"}
+                    </span>
+                  </div>
+                  <div
+                    className="mb-3 h-16 w-full border-b-2 border-[#ff4d00] bg-[#0d0a09]"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at 50% 100%, rgba(255,77,0,0.45), transparent 65%), repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 4px)",
+                    }}
+                  />
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    Brushed dark matte steel surface with a heated bottom ember seam on buttons.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !forgeEnabled;
+                    setFlavorTheme(next ? "forge" : "original");
+                    if (next) {
+                      setSnow((s) => ({ ...s, enabled: false }));
+                      setCyber((c) => ({ ...c, enabled: false }));
+                      setEmbers((e) => ({ ...e, enabled: false }));
+                    }
+                  }}
+                  className={`mt-5 w-full border-2 border-[#ff4d00] py-2 font-mono text-[11px] font-bold uppercase transition ${
+                    forgeEnabled
+                      ? "bg-[#ff4d00] text-white hover:bg-[#e04400]"
+                      : "text-[#ff4d00] hover:bg-[#ff4d00] hover:text-white"
+                  }`}
+                >
+                  {forgeEnabled ? "Disable" : "Enable"}
+                </button>
+              </div>
             </div>
           </section>
+          {/* 03 / Seasonal Auto-Schedule (optional date override) */}
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-white">
+                <span className="mr-1.5 text-[#ff4d00]">03 /</span>
+                Seasonal Auto-Schedule
+              </h2>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Status: {schedule.enabled && schedule.startDate && schedule.endDate && new Date().toISOString().slice(0, 10) >= schedule.startDate && new Date().toISOString().slice(0, 10) <= schedule.endDate ? `Live (${schedule.flavor} + color)` : schedule.enabled ? "Scheduled" : "Manual"}
+              </span>
+            </div>
+
+            <div className="grid gap-4 border-2 border-[#0f172a] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-700 dark:bg-[#111827]">
+              <label className="flex cursor-pointer items-center gap-2.5 font-mono text-xs font-bold uppercase text-[#0f172a] dark:text-white">
+                <input
+                  type="checkbox"
+                  checked={schedule.enabled}
+                  onChange={(e) =>
+                    setSchedule((s) => ({ ...s, enabled: e.target.checked }))
+                  }
+                  className="h-4 w-4 accent-[#ff4d00]"
+                />
+                Enable Date Rule
+              </label>
+
+              <div>
+                <label className="mb-1 block font-mono text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
+                  Flavor
+                </label>
+                <select
+                  value={schedule.flavor}
+                  onChange={(e) => {
+                    const nextFlavor = e.target.value as typeof schedule.flavor;
+                    const preset = getPresetDatesForFlavor(nextFlavor);
+                    setSchedule((s) => ({
+                      ...s,
+                      flavor: nextFlavor,
+                      startDate: preset.startDate,
+                      endDate: preset.endDate,
+                    }));
+                  }}
+                  className="w-full border-2 border-[#0f172a] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0f172a] dark:border-slate-600 dark:bg-[#0b1120] dark:text-white"
+                >
+                  <option value="snow">Winter / Snow</option>
+                  <option value="cyber">Cyber Rain</option>
+                  <option value="embers">Embers / Launch</option>
+                  <option value="eid-fitr">Meethi Eid</option>
+                  <option value="eid-adha">Bakra Eid</option>
+                  <option value="scanline">Tactical Scanline</option>
+                  <option value="pcb">Circuit / PCB Trace</option>
+                  <option value="glass">Liquid Glass / Prism</option>
+                  <option value="cad">Kinetic Blueprint / CAD</option>
+                  <option value="forge">Magma / Forged Steel</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
+                  Start Date
+                </label>
+                <input
+                  type="date"
+                  value={schedule.startDate}
+                  onChange={(e) =>
+                    setSchedule((s) => ({ ...s, startDate: e.target.value }))
+                  }
+                  className="w-full border-2 border-[#0f172a] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0f172a] dark:border-slate-600 dark:bg-[#0b1120] dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
+                  End Date
+                </label>
+                <input
+                  type="date"
+                  value={schedule.endDate}
+                  onChange={(e) =>
+                    setSchedule((s) => ({ ...s, endDate: e.target.value }))
+                  }
+                  className="w-full border-2 border-[#0f172a] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0f172a] dark:border-slate-600 dark:bg-[#0b1120] dark:text-white"
+                />
+              </div>
+            </div>
+          </section>
+
           {/* Inline Save Bar (normal page flow, never sticky) */}
           <div className="flex flex-col gap-3 border-2 border-[#0f172a] bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-[#111827]">
             <p className="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
               Color:{" "}
               <span className="font-bold text-[#0f172a] dark:text-white">
-                {activeColor.name}
+                {schedule.enabled &&
+                schedule.startDate &&
+                schedule.endDate &&
+                new Date().toISOString().slice(0, 10) >= schedule.startDate &&
+                new Date().toISOString().slice(0, 10) <= schedule.endDate
+                  ? `${(COLOR_THEMES.find((t) => t.id === (FLAVOR_COLOR_MAP[schedule.flavor] ?? schedule.flavor)) ?? activeColor).name} (Auto)`
+                  : activeColor.name}
               </span>{" "}
               <span className="mx-1.5 text-slate-400">|</span> Flavor:{" "}
               <span className="font-bold text-[#0f172a] dark:text-white">
-                {activeEffects.length > 0 ? activeEffects[0] : "None"}
+                {schedule.enabled &&
+                schedule.startDate &&
+                schedule.endDate &&
+                new Date().toISOString().slice(0, 10) >= schedule.startDate &&
+                new Date().toISOString().slice(0, 10) <= schedule.endDate
+                  ? `${schedule.flavor} (Auto)`
+                  : activeEffects.length > 0
+                  ? activeEffects[0]
+                  : "None"}
               </span>
             </p>
-            <button
+            
+                  <button
+                    type="button"
+                    onClick={handleResetDefault}
+                    className="border-2 border-[#0f172a] bg-transparent px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#0f172a] transition hover:bg-[#0f172a] hover:text-white dark:border-slate-500 dark:text-slate-200 dark:hover:bg-slate-700"
+                  >
+                    Reset to Default
+                  </button>
+                  <button
               type="submit"
               disabled={saving || loading}
               className="inline-flex items-center justify-center gap-2 border-2 border-[#0f172a] bg-[#ff4d00] px-5 py-2.5 font-mono text-xs font-bold uppercase text-white transition hover:bg-[#0f172a] disabled:opacity-50 dark:border-slate-600"

@@ -62,7 +62,13 @@ export interface IProfile {
     count: number;
     speed: number;
   };
-  flavorTheme?: "original" | "snow" | "cyber" | "embers" | "emerald" | "cad" | "eid-fitr" | "eid-adha" | "scanline";
+  flavorTheme?: "original" | "snow" | "cyber" | "embers" | "emerald" | "cad" | "eid-fitr" | "eid-adha" | "scanline" | "pcb" | "glass" | "forge";
+  flavorSchedule?: {
+    enabled: boolean;
+    flavor: "snow" | "cyber" | "embers" | "eid-fitr" | "eid-adha" | "scanline" | "pcb" | "glass" | "forge";
+    startDate: string;
+    endDate: string;
+  };
 }
 
 const SocialChannelSchema = new Schema<ISocialChannel>(
@@ -164,7 +170,13 @@ const ProfileSchema = new Schema<IProfile>(
       count: { type: Number, default: 42 },
       speed: { type: Number, default: 1 },
     },
-    flavorTheme: { type: String, enum: ["original", "snow", "cyber", "embers", "emerald", "cad", "eid-fitr", "eid-adha", "scanline"], default: "original" },
+    flavorTheme: { type: String, enum: ["original", "snow", "cyber", "embers", "emerald", "cad", "eid-fitr", "eid-adha", "scanline", "pcb", "glass", "forge"], default: "original" },
+    flavorSchedule: {
+      enabled: { type: Boolean, default: false },
+      flavor: { type: String, enum: ["snow", "cyber", "embers", "eid-fitr", "eid-adha", "scanline", "pcb", "glass", "forge"], default: "snow" },
+      startDate: { type: String, default: "" },
+      endDate: { type: String, default: "" },
+    },
   },
   { timestamps: true }
 );

@@ -1,35 +1,723 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Award, Printer, ShieldCheck, X } from "lucide-react";
+import { Award, Download, Printer, ShieldCheck, X } from "lucide-react";
 
-const STORAGE_KEY = "zolf_nexus_cert_claimed_v1";
-const DISMISSED_KEY = "zolf_nexus_cert_dismissed_v1";
+type FlavorCardConfig = {
+  id: string;
+  triggerLabel: string;
+  badgeText: string;
+  modalTitle: string;
+  cardSubtitle: string;
+  cardTitle: string;
+  message: string;
+  bgPrimary: string;
+  bgSecondary: string;
+  accent: string;
+  border: string;
+  textPrimary: string;
+  textMuted: string;
+};
+
+type SavedCardRecord = {
+  name: string;
+  role?: string;
+  serial: string;
+  issuedOn: string;
+  season: string;
+  year: number;
+};
+
+const MASTER_CLAIMED_KEY = "zolf_nexus_cert_claimed_master_v2";
+const MASTER_DISMISSED_KEY = "zolf_nexus_cert_dismissed_master_v2";
+
+const FLAVOR_CARDS: Record<string, FlavorCardConfig> = {
+  "eid-fitr": {
+    id: "eid-fitr",
+    triggerLabel: "Claim Eid Gift Card",
+    badgeText: "EID-UL-FITR MUBARAK",
+    modalTitle: "Claim Eid-ul-Fitr Card",
+    cardSubtitle: "EID-UL-FITR EDITION",
+    cardTitle: "Eid Mubarak",
+    message: "May your days be filled with peace, barakah, and warm gatherings.",
+    bgPrimary: "#062119",
+    bgSecondary: "#04140f",
+    accent: "#eab308",
+    border: "#eab308",
+    textPrimary: "#f8fafc",
+    textMuted: "#a7f3d0",
+  },
+  "eid-adha": {
+    id: "eid-adha",
+    triggerLabel: "Claim Eid Gift Card",
+    badgeText: "EID-UL-ADHA MUBARAK",
+    modalTitle: "Claim Eid-ul-Adha Card",
+    cardSubtitle: "EID-UL-ADHA EDITION",
+    cardTitle: "Eid Mubarak",
+    message: "Gratitude, generosity, and blessings to you and yours.",
+    bgPrimary: "#1c140d",
+    bgSecondary: "#0f0a06",
+    accent: "#d97706",
+    border: "#d97706",
+    textPrimary: "#fffbeb",
+    textMuted: "#fcd34d",
+  },
+  snow: {
+    id: "snow",
+    triggerLabel: "Claim Winter Pass",
+    badgeText: "WINTER EDITION",
+    modalTitle: "Claim Winter Card",
+    cardSubtitle: "WINTER SEASON",
+    cardTitle: "Winter Dispatch",
+    message: "Quiet nights, steady builds, and fresh momentum ahead.",
+    bgPrimary: "#0b192c",
+    bgSecondary: "#060e1a",
+    accent: "#38bdf8",
+    border: "#7dd3fc",
+    textPrimary: "#f0f9ff",
+    textMuted: "#bae6fd",
+  },
+  cyber: {
+    id: "cyber",
+    triggerLabel: "Claim Access Badge",
+    badgeText: "CYBER // LIVE",
+    modalTitle: "Claim Cyber Card",
+    cardSubtitle: "NIGHT SHIFT",
+    cardTitle: "Signal Logged",
+    message: "Packet traced. Stay sharp in the lab.",
+    bgPrimary: "#04150b",
+    bgSecondary: "#020a05",
+    accent: "#00ff66",
+    border: "#00ff66",
+    textPrimary: "#ecfdf5",
+    textMuted: "#6ee7b7",
+  },
+  embers: {
+    id: "embers",
+    triggerLabel: "Claim Launch Pass",
+    badgeText: "LAUNCH // DROP",
+    modalTitle: "Claim Launch Card",
+    cardSubtitle: "RELEASE WINDOW",
+    cardTitle: "Launch Note",
+    message: "Shipped hot — thanks for catching the drop.",
+    bgPrimary: "#1c0e07",
+    bgSecondary: "#0d0603",
+    accent: "#f97316",
+    border: "#fb923c",
+    textPrimary: "#fff7ed",
+    textMuted: "#fdba74",
+  },
+  forge: {
+    id: "forge",
+    triggerLabel: "Claim Forge Pass",
+    badgeText: "FORGE // HEAT",
+    modalTitle: "Claim Forge Card",
+    cardSubtitle: "STEEL EDITION",
+    cardTitle: "Tempered Mark",
+    message: "Forged under pressure; built to hold.",
+    bgPrimary: "#140c0a",
+    bgSecondary: "#090504",
+    accent: "#ff4d00",
+    border: "#ff4d00",
+    textPrimary: "#fff7ed",
+    textMuted: "#fdba74",
+  },
+  scanline: {
+    id: "scanline",
+    triggerLabel: "Claim HUD Pass",
+    badgeText: "HUD // SYNC",
+    modalTitle: "Claim HUD Card",
+    cardSubtitle: "SCANLINE FEED",
+    cardTitle: "Frame Locked",
+    message: "Signal clean, noise filtered.",
+    bgPrimary: "#05131f",
+    bgSecondary: "#020a12",
+    accent: "#00d4ff",
+    border: "#00d4ff",
+    textPrimary: "#ecfeff",
+    textMuted: "#67e8f9",
+  },
+  pcb: {
+    id: "pcb",
+    triggerLabel: "Claim PCB Pass",
+    badgeText: "PCB // TRACE",
+    modalTitle: "Claim PCB Card",
+    cardSubtitle: "BOARD REVISION",
+    cardTitle: "Route Verified",
+    message: "Clean continuity from pad to ground.",
+    bgPrimary: "#051914",
+    bgSecondary: "#020c09",
+    accent: "#10b981",
+    border: "#00d4ff",
+    textPrimary: "#ecfdf5",
+    textMuted: "#6ee7b7",
+  },
+  glass: {
+    id: "glass",
+    triggerLabel: "Claim Prism Pass",
+    badgeText: "PRISM // GLASS",
+    modalTitle: "Claim Prism Card",
+    cardSubtitle: "OPTICAL STUDY",
+    cardTitle: "Refracted Note",
+    message: "Light bends; clarity stays.",
+    bgPrimary: "#0b1426",
+    bgSecondary: "#060a14",
+    accent: "#38bdf8",
+    border: "#a78bfa",
+    textPrimary: "#f8fafc",
+    textMuted: "#cbd5e1",
+  },
+  cad: {
+    id: "cad",
+    triggerLabel: "Claim CAD Pass",
+    badgeText: "CAD // GRID",
+    modalTitle: "Claim CAD Card",
+    cardSubtitle: "DRAFT SHEET",
+    cardTitle: "Spec Stamp",
+    message: "Aligned to grid, ready for review.",
+    bgPrimary: "#081933",
+    bgSecondary: "#040d1b",
+    accent: "#3b82f6",
+    border: "#60a5fa",
+    textPrimary: "#eff6ff",
+    textMuted: "#93c5fd",
+  },
+};
+
+const DEFAULT_CARD: FlavorCardConfig = {
+  id: "default",
+  triggerLabel: "Claim Keepsake",
+  badgeText: "SEASONAL NOTE",
+  modalTitle: "Claim Seasonal Card",
+  cardSubtitle: "OPEN EDITION",
+  cardTitle: "Guest Card",
+  message: "Good to have you stop by — here is a keepsake for the run.",
+  bgPrimary: "#0b1120",
+  bgSecondary: "#05080f",
+  accent: "#ff4d00",
+  border: "#ff4d00",
+  textPrimary: "#f8fafc",
+  textMuted: "#cbd5e1",
+};
+
+function formatSeasonDate(now = new Date()): string {
+  return now.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function drawSnowflakeCanvas(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius: number,
+  alpha = 0.45
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = alpha;
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 6; i++) {
+    ctx.rotate(Math.PI / 3);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -radius);
+    ctx.moveTo(0, -radius * 0.55);
+    ctx.lineTo(-radius * 0.25, -radius * 0.78);
+    ctx.moveTo(0, -radius * 0.55);
+    ctx.lineTo(radius * 0.25, -radius * 0.78);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawLanternCanvas(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  topY: number,
+  scale: number,
+  accent: string
+) {
+  ctx.save();
+  ctx.translate(cx, topY);
+  ctx.scale(scale, scale);
+
+  // Warm ambient aura
+  const glow = ctx.createRadialGradient(0, 92, 6, 0, 92, 95);
+  glow.addColorStop(0, "rgba(251, 191, 36, 0.55)");
+  glow.addColorStop(0.55, "rgba(217, 119, 6, 0.18)");
+  glow.addColorStop(1, "rgba(217, 119, 6, 0)");
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(0, 92, 95, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Suspension chain & ring
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(0, -96, 8, 0, Math.PI * 2);
+  ctx.moveTo(0, -88);
+  ctx.lineTo(0, -28);
+  ctx.stroke();
+
+  // Crown cap
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.moveTo(-22, -22);
+  ctx.lineTo(0, -40);
+  ctx.lineTo(22, -22);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillRect(-32, -24, 64, 8);
+
+  // Lantern body (fanoos silhouette)
+  ctx.beginPath();
+  ctx.moveTo(-30, -16);
+  ctx.quadraticCurveTo(-56, 36, -34, 96);
+  ctx.lineTo(34, 96);
+  ctx.quadraticCurveTo(56, 36, 30, -16);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(254, 243, 199, 0.12)";
+  ctx.fill();
+  ctx.stroke();
+
+  // Inner ribs & lattice
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(0, -16);
+  ctx.lineTo(0, 96);
+  ctx.moveTo(-36, 40);
+  ctx.lineTo(36, 40);
+  ctx.ellipse(0, 40, 20, 52, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Candle core
+  ctx.fillStyle = "#fef08a";
+  ctx.beginPath();
+  ctx.ellipse(0, 48, 9, 18, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Base & tassel
+  ctx.fillStyle = accent;
+  ctx.fillRect(-26, 96, 52, 8);
+  ctx.beginPath();
+  ctx.moveTo(-16, 104);
+  ctx.lineTo(0, 122);
+  ctx.lineTo(16, 104);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(0, 122);
+  ctx.lineTo(0, 152);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawCardMotifCanvas(ctx: CanvasRenderingContext2D, cfg: FlavorCardConfig) {
+  ctx.save();
+  ctx.strokeStyle = cfg.accent;
+  ctx.fillStyle = cfg.accent;
+
+  if (cfg.id === "eid-adha") {
+    drawLanternCanvas(ctx, 185, 145, 1.05, cfg.accent);
+    drawLanternCanvas(ctx, 1215, 145, 1.05, cfg.accent);
+    drawLanternCanvas(ctx, 295, 125, 0.62, cfg.border);
+    drawLanternCanvas(ctx, 1105, 125, 0.62, cfg.border);
+  } else if (cfg.id === "eid-fitr") {
+    const moonGlow = ctx.createRadialGradient(1185, 175, 12, 1185, 175, 130);
+    moonGlow.addColorStop(0, "rgba(234, 179, 8, 0.35)");
+    moonGlow.addColorStop(1, "rgba(234, 179, 8, 0)");
+    ctx.fillStyle = moonGlow;
+    ctx.beginPath();
+    ctx.arc(1185, 175, 130, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crescent
+    ctx.fillStyle = cfg.accent;
+    ctx.beginPath();
+    ctx.arc(1185, 175, 58, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = cfg.bgPrimary;
+    ctx.beginPath();
+    ctx.arc(1210, 160, 50, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Filigree stars
+    ctx.fillStyle = cfg.accent;
+    for (const [sx, sy, sr] of [
+      [205, 155, 14],
+      [270, 210, 7],
+      [1085, 135, 9],
+      [1265, 245, 6],
+    ]) {
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - sr);
+      ctx.lineTo(sx + sr * 0.35, sy - sr * 0.35);
+      ctx.lineTo(sx + sr, sy);
+      ctx.lineTo(sx + sr * 0.35, sy + sr * 0.35);
+      ctx.lineTo(sx, sy + sr);
+      ctx.lineTo(sx - sr * 0.35, sy + sr * 0.35);
+      ctx.lineTo(sx - sr, sy);
+      ctx.lineTo(sx - sr * 0.35, sy - sr * 0.35);
+      ctx.closePath();
+      ctx.fill();
+    }
+  } else if (cfg.id === "snow") {
+    const frost = ctx.createLinearGradient(0, 62, 0, 260);
+    frost.addColorStop(0, "rgba(186, 230, 253, 0.22)");
+    frost.addColorStop(1, "rgba(186, 230, 253, 0)");
+    ctx.fillStyle = frost;
+    ctx.fillRect(62, 62, 1276, 198);
+
+    drawSnowflakeCanvas(ctx, 180, 170, 42, 0.55);
+    drawSnowflakeCanvas(ctx, 1220, 170, 42, 0.55);
+    drawSnowflakeCanvas(ctx, 240, 725, 26, 0.35);
+    drawSnowflakeCanvas(ctx, 1160, 725, 26, 0.35);
+  } else if (cfg.id === "cyber") {
+    ctx.font = "bold 16px ui-monospace, SFMono-Regular, Menlo, monospace";
+    const cols = [125, 175, 1225, 1275];
+    const glyphs = ["0x7F", "A4", "9C", "E1", "FF", "19", "B0", "5D"];
+    cols.forEach((x, idx) => {
+      for (let r = 0; r < 10; r++) {
+        ctx.globalAlpha = Math.max(0.08, 0.55 - r * 0.05);
+        ctx.fillText(glyphs[(r + idx * 2) % glyphs.length], x, 130 + r * 34);
+      }
+    });
+  } else if (cfg.id === "embers" || cfg.id === "forge") {
+    const heat = ctx.createLinearGradient(0, 560, 0, 860);
+    heat.addColorStop(0, "rgba(255, 77, 0, 0)");
+    heat.addColorStop(1, "rgba(255, 77, 0, 0.34)");
+    ctx.fillStyle = heat;
+    ctx.fillRect(62, 560, 1276, 300);
+
+    const sparks: Array<[number, number, number, number]> = [
+      [210, 760, 5, 0.7], [260, 690, 3.5, 0.5], [330, 790, 4, 0.6],
+      [1190, 750, 5, 0.7], [1135, 680, 3, 0.5], [1070, 785, 4.5, 0.6],
+    ];
+    for (const [sx, sy, sr, sa] of sparks) {
+      ctx.globalAlpha = sa;
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (cfg.id === "scanline") {
+    ctx.globalAlpha = 0.14;
+    for (let y = 70; y < 830; y += 8) {
+      ctx.fillRect(68, y, 1264, 2);
+    }
+    ctx.globalAlpha = 0.85;
+    ctx.lineWidth = 4;
+    const len = 46;
+    for (const [cx, cy, dx, dy] of [
+      [90, 90, 1, 1],
+      [1310, 90, -1, 1],
+      [90, 810, 1, -1],
+      [1310, 810, -1, -1],
+    ]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * len, cy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx, cy + dy * len);
+      ctx.stroke();
+    }
+  } else if (cfg.id === "pcb") {
+    ctx.lineWidth = 3;
+    ctx.globalAlpha = 0.65;
+    ctx.beginPath();
+    ctx.moveTo(85, 160); ctx.lineTo(225, 160); ctx.lineTo(275, 210); ctx.lineTo(350, 210);
+    ctx.moveTo(1315, 740); ctx.lineTo(1175, 740); ctx.lineTo(1125, 690); ctx.lineTo(1050, 690);
+    ctx.stroke();
+    for (const [px, py] of [[350, 210], [1050, 690], [85, 160], [1315, 740]]) {
+      ctx.beginPath();
+      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (cfg.id === "glass") {
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    const ribbon = ctx.createLinearGradient(120, 90, 1280, 810);
+    ribbon.addColorStop(0, cfg.accent);
+    ribbon.addColorStop(0.5, "#ffffff");
+    ribbon.addColorStop(1, cfg.border);
+    ctx.fillStyle = ribbon;
+    ctx.beginPath();
+    ctx.moveTo(120, 810);
+    ctx.lineTo(440, 90);
+    ctx.lineTo(590, 90);
+    ctx.lineTo(270, 810);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  } else if (cfg.id === "cad") {
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = 0.55;
+    ctx.setLineDash([8, 6]);
+    ctx.strokeRect(105, 105, 1190, 690);
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(700, 72); ctx.lineTo(700, 112);
+    ctx.moveTo(700, 788); ctx.lineTo(700, 828);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+function CardMotifOverlay({ flavor, accent }: { flavor: string; accent: string }) {
+  if (flavor === "eid-adha") {
+    return (
+      <svg
+        viewBox="0 0 600 130"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 w-full opacity-95"
+      >
+        <defs>
+          <radialGradient id="lanternGlowL" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stopColor="#fef08a" stopOpacity="0.65" />
+            <stop offset="60%" stopColor="#d97706" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#d97706" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <g transform="translate(82,0)">
+          <circle cx="0" cy="68" r="46" fill="url(#lanternGlowL)" />
+          <line x1="0" y1="0" x2="0" y2="24" stroke={accent} strokeWidth="2" />
+          <polygon points="-14,24 14,24 22,38 0,28 -22,38" fill={accent} />
+          <path d="M-18,38 Q-34,68 -20,98 L20,98 Q34,68 18,38 Z" fill="rgba(254,243,199,0.14)" stroke={accent} strokeWidth="2" />
+          <line x1="0" y1="38" x2="0" y2="98" stroke={accent} strokeWidth="1.2" />
+          <ellipse cx="0" cy="70" rx="5" ry="10" fill="#fef08a" />
+          <polygon points="-12,98 0,112 12,98" fill={accent} />
+        </g>
+        <g transform="translate(518,0)">
+          <circle cx="0" cy="68" r="46" fill="url(#lanternGlowL)" />
+          <line x1="0" y1="0" x2="0" y2="24" stroke={accent} strokeWidth="2" />
+          <polygon points="-14,24 14,24 22,38 0,28 -22,38" fill={accent} />
+          <path d="M-18,38 Q-34,68 -20,98 L20,98 Q34,68 18,38 Z" fill="rgba(254,243,199,0.14)" stroke={accent} strokeWidth="2" />
+          <line x1="0" y1="38" x2="0" y2="98" stroke={accent} strokeWidth="1.2" />
+          <ellipse cx="0" cy="70" rx="5" ry="10" fill="#fef08a" />
+          <polygon points="-12,98 0,112 12,98" fill={accent} />
+        </g>
+      </svg>
+    );
+  }
+  if (flavor === "eid-fitr") {
+    return (
+      <svg
+        viewBox="0 0 600 120"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 w-full opacity-90"
+      >
+        <path
+          d="M530,24 A28,28 0 1,0 554,66 A22,22 0 1,1 530,24 Z"
+          fill={accent}
+        />
+        <polygon points="75,28 79,40 92,44 79,48 75,60 71,48 58,44 71,40" fill={accent} opacity="0.85" />
+        <circle cx="112" cy="66" r="2.5" fill={accent} opacity="0.7" />
+        <circle cx="496" cy="78" r="2.5" fill={accent} opacity="0.7" />
+      </svg>
+    );
+  }
+  if (flavor === "scanline") {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-2 border border-cyan-400/35"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(to bottom, rgba(0,212,255,0.06) 0px, rgba(0,212,255,0.06) 1px, transparent 1px, transparent 4px)",
+        }}
+      />
+    );
+  }
+  if (flavor === "pcb" || flavor === "cad") {
+    return (
+      <svg
+        viewBox="0 0 600 320"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+      >
+        <path
+          d="M16,44 H88 L112,68 H160 M584,276 H512 L488,252 H440"
+          fill="none"
+          stroke={accent}
+          strokeWidth="2"
+        />
+        <circle cx="160" cy="68" r="4" fill={accent} />
+        <circle cx="440" cy="252" r="4" fill={accent} />
+      </svg>
+    );
+  }
+  if (flavor === "glass") {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-20"
+        style={{
+          background:
+            "linear-gradient(115deg, transparent 22%, rgba(255,255,255,0.55) 36%, transparent 48%)",
+        }}
+      />
+    );
+  }
+  if (flavor === "forge" || flavor === "embers") {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 opacity-60"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 100%, rgba(255,77,0,0.45), transparent 72%)",
+        }}
+      />
+    );
+  }
+  return null;
+}
+function renderCardToCanvas(
+  cfg: FlavorCardConfig,
+  name: string,
+  role: string,
+  serial: string,
+  issuedOn: string
+): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1400;
+  canvas.height = 900;
+  const ctx = canvas.getContext("2d")!;
+
+  const grad = ctx.createLinearGradient(0, 0, 1400, 900);
+  grad.addColorStop(0, cfg.bgPrimary);
+  grad.addColorStop(1, cfg.bgSecondary);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1400, 900);
+
+  ctx.strokeStyle = "rgba(255,255,255,0.035)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= 1400; x += 50) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, 900);
+    ctx.stroke();
+  }
+  for (let y = 0; y <= 900; y += 50) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(1400, y);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = cfg.border;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(42, 42, 1316, 816);
+
+  ctx.strokeStyle = "rgba(255,255,255,0.18)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(62, 62, 1276, 776);
+  drawCardMotifCanvas(ctx, cfg);
+
+  ctx.textAlign = "center";
+  ctx.font = "bold 19px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = cfg.accent;
+  ctx.fillText(cfg.cardSubtitle, 700, 210);
+
+  ctx.font = "bold 64px Georgia, serif";
+  ctx.fillStyle = cfg.textPrimary;
+  ctx.fillText(cfg.cardTitle, 700, 305);
+
+  ctx.strokeStyle = cfg.accent;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(490, 365);
+  ctx.lineTo(910, 365);
+  ctx.stroke();
+
+  ctx.font = "18px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = cfg.textMuted;
+  ctx.fillText("PRESENTED TO", 700, 425);
+
+  const displayName = name.trim() || "Valued Visitor";
+  const fontSize = displayName.length > 24 ? 52 : displayName.length > 18 ? 60 : 72;
+  ctx.font = `bold ${fontSize}px system-ui, -apple-system, sans-serif`;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(displayName, 700, 515);
+
+  if (role.trim()) {
+    ctx.font = "600 24px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = cfg.accent;
+    ctx.fillText(role.trim().toUpperCase(), 700, 565);
+  }
+
+  ctx.font = "24px system-ui, -apple-system, sans-serif";
+  ctx.fillStyle = cfg.textMuted;
+  ctx.fillText(cfg.message, 700, 645);
+
+  // Two-column footer only (no extra center brand stamp)
+  ctx.textAlign = "left";
+  ctx.font = "bold 18px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.fillStyle = cfg.textMuted;
+  ctx.fillText(`SERIAL: ${serial}`, 115, 765);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = cfg.textMuted;
+  ctx.fillText(`ISSUED: ${issuedOn}`, 1285, 765);
+
+  return canvas;
+}
 
 export function VisitorCertificate() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [flavor, setFlavor] = useState<string>("none");
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [email, setEmail] = useState("");
   const [serial, setSerial] = useState("ZN-PENDING-26");
-  const [issuedOn, setIssuedOn] = useState("2026");
+  const [issuedOn, setIssuedOn] = useState(() => formatSeasonDate());
   const [step, setStep] = useState<"FORM" | "PREVIEW">("FORM");
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentDateLabel = formatSeasonDate(now);
+
+  const cardConfig = FLAVOR_CARDS[flavor] ?? DEFAULT_CARD;
+  const seasonYearKey = `${cardConfig.id}:${currentYear}`;
+  const claimedKey = `zolf_nexus_cert_claimed_${seasonYearKey}`;
+  const dismissedKey = `zolf_nexus_cert_dismissed_${seasonYearKey}`;
+
   useEffect(() => {
     setMounted(true);
+    const readFlavor = () => {
+      const attr = document.documentElement.getAttribute("data-flavor") || "none";
+      setFlavor(attr);
+    };
+    readFlavor();
 
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved) {
+    const observer = new MutationObserver(readFlavor);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-flavor"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    // 1. Check if already claimed for this exact season & year
+    const exactSaved = window.localStorage.getItem(claimedKey);
+    if (exactSaved) {
       try {
-        const parsed = JSON.parse(saved);
+        const parsed = JSON.parse(exactSaved) as SavedCardRecord;
         if (parsed?.name) setName(parsed.name);
-        if (parsed?.role) setRole(parsed.role);
+        if (parsed?.role) setRole(parsed.role || "");
         if (parsed?.serial) setSerial(parsed.serial);
-        if (parsed?.issuedOn) setIssuedOn(parsed.issuedOn);
+        setIssuedOn(parsed?.issuedOn || currentDateLabel);
         setStep("PREVIEW");
       } catch {
         // ignore corrupt storage
@@ -37,17 +725,62 @@ export function VisitorCertificate() {
       return;
     }
 
-    // If user previously clicked Skip, don't auto-pop again
-    if (window.localStorage.getItem(DISMISSED_KEY) === "1") {
+    // 2. Check master claim from an earlier season or prior year
+    const masterSaved = window.localStorage.getItem(MASTER_CLAIMED_KEY);
+    if (masterSaved) {
+      try {
+        const parsed = JSON.parse(masterSaved) as SavedCardRecord;
+        if (parsed?.name) setName(parsed.name);
+        if (parsed?.role) setRole(parsed.role || "");
+        if (parsed?.serial) setSerial(parsed.serial);
+
+        const isNewYearOrSeason =
+          parsed.year !== currentYear || parsed.season !== cardConfig.id;
+        const syncedDate = isNewYearOrSeason
+          ? currentDateLabel
+          : parsed.issuedOn || currentDateLabel;
+
+        const syncedRecord: SavedCardRecord = {
+          name: parsed.name,
+          role: parsed.role || "",
+          serial: parsed.serial,
+          season: cardConfig.id,
+          year: currentYear,
+          issuedOn: syncedDate,
+        };
+
+        setIssuedOn(syncedDate);
+        window.localStorage.setItem(claimedKey, JSON.stringify(syncedRecord));
+        window.localStorage.setItem(MASTER_CLAIMED_KEY, JSON.stringify(syncedRecord));
+        setStep("PREVIEW");
+        setNotice(
+          parsed.year !== currentYear
+            ? `Updated for ${currentYear} ${cardConfig.cardTitle}.`
+            : `Updated to match the active ${cardConfig.cardTitle} season.`
+        );
+      } catch {
+        // ignore corrupt storage
+      }
+      return;
+    }
+
+    // 3. Anti-spam for dismissed modal in same season/year or same year master dismiss
+    setStep("FORM");
+    const masterDismissedYear = window.localStorage.getItem(MASTER_DISMISSED_KEY);
+    if (
+      window.localStorage.getItem(dismissedKey) === "1" ||
+      masterDismissedYear === String(currentYear)
+    ) {
       return;
     }
 
     const timer = setTimeout(() => setOpen(true), 1200);
     return () => clearTimeout(timer);
-  }, []);
+  }, [mounted, claimedKey, dismissedKey, cardConfig.id, cardConfig.cardTitle, currentYear, currentDateLabel]);
 
   const handleDismiss = () => {
-    window.localStorage.setItem(DISMISSED_KEY, "1");
+    window.localStorage.setItem(dismissedKey, "1");
+    window.localStorage.setItem(MASTER_DISMISSED_KEY, String(currentYear));
     setOpen(false);
   };
 
@@ -65,171 +798,83 @@ export function VisitorCertificate() {
       const res = await fetch("/api/certificates", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: cleanName, role: role.trim(), email: cleanEmail }),
+        body: JSON.stringify({
+          name: cleanName,
+          role: role.trim(),
+          email: cleanEmail,
+        }),
       });
 
       const data = await res.json();
       if (!res.ok) {
-        setError(data?.error || "Could not issue credential. Please try again.");
+        setError(data?.error || "Could not issue card. Please try again.");
         return;
       }
 
       const cert = data.certificate;
-      setName(cert.name);
-      setRole(cert.role);
-      setSerial(cert.serial);
-      setIssuedOn(cert.issuedOn);
+      const record: SavedCardRecord = {
+        name: cert.name,
+        role: cert.role || "",
+        serial: cert.serial,
+        season: cardConfig.id,
+        year: currentYear,
+        issuedOn: currentDateLabel,
+      };
 
-      // Email is intentionally NOT stored in localStorage or rendered on the certificate
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cert));
-      window.localStorage.removeItem(DISMISSED_KEY);
+      setName(record.name);
+      setRole(record.role || "");
+      setSerial(record.serial);
+      setIssuedOn(record.issuedOn);
+
+      // Email is intentionally NOT stored in localStorage or rendered on the card
+      window.localStorage.setItem(claimedKey, JSON.stringify(record));
+      window.localStorage.setItem(MASTER_CLAIMED_KEY, JSON.stringify(record));
+      window.localStorage.removeItem(dismissedKey);
+      window.localStorage.removeItem(MASTER_DISMISSED_KEY);
 
       if (data.alreadyIssued) {
-        setNotice("A credential was already issued for this email â€” restored your original record.");
+        setNotice("Already issued for this email — showing your saved card.");
       }
       setStep("PREVIEW");
     } catch {
-      setError("Network error while verifying credential.");
+      setError("Network error while issuing card. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handlePrint = () => {
-    const el = document.getElementById("zolf-printable-cert");
-    if (!el) return;
+  const handleDownloadPNG = () => {
+    const canvas = renderCardToCanvas(cardConfig, name, role, serial, issuedOn);
+    const link = document.createElement("a");
+    link.download = `zolf-nexus-${cardConfig.id}-${currentYear}-${serial}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
 
-    const win = window.open("", "_blank", "width=1100,height=780");
+  const handlePrintPDF = () => {
+    const canvas = renderCardToCanvas(cardConfig, name, role, serial, issuedOn);
+    const dataUrl = canvas.toDataURL("image/png");
+    const win = window.open("", "_blank", "width=1000,height=700");
     if (!win) {
       window.print();
       return;
     }
-
-    win.document.write(`<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ZOLF // NEXUS â€” Credential ${serial}</title>
-  <style>
-    @page { size: landscape; margin: 0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #ffffff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .cert-sheet {
-      width: 100%;
-      max-width: 980px;
-      border: 4px solid #0f172a;
-      background: #ffffff;
-      padding: 40px 48px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 540px;
-    }
-    .corner { position: absolute; width: 22px; height: 22px; border-color: var(--zolf-accent); border-style: solid; }
-    .tl { top: 12px; left: 12px; border-width: 3px 0 0 3px; }
-    .tr { top: 12px; right: 12px; border-width: 3px 3px 0 0; }
-    .bl { bottom: 12px; left: 12px; border-width: 0 0 3px 3px; }
-    .br { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; }
-    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 16px; }
-    .brand { color: var(--zolf-accent); font-size: 13px; font-weight: 800; letter-spacing: 0.25em; }
-    .subtitle { color: #0f172a; font-size: 12px; font-weight: 900; letter-spacing: 0.1em; margin-top: 4px; text-transform: uppercase; }
-    .serial-wrap { text-align: right; font-size: 11px; color: #64748b; font-weight: 700; }
-    .serial-val { color: #0f172a; font-size: 13px; margin-top: 2px; }
-    .body { text-align: center; padding: 36px 0; }
-    .intro { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: #64748b; text-transform: uppercase; }
-    .name { font-family: system-ui, -apple-system, sans-serif; font-size: 46px; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: -0.02em; margin-top: 10px; }
-    .role { display: inline-block; background: #0f172a; color: var(--zolf-accent); font-size: 12px; font-weight: 800; letter-spacing: 0.18em; padding: 5px 14px; margin-top: 12px; text-transform: uppercase; }
-    .desc { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: #334155; max-width: 540px; margin: 22px auto 0; line-height: 1.6; }
-    .footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; border-top: 2px solid #0f172a; padding-top: 20px; }
-    .meta-label { font-size: 10px; color: #94a3b8; font-weight: 700; letter-spacing: 0.12em; }
-    .meta-val { font-size: 13px; color: #0f172a; font-weight: 800; margin-top: 3px; text-transform: uppercase; }
-    .meta-sub { font-size: 10px; color: #64748b; margin-top: 3px; }
-    .stamp-wrap { display: flex; justify-content: center; }
-    .sig-wrap { text-align: right; }
-    .sig-line { border-top: 1.5px solid #0f172a; padding-top: 6px; margin-top: 4px; display: inline-block; min-width: 190px; }
-  </style>
-</head>
-<body>
-  <div class="cert-sheet">
-    <span class="corner tl"></span><span class="corner tr"></span>
-    <span class="corner bl"></span><span class="corner br"></span>
-    <div class="header">
-      <div>
-        <div class="brand">ZOLF // NEXUS</div>
-        <div class="subtitle">First-Contact Access Credential</div>
-      </div>
-      <div class="serial-wrap">
-        <div>SERIAL</div>
-        <div class="serial-val">${serial}</div>
-      </div>
-    </div>
-    <div class="body">
-      <div class="intro">This certifies that</div>
-      <div class="name">${name || "Guest Operator"}</div>
-      <div class="role">${role || "Guest Operator"}</div>
-      <p class="desc">has established verified first contact with the ZOLF // NEXUS offensive security &amp; full-stack engineering portfolio system.</p>
-    </div>
-    <div class="footer">
-      <div>
-        <div class="meta-label">ISSUED ON</div>
-        <div class="meta-val">${issuedOn}</div>
-        <div class="meta-sub">RWP // 33.6Â°N</div>
-      </div>
-      <div class="stamp-wrap">
-        <svg viewBox="0 0 120 120" width="104" height="104" style="transform: rotate(-12deg);">
-          <defs>
-            <path id="stTop" d="M 18,60 A 42,42 0 1,1 102,60" />
-            <path id="stBot" d="M 102,60 A 42,42 0 1,1 18,60" />
-          </defs>
-          <circle cx="60" cy="60" r="54" fill="#fff7ed" fill-opacity="0.45" stroke="var(--zolf-accent)" stroke-width="3.5" />
-          <circle cx="60" cy="60" r="47" fill="none" stroke="var(--zolf-accent)" stroke-width="1.2" stroke-dasharray="3 2" />
-          <circle cx="60" cy="60" r="31" fill="none" stroke="var(--zolf-accent)" stroke-width="1.5" />
-          <text fill="var(--zolf-accent)" font-size="8.2" font-weight="800" letter-spacing="2.4" font-family="monospace">
-            <textPath href="#stTop" startOffset="50%" text-anchor="middle">â€¢ VERIFIED CREDENTIAL â€¢</textPath>
-          </text>
-          <text fill="var(--zolf-accent)" font-size="8" font-weight="800" letter-spacing="2.2" font-family="monospace">
-            <textPath href="#stBot" startOffset="50%" text-anchor="middle">â€¢ ZOLF // NEXUS 2026 â€¢</textPath>
-          </text>
-          <text x="60" y="58" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900" letter-spacing="1.8" font-family="monospace">ZOLF</text>
-          <line x1="38" y1="63" x2="82" y2="63" stroke="var(--zolf-accent)" stroke-width="1.2" />
-          <text x="60" y="73" text-anchor="middle" fill="var(--zolf-accent)" font-size="6.5" font-weight="700" letter-spacing="1.6" font-family="monospace">OFFICIAL SEAL</text>
-        </svg>
-      </div>
-      <div class="sig-wrap">
-        <svg viewBox="0 0 240 64" width="175" height="46" fill="none">
-          <path d="M12 18 C22 10, 44 8, 52 12 C56 14, 34 30, 18 44 C14 48, 22 49, 44 43" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M44 43 C50 32, 56 31, 56 38 C56 44, 48 45, 52 37 C56 29, 64 14, 65 13 C66 12, 60 35, 62 42 C63 45, 68 35, 73 34 C76 34, 75 42, 79 42 C84 42, 87 34, 91 34 C93 34, 92 42, 96 42 C100 42, 105 34, 109 34 C112 34, 111 41, 114 42 C117 43, 121 37, 123 34 C124 32, 122 42, 126 42 C131 42, 136 19, 138 15 C139 13, 132 38, 135 42 C138 45, 145 35, 147 37 C148 39, 144 43, 148 42" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="123" cy="27" r="1.4" fill="#0f172a" />
-          <path d="M158 44 C162 24, 168 14, 170 15 C172 17, 171 34, 173 35 C175 36, 182 18, 184 18 C186 18, 185 38, 189 40 C193 42, 198 34, 202 35 C205 36, 204 41, 209 40 C214 39, 222 33, 229 32" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M16 53 C68 48, 152 46, 226 44" stroke="var(--zolf-accent)" stroke-width="1.5" stroke-linecap="round" />
-        </svg>
-        <div class="sig-line">
-          <div class="meta-val">Zohaib Madni</div>
-          <div class="meta-sub">Authorized Issuer // ZOLF</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script>
-    window.onload = () => {
-      setTimeout(() => { window.print(); }, 200);
-    };
-  <\/script>
-</body>
-</html>`);
+    win.document.write(`
+      <!doctype html>
+      <html>
+        <head>
+          <title>${cardConfig.cardTitle} - ${name}</title>
+          <style>
+            @page { size: landscape; margin: 0; }
+            body { margin: 0; display: flex; align-items: center; justify-content: center; background: #000; height: 100vh; }
+            img { max-width: 100%; max-height: 100%; object-fit: contain; }
+          </style>
+        </head>
+        <body>
+          <img src="${dataUrl}" onload="window.print();" />
+        </body>
+      </html>
+    `);
     win.document.close();
   };
 
@@ -237,336 +882,197 @@ export function VisitorCertificate() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="print:hidden fixed bottom-5 left-5 z-40 flex items-center gap-2 border-2 border-[#0f172a] bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] shadow-[4px_4px_0_#0f172a] transition hover:-translate-y-0.5 hover:border-[var(--zolf-accent)] hover:shadow-[4px_4px_0_var(--zolf-accent)]"
-      >
-        <Award className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
-        {step === "PREVIEW" ? "My Credential" : "Claim Credential"}
-      </button>
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="fixed bottom-5 left-5 z-40 flex items-center gap-2 border-2 px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider shadow-lg transition hover:-translate-y-0.5 print:hidden"
+          style={{
+            backgroundColor: cardConfig.bgPrimary,
+            borderColor: cardConfig.accent,
+            color: cardConfig.textPrimary,
+          }}
+        >
+          <Award className="h-3.5 w-3.5" style={{ color: cardConfig.accent }} />
+          {step === "PREVIEW" ? `View ${cardConfig.cardTitle}` : cardConfig.triggerLabel}
+        </button>
+      )}
 
       {open && (
-        <div className="print:static print:bg-white print:p-0 fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0f172a]/80 p-3 backdrop-blur-sm sm:p-4">
-          <div className="print:max-w-none print:border-0 print:shadow-none relative w-full max-w-2xl border-2 border-[#0f172a] bg-white shadow-[10px_10px_0_var(--zolf-accent)]">
-            <div className="print:hidden flex items-center justify-between border-b-2 border-[#0f172a] bg-[#0f172a] px-5 py-3 text-white">
-              <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest">
-                <ShieldCheck className="h-4 w-4 text-[var(--zolf-accent)]" />
-                <span>ZOLF // NEXUS â€” First-Contact Credential</span>
-              </div>
-              <button
-                type="button"
-                onClick={handleDismiss}
-                aria-label="Close certificate modal"
-                className="p-1 text-slate-400 transition hover:text-[var(--zolf-accent)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm print:bg-white print:p-0">
+          <div
+            className="relative w-full max-w-2xl border-2 p-6 shadow-2xl"
+            style={{
+              backgroundColor: cardConfig.bgPrimary,
+              borderColor: cardConfig.accent,
+              color: cardConfig.textPrimary,
+            }}
+          >
+            <button
+              type="button"
+              onClick={handleDismiss}
+              aria-label="Close"
+              className="absolute right-4 top-4 border p-1.5 transition hover:opacity-80 print:hidden"
+              style={{ borderColor: cardConfig.accent, color: cardConfig.textPrimary }}
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div
+              className="mb-4 flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+              style={{ color: cardConfig.accent }}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              {cardConfig.badgeText}
             </div>
 
             {step === "FORM" ? (
-              <form onSubmit={handleGenerate} className="print:hidden space-y-5 p-6 sm:p-8">
-                <div>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--zolf-accent)]">
-                    CLEARANCE GRANTED // FIRST VISIT
-                  </p>
-                  <h2 className="mt-1 text-2xl font-black uppercase tracking-tight text-[#0f172a]">
-                    Claim Your Verified Visitor Credential
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                    Enter your details to generate a printable PDF certificate issued in your name. Your email is used strictly for duplicate prevention and is never printed on the certificate.
-                  </p>
-                </div>
+              <>
+                <h2 className="mb-1 text-xl font-bold">{cardConfig.modalTitle}</h2>
+                <p className="mb-5 text-xs" style={{ color: cardConfig.textMuted }}>
+                  Enter your name and email to generate your personalized downloadable card (PNG / PDF). One claim per season per year on this device.
+                </p>
 
-                {error && (
-                  <p className="border-2 border-red-500 bg-red-50 px-3 py-2 font-mono text-[11px] font-bold text-red-600">
-                    {error}
-                  </p>
-                )}
-
-                <div className="grid gap-4 sm:grid-cols-2">
+                <form onSubmit={handleGenerate} className="space-y-3">
                   <div>
-                    <label className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a]">
+                    <label className="mb-1 block font-mono text-[10px] font-bold uppercase" style={{ color: cardConfig.textMuted }}>
                       Full Name *
                     </label>
                     <input
                       type="text"
                       required
-                      maxLength={48}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Alex Mercer"
-                      className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[var(--zolf-accent)] focus:bg-white"
+                      placeholder="Your name"
+                      className="w-full border-2 bg-black/30 px-3 py-2 text-sm text-white outline-none"
+                      style={{ borderColor: cardConfig.border }}
                     />
                   </div>
+
                   <div>
-                    <label className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a]">
-                      Role / Organization (Optional)
+                    <label className="mb-1 block font-mono text-[10px] font-bold uppercase" style={{ color: cardConfig.textMuted }}>
+                      Role / Title (Optional)
                     </label>
                     <input
                       type="text"
-                      maxLength={48}
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
-                      placeholder="e.g. Security Analyst / Recruiter"
-                      className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[var(--zolf-accent)] focus:bg-white"
+                      placeholder="e.g. Recruiter, Developer, Friend"
+                      className="w-full border-2 bg-black/30 px-3 py-2 text-sm text-white outline-none"
+                      style={{ borderColor: "rgba(255,255,255,0.2)" }}
                     />
                   </div>
-                </div>
 
-                <div>
-                  <label className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a]">
-                    Email / Gmail * <span className="font-normal text-slate-400">(hidden on certificate)</span>
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@gmail.com"
-                    className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[var(--zolf-accent)] focus:bg-white"
-                  />
-                </div>
+                  <div>
+                    <label className="mb-1 block font-mono text-[10px] font-bold uppercase" style={{ color: cardConfig.textMuted }}>
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@gmail.com"
+                      className="w-full border-2 bg-black/30 px-3 py-2 text-sm text-white outline-none"
+                      style={{ borderColor: cardConfig.border }}
+                    />
+                  </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    1 CREDENTIAL / EMAIL
-                  </span>
-                  <div className="flex gap-2">
+                  {error && (
+                    <p className="border border-red-500/60 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+                      {error}
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <button
                       type="button"
                       onClick={handleDismiss}
-                      className="border-2 border-slate-300 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-600 transition hover:border-[#0f172a] hover:text-[#0f172a]"
+                      className="font-mono text-[11px] font-bold uppercase underline-offset-4 hover:underline"
+                      style={{ color: cardConfig.textMuted }}
                     >
-                      Skip
+                      Skip for now
                     </button>
+
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="border-2 border-[#0f172a] bg-[var(--zolf-accent)] px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#0f172a] disabled:opacity-60"
+                      className="border-2 px-5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-black transition hover:opacity-90 disabled:opacity-50"
+                      style={{
+                        backgroundColor: cardConfig.accent,
+                        borderColor: cardConfig.accent,
+                      }}
                     >
-                      {submitting ? "Verifying..." : "Generate Certificate â†’"}
+                      {submitting ? "Generating..." : cardConfig.triggerLabel}
                     </button>
                   </div>
-                </div>
-              </form>
+                </form>
+              </>
             ) : (
-              <div className="p-6 sm:p-8 print:p-0">
+              <>
                 {notice && (
-                  <p className="print:hidden mb-4 border-2 border-[var(--zolf-accent)] bg-[var(--zolf-accent-soft)] px-3 py-2 font-mono text-[10px] font-bold text-[#0f172a]">
+                  <p className="mb-3 border px-3 py-2 font-mono text-[11px]" style={{ borderColor: cardConfig.accent, color: cardConfig.textMuted }}>
                     {notice}
                   </p>
                 )}
 
                 <div
-                  id="zolf-printable-cert"
-                  className="relative overflow-hidden border-4 border-[#0f172a] bg-white p-6 sm:p-10"
+                  className="mb-5 border-2 p-6 text-center"
+                  style={{
+                    background: `linear-gradient(135deg, ${cardConfig.bgPrimary}, ${cardConfig.bgSecondary})`,
+                    borderColor: cardConfig.border,
+                  }}
                 >
-                  {/* Corner blueprint brackets */}
-                  <span className="absolute left-2.5 top-2.5 h-5 w-5 border-l-2 border-t-2 border-[var(--zolf-accent)] sm:left-3 sm:top-3" />
-                  <span className="absolute right-2.5 top-2.5 h-5 w-5 border-r-2 border-t-2 border-[var(--zolf-accent)] sm:right-3 sm:top-3" />
-                  <span className="absolute bottom-2.5 left-2.5 h-5 w-5 border-b-2 border-l-2 border-[var(--zolf-accent)] sm:bottom-3 sm:left-3" />
-                  <span className="absolute bottom-2.5 right-2.5 h-5 w-5 border-b-2 border-r-2 border-[var(--zolf-accent)] sm:bottom-3 sm:right-3" />
-
-                  {/* Header */}
-                  <div className="flex flex-col gap-2 border-b-2 border-[#0f172a] pb-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--zolf-accent)] sm:text-[11px]">
-                        ZOLF // NEXUS
-                      </p>
-                      <p className="mt-0.5 text-sm font-black uppercase tracking-wider text-[#0f172a] sm:text-xs">
-                        First-Contact Access Credential
-                      </p>
-                    </div>
-                    <div className="font-mono text-xs font-bold text-slate-500 sm:text-right sm:text-[11px]">
-                      <span className="mr-1.5 text-slate-400 sm:mr-0 sm:block">SERIAL</span>
-                      <span className="text-[#0f172a]">{serial}</span>
-                    </div>
-                  </div>
-
-                  {/* Body */}
-                  <div className="py-7 text-center sm:py-9">
-                    <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-slate-500 sm:text-[11px]">
-                      This certifies that
+                  <CardMotifOverlay flavor={cardConfig.id} accent={cardConfig.accent} />
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em]" style={{ color: cardConfig.accent }}>
+                    {cardConfig.cardSubtitle}
+                  </p>
+                  <h3 className="mt-2 font-serif text-3xl font-bold text-white">
+                    {cardConfig.cardTitle}
+                  </h3>
+                  <div className="mx-auto my-3 h-0.5 w-24" style={{ backgroundColor: cardConfig.accent }} />
+                  <p className="font-mono text-[10px] uppercase tracking-widest" style={{ color: cardConfig.textMuted }}>
+                    Presented to
+                  </p>
+                  <p className="mt-1 text-2xl font-bold text-white">{name}</p>
+                  {role && (
+                    <p className="mt-1 font-mono text-[11px] font-bold uppercase" style={{ color: cardConfig.accent }}>
+                      {role}
                     </p>
-                    <h3 className="mt-2.5 text-3xl font-black uppercase leading-tight tracking-tight text-[#0f172a] sm:text-4xl">
-                      {name || "Guest Operator"}
-                    </h3>
-                    <p className="mt-3 inline-block border border-[#0f172a] bg-[#0f172a] px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[var(--zolf-accent)] sm:text-[11px]">
-                      {role || "Guest Operator"}
-                    </p>
-                    <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-slate-700 sm:text-xs">
-                      has established verified first contact with the ZOLF // NEXUS offensive security &amp; full-stack engineering portfolio system.
-                    </p>
-                  </div>
-
-                  {/* Footer: stacked neatly on phone, 3-column on tablet/desktop & print */}
-                  <div className="grid grid-cols-1 items-center gap-6 border-t-2 border-[#0f172a] pt-5 font-mono text-xs sm:grid-cols-3 sm:items-end sm:gap-4 sm:text-[11px]">
-                    {/* Left: Issue Date */}
-                    <div className="text-center sm:text-left">
-                      <p className="text-slate-400">ISSUED ON</p>
-                      <p className="mt-0.5 text-sm font-bold uppercase text-[#0f172a] sm:text-xs">
-                        {issuedOn}
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">RWP // 33.6Â°N</p>
-                    </div>
-
-                    {/* Center: Authentic Double-Ring Ink Stamp SVG */}
-                    <div className="flex justify-center">
-                      <svg
-                        viewBox="0 0 120 120"
-                        className="h-24 w-24 -rotate-12 opacity-90 sm:h-24 sm:w-24"
-                        aria-hidden="true"
-                      >
-                        <defs>
-                          <path
-                            id="zolfStampTop"
-                            d="M 18,60 A 42,42 0 1,1 102,60"
-                          />
-                          <path
-                            id="zolfStampBottom"
-                            d="M 102,60 A 42,42 0 1,1 18,60"
-                          />
-                        </defs>
-                        {/* Outer & inner ink rings */}
-                        <circle
-                          cx="60"
-                          cy="60"
-                          r="54"
-                          fill="#fff7ed"
-                          fillOpacity="0.45"
-                          stroke="var(--zolf-accent)"
-                          strokeWidth="3.5"
-                        />
-                        <circle
-                          cx="60"
-                          cy="60"
-                          r="47"
-                          fill="none"
-                          stroke="var(--zolf-accent)"
-                          strokeWidth="1.2"
-                          strokeDasharray="3 2"
-                        />
-                        <circle
-                          cx="60"
-                          cy="60"
-                          r="31"
-                          fill="none"
-                          stroke="var(--zolf-accent)"
-                          strokeWidth="1.5"
-                        />
-                        {/* Curved seal text */}
-                        <text
-                          fill="var(--zolf-accent)"
-                          fontSize="8.2"
-                          fontWeight="800"
-                          letterSpacing="2.4"
-                          fontFamily="monospace"
-                        >
-                          <textPath href="#zolfStampTop" startOffset="50%" textAnchor="middle">
-                            â€¢ VERIFIED CREDENTIAL â€¢
-                          </textPath>
-                        </text>
-                        <text
-                          fill="var(--zolf-accent)"
-                          fontSize="8"
-                          fontWeight="800"
-                          letterSpacing="2.2"
-                          fontFamily="monospace"
-                        >
-                          <textPath href="#zolfStampBottom" startOffset="50%" textAnchor="middle">
-                            â€¢ ZOLF // NEXUS 2026 â€¢
-                          </textPath>
-                        </text>
-                        {/* Center monogram */}
-                        <text
-                          x="60"
-                          y="58"
-                          textAnchor="middle"
-                          fill="#0f172a"
-                          fontSize="14"
-                          fontWeight="900"
-                          letterSpacing="1.8"
-                          fontFamily="monospace"
-                        >
-                          ZOLF
-                        </text>
-                        <line x1="38" y1="63" x2="82" y2="63" stroke="var(--zolf-accent)" strokeWidth="1.2" />
-                        <text
-                          x="60"
-                          y="73"
-                          textAnchor="middle"
-                          fill="var(--zolf-accent)"
-                          fontSize="6.5"
-                          fontWeight="700"
-                          letterSpacing="1.6"
-                          fontFamily="monospace"
-                        >
-                          OFFICIAL SEAL
-                        </text>
-                      </svg>
-                    </div>
-
-                    {/* Right: Consistent Authorized Signature */}
-                    <div className="text-center sm:text-right">
-                      <svg
-                        viewBox="0 0 240 64"
-                        className="mx-auto mb-1 h-12 w-44 text-[#0f172a] sm:ml-auto sm:mr-0"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 18 C22 10, 44 8, 52 12 C56 14, 34 30, 18 44 C14 48, 22 49, 44 43"
-                          stroke="currentColor"
-                          strokeWidth="2.4"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M44 43 C50 32, 56 31, 56 38 C56 44, 48 45, 52 37 C56 29, 64 14, 65 13 C66 12, 60 35, 62 42 C63 45, 68 35, 73 34 C76 34, 75 42, 79 42 C84 42, 87 34, 91 34 C93 34, 92 42, 96 42 C100 42, 105 34, 109 34 C112 34, 111 41, 114 42 C117 43, 121 37, 123 34 C124 32, 122 42, 126 42 C131 42, 136 19, 138 15 C139 13, 132 38, 135 42 C138 45, 145 35, 147 37 C148 39, 144 43, 148 42"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <circle cx="123" cy="27" r="1.4" fill="currentColor" />
-                        <path
-                          d="M158 44 C162 24, 168 14, 170 15 C172 17, 171 34, 173 35 C175 36, 182 18, 184 18 C186 18, 185 38, 189 40 C193 42, 198 34, 202 35 C205 36, 204 41, 209 40 C214 39, 222 33, 229 32"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M16 53 C68 48, 152 46, 226 44"
-                          stroke="var(--zolf-accent)"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                      <div className="border-t border-[#0f172a] pt-1">
-                        <p className="text-sm font-bold uppercase text-[#0f172a] sm:text-xs">
-                          Zohaib Madni
-                        </p>
-                        <p className="text-[9px] uppercase tracking-widest text-slate-500">
-                          Authorized Issuer // ZOLF
-                        </p>
-                      </div>
-                    </div>
+                  )}
+                  <p className="mx-auto mt-3 max-w-md text-xs" style={{ color: cardConfig.textMuted }}>
+                    {cardConfig.message}
+                  </p>
+                  <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-3 font-mono text-[10px]" style={{ color: cardConfig.textMuted }}>
+                    <span>SERIAL: {serial}</span>
+                    <span>ISSUED: {issuedOn}</span>
                   </div>
                 </div>
 
-                <div className="print:hidden mt-5 flex justify-end">
+                <div className="flex flex-wrap items-center justify-end gap-3 print:hidden">
                   <button
                     type="button"
-                    onClick={handlePrint}
-                    className="flex items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)]"
+                    onClick={handlePrintPDF}
+                    className="flex items-center gap-2 border-2 px-4 py-2 font-mono text-xs font-bold uppercase transition hover:opacity-85"
+                    style={{ borderColor: cardConfig.accent, color: cardConfig.textPrimary }}
                   >
                     <Printer className="h-3.5 w-3.5" />
-                    Print / Save PDF
+                    Save / Print PDF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadPNG}
+                    className="flex items-center gap-2 border-2 px-4 py-2 font-mono text-xs font-bold uppercase text-black transition hover:opacity-90"
+                    style={{
+                      backgroundColor: cardConfig.accent,
+                      borderColor: cardConfig.accent,
+                    }}
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Download PNG
                   </button>
                 </div>
-              </div>
+              </>
             )}
           </div>
         </div>

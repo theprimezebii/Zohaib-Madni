@@ -23,7 +23,7 @@ export default async function PublicLayout({
 }) {
   await connectDB();
   const profile = await Profile.findOne({ key: "primary" })
-    .select("brandTitle navLinks socialChannels snowConfig cyberConfig embersConfig flavorTheme")
+    .select("brandTitle navLinks socialChannels snowConfig cyberConfig embersConfig flavorTheme flavorSchedule")
     .lean();
 
   const brandTitle = profile?.brandTitle || undefined;
@@ -52,32 +52,75 @@ export default async function PublicLayout({
         <NavigationProgressBar />
       </Suspense>
       <SignalCanvas />
-      <FlavorThemeSync
-        theme={profile?.flavorTheme ?? "original"}
-        activeFlavor={
-          profile?.snowConfig?.enabled
-            ? "snow"
-            : profile?.cyberConfig?.enabled
-            ? "cyber"
-            : profile?.embersConfig?.enabled
-            ? "embers"
-            : ["eid-fitr", "eid-adha", "scanline"].includes(profile?.flavorTheme ?? "")
-            ? profile?.flavorTheme
-            : "none"
-        }
-      />
+      {(() => {
+        const today = new Date().toISOString().slice(0, 10);
+        const sched = profile?.flavorSchedule;
+        const scheduleActive =
+          Boolean(sched?.enabled) &&
+          Boolean(sched?.startDate) &&
+          Boolean(sched?.endDate) &&
+          today >= (sched?.startDate ?? "") &&
+          today <= (sched?.endDate ?? "");
+
+        const resolvedFlavor = scheduleActive
+          ? sched!.flavor
+          : profile?.snowConfig?.enabled
+          ? "snow"
+          : profile?.cyberConfig?.enabled
+          ? "cyber"
+          : profile?.embersConfig?.enabled
+          ? "embers"
+          : ["eid-fitr", "eid-adha", "scanline", "pcb", "glass", "cad", "forge"].includes(profile?.flavorTheme ?? "")
+          ? profile?.flavorTheme
+          : "none";
+
+        const resolvedColor = scheduleActive
+          ? sched!.flavor
+          : profile?.flavorTheme ?? "original";
+
+        return (
+          <FlavorThemeSync
+            theme={resolvedColor}
+            activeFlavor={resolvedFlavor}
+          />
+        );
+      })()}
       <EmbersOverlay
-        enabled={profile?.embersConfig?.enabled ?? false}
+        enabled={
+          (Boolean(profile?.flavorSchedule?.enabled) &&
+            Boolean(profile?.flavorSchedule?.startDate) &&
+            Boolean(profile?.flavorSchedule?.endDate) &&
+            new Date().toISOString().slice(0, 10) >= (profile?.flavorSchedule?.startDate ?? "") &&
+            new Date().toISOString().slice(0, 10) <= (profile?.flavorSchedule?.endDate ?? "") &&
+            profile?.flavorSchedule?.flavor === "embers") ||
+          Boolean(profile?.embersConfig?.enabled)
+        }
         count={profile?.embersConfig?.count ?? 42}
         speed={profile?.embersConfig?.speed ?? 1}
       />
       <CyberRainOverlay
-        enabled={profile?.cyberConfig?.enabled ?? false}
+        enabled={
+          (Boolean(profile?.flavorSchedule?.enabled) &&
+            Boolean(profile?.flavorSchedule?.startDate) &&
+            Boolean(profile?.flavorSchedule?.endDate) &&
+            new Date().toISOString().slice(0, 10) >= (profile?.flavorSchedule?.startDate ?? "") &&
+            new Date().toISOString().slice(0, 10) <= (profile?.flavorSchedule?.endDate ?? "") &&
+            profile?.flavorSchedule?.flavor === "cyber") ||
+          Boolean(profile?.cyberConfig?.enabled)
+        }
         count={profile?.cyberConfig?.count ?? 32}
         speed={profile?.cyberConfig?.speed ?? 1}
       />
       <SnowOverlay
-        enabled={profile?.snowConfig?.enabled ?? true}
+        enabled={
+          (Boolean(profile?.flavorSchedule?.enabled) &&
+            Boolean(profile?.flavorSchedule?.startDate) &&
+            Boolean(profile?.flavorSchedule?.endDate) &&
+            new Date().toISOString().slice(0, 10) >= (profile?.flavorSchedule?.startDate ?? "") &&
+            new Date().toISOString().slice(0, 10) <= (profile?.flavorSchedule?.endDate ?? "") &&
+            profile?.flavorSchedule?.flavor === "snow") ||
+          Boolean(profile?.snowConfig?.enabled)
+        }
         count={profile?.snowConfig?.count ?? 55}
         speed={profile?.snowConfig?.speed ?? 1}
         caps={profile?.snowConfig?.caps ?? true}

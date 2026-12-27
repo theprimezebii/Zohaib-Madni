@@ -11,7 +11,7 @@ const ALLOWED_THEMES = [
   "cad",
   "eid-fitr",
   "eid-adha",
-  "scanline",
+  "scanline", "pcb", "glass", "forge",
 ] as const;
 
 type FlavorThemeId = (typeof ALLOWED_THEMES)[number];
