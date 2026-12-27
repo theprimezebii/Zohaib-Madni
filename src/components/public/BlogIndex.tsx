@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { BlueprintVisual } from "@/components/public/BlueprintVisual";
 
@@ -115,15 +115,15 @@ export function BlogIndex({ posts }: { posts: IndexedPost[] }) {
             <Link
               key={post.id}
               href={`/blog/${post.slug}`}
-              className="group flex flex-col justify-between border-2 border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827] transition hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#ff4d00]"
+              className="group flex flex-col justify-between border-2 border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827] transition hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--zolf-accent)]"
             >
               <div>
                 <div className="flex items-center justify-between border-b-2 border-[#0f172a] bg-[#0f172a] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
-                  <span className="text-[#ff4d00]">
+                  <span className="text-[var(--zolf-accent)]">
                     LOG-{String(idx + 1).padStart(2, "0")} // {post.category || "WRITEUP"}
                   </span>
                   <span className="inline-flex items-center gap-1 text-slate-300">
-                    <Clock className="h-3 w-3 text-[#ff4d00]" />
+                    <Clock className="h-3 w-3 text-[var(--zolf-accent)]" />
                     {post.readTime}
                   </span>
                 </div>
@@ -137,7 +137,7 @@ export function BlogIndex({ posts }: { posts: IndexedPost[] }) {
                 />
 
                 <div className="space-y-3 p-5">
-                  <h2 className="text-xl font-black leading-snug tracking-tight text-[#0f172a] dark:text-white transition group-hover:text-[#ff4d00]">
+                  <h2 className="text-xl font-black leading-snug tracking-tight text-[#0f172a] dark:text-white transition group-hover:text-[var(--zolf-accent)]">
                     {post.title}
                   </h2>
                   <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -160,10 +160,10 @@ export function BlogIndex({ posts }: { posts: IndexedPost[] }) {
 
               <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b1120] px-5 py-3 font-mono text-[10px] font-bold uppercase">
                 <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                  <Calendar className="h-3 w-3 text-[#ff4d00]" />
+                  <Calendar className="h-3 w-3 text-[var(--zolf-accent)]" />
                   {post.publishedAt}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[#0f172a] dark:text-white transition group-hover:text-[#ff4d00]">
+                <span className="inline-flex items-center gap-1 text-[#0f172a] dark:text-white transition group-hover:text-[var(--zolf-accent)]">
                   Read Dispatch
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
@@ -175,24 +175,24 @@ export function BlogIndex({ posts }: { posts: IndexedPost[] }) {
         <div className="overflow-x-auto border-2 border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827] shadow-[6px_6px_0_#0f172a]">
           <div className="flex items-center justify-between border-b border-slate-700 bg-[#0b1120] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
             <span>ARTICLES // {String(filtered.length).padStart(2, "0")} ENTRIES</span>
-            <span className="text-[#ff4d00]">TOPIC: {activeTag}</span>
+            <span className="text-[var(--zolf-accent)]">TOPIC: {activeTag}</span>
           </div>
           <div className="divide-y divide-slate-200">
             {filtered.map((post, idx) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group flex flex-col justify-between gap-3 border-l-4 border-l-transparent p-5 transition hover:border-l-[#ff4d00] hover:bg-slate-50 dark:bg-[#0b1120] sm:flex-row sm:items-center"
+                className="group flex flex-col justify-between gap-3 border-l-4 border-l-transparent p-5 transition hover:border-l-[var(--zolf-accent)] hover:bg-slate-50 dark:bg-[#0b1120] sm:flex-row sm:items-center"
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider">
-                    <span className="text-[#ff4d00]">
+                    <span className="text-[var(--zolf-accent)]">
                       LOG-{String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="text-slate-300">/</span>
                     <span className="text-slate-500 dark:text-slate-400">{post.publishedAt}</span>
                   </div>
-                  <h2 className="text-base font-black tracking-tight text-[#0f172a] dark:text-white transition group-hover:text-[#ff4d00]">
+                  <h2 className="text-base font-black tracking-tight text-[#0f172a] dark:text-white transition group-hover:text-[var(--zolf-accent)]">
                     {post.title}
                   </h2>
                   <p className="line-clamp-1 text-xs text-slate-600 dark:text-slate-300">{post.excerpt}</p>
@@ -202,7 +202,7 @@ export function BlogIndex({ posts }: { posts: IndexedPost[] }) {
                   <span className="bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[#0f172a] dark:text-white">
                     {post.readTime}
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:text-[#ff4d00]" />
+                  <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:text-[var(--zolf-accent)]" />
                 </div>
               </Link>
             ))}
@@ -212,4 +212,5 @@ export function BlogIndex({ posts }: { posts: IndexedPost[] }) {
     </div>
   );
 }
+
 

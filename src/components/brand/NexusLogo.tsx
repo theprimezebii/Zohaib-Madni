@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 
 interface NexusLogoProps {
   showWordmark?: boolean;
@@ -22,7 +22,7 @@ export function NexusLogo({
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <span
-        className={`relative inline-flex ${s.box} shrink-0 items-center justify-center border-2 border-[#0f172a] bg-[#0f172a] text-white shadow-[2px_2px_0_#ff4d00] dark:border-slate-700`}
+        className={`relative inline-flex ${s.box} shrink-0 items-center justify-center border-2 border-[#0f172a] bg-[#0f172a] text-white shadow-[2px_2px_0_var(--zolf-accent)] dark:border-slate-700`}
         aria-hidden="true"
       >
         <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
@@ -32,7 +32,7 @@ export function NexusLogo({
             strokeWidth="3.2"
             strokeLinecap="square"
           />
-          <circle cx="25" cy="8" r="2.3" fill="#ff4d00" />
+          <circle cx="25" cy="8" r="2.3" fill="var(--zolf-accent)" />
         </svg>
       </span>
 
@@ -41,7 +41,7 @@ export function NexusLogo({
           <span
             className={`font-mono font-black uppercase tracking-[0.16em] text-[#0f172a] dark:text-white ${s.text}`}
           >
-            ZOLF <span className="text-[#ff4d00]">//</span> NEXUS
+            ZOLF <span className="text-[var(--zolf-accent)]">//</span> NEXUS
           </span>
           <span
             className={`mt-0.5 font-mono uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 ${s.sub}`}
@@ -53,3 +53,4 @@ export function NexusLogo({
     </span>
   );
 }
+

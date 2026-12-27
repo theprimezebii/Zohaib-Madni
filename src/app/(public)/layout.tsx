@@ -10,6 +10,9 @@ import { Navbar } from "@/components/shared/Navbar";
 import { Footer } from "@/components/shared/Footer";
 import { SignalCanvas } from "@/components/public/SignalCanvas";
 import { SnowOverlay } from "@/components/public/SnowOverlay";
+import { CyberRainOverlay } from "@/components/public/CyberRainOverlay";
+import { EmbersOverlay } from "@/components/public/EmbersOverlay";
+import { FlavorThemeSync } from "@/components/public/FlavorThemeSync";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +23,7 @@ export default async function PublicLayout({
 }) {
   await connectDB();
   const profile = await Profile.findOne({ key: "primary" })
-    .select("brandTitle navLinks socialChannels snowConfig")
+    .select("brandTitle navLinks socialChannels snowConfig cyberConfig embersConfig flavorTheme")
     .lean();
 
   const brandTitle = profile?.brandTitle || undefined;
@@ -49,6 +52,17 @@ export default async function PublicLayout({
         <NavigationProgressBar />
       </Suspense>
       <SignalCanvas />
+      <FlavorThemeSync theme={profile?.flavorTheme ?? "original"} />
+      <EmbersOverlay
+        enabled={profile?.embersConfig?.enabled ?? false}
+        count={profile?.embersConfig?.count ?? 42}
+        speed={profile?.embersConfig?.speed ?? 1}
+      />
+      <CyberRainOverlay
+        enabled={profile?.cyberConfig?.enabled ?? false}
+        count={profile?.cyberConfig?.count ?? 32}
+        speed={profile?.cyberConfig?.speed ?? 1}
+      />
       <SnowOverlay
         enabled={profile?.snowConfig?.enabled ?? true}
         count={profile?.snowConfig?.count ?? 55}
@@ -70,6 +84,11 @@ export default async function PublicLayout({
     </div>
   );
 }
+
+
+
+
+
 
 
 

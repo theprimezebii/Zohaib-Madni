@@ -42,8 +42,8 @@ function CopyLineButton({ text, label = "COPY" }: { text: string; label?: string
       onClick={handleCopy}
       className={`inline-flex shrink-0 items-center gap-1.5 border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition ${
         copied
-          ? "border-[#ff4d00] bg-[#ff4d00] text-white"
-          : "border-slate-600 bg-slate-800 text-slate-200 hover:border-[#ff4d00] hover:text-white"
+          ? "border-[var(--zolf-accent)] bg-[var(--zolf-accent)] text-white"
+          : "border-slate-600 bg-slate-800 text-slate-200 hover:border-[var(--zolf-accent)] hover:text-white"
       }`}
       aria-label="Copy to clipboard"
     >
@@ -75,7 +75,7 @@ function renderInline(text: string, linksOut?: ExtractedLink[]) {
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-baseline gap-0.5 font-semibold text-[#ff4d00] underline decoration-[#ff4d00]/50 underline-offset-4 transition hover:text-[#0f172a] hover:decoration-[#0f172a]"
+          className="inline-flex items-baseline gap-0.5 font-semibold text-[var(--zolf-accent)] underline decoration-[var(--zolf-accent)]/50 underline-offset-4 transition hover:text-[#0f172a] hover:decoration-[#0f172a]"
         >
           <span>{label}</span>
           <ExternalLink className="inline h-3 w-3 shrink-0"/>
@@ -88,7 +88,7 @@ function renderInline(text: string, linksOut?: ExtractedLink[]) {
       return (
         <mark
           key={idx}
-          className="bg-[#ff4d00]/15 px-1.5 py-0.5 font-semibold text-[#0f172a] ring-1 ring-inset ring-[#ff4d00]/40"
+          className="bg-[var(--zolf-accent)]/15 px-1.5 py-0.5 font-semibold text-[#0f172a] ring-1 ring-inset ring-[var(--zolf-accent)]/40"
         >
           {part.slice(2, -2)}
         </mark>
@@ -330,10 +330,10 @@ export function DispatchContent({
           return (
             <div
               key={idx}
-              className="overflow-hidden border-2 border-[#0f172a] bg-[#0f172a] shadow-[5px_5px_0_#ff4d00]"
+              className="overflow-hidden border-2 border-[#0f172a] bg-[#0f172a] shadow-[5px_5px_0_var(--zolf-accent)]"
             >
               <div className="flex items-center justify-between border-b border-slate-700 bg-[#0b1120] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                <span className="flex items-center gap-1.5 text-[#ff4d00]">
+                <span className="flex items-center gap-1.5 text-[var(--zolf-accent)]">
                   <Terminal className="h-3.5 w-3.5"/>
                   {block.lang}
                 </span>
@@ -364,9 +364,9 @@ export function DispatchContent({
           return (
             <div
               key={idx}
-              className="flex items-start gap-3 border-2 border-[#0f172a] border-l-[6px] border-l-[#ff4d00] bg-orange-50/70 p-4 text-sm leading-relaxed text-[#0f172a]"
+              className="flex items-start gap-3 border-2 border-[#0f172a] border-l-[6px] border-l-[var(--zolf-accent)] bg-[var(--zolf-accent-soft)] p-4 text-sm leading-relaxed text-[#0f172a]"
             >
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#ff4d00]"/>
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--zolf-accent)]"/>
               <div className="min-w-0 flex-1">{renderInline(block.text)}</div>
             </div>
           );
@@ -389,7 +389,7 @@ export function DispatchContent({
                 key={idx}
                 className="flex items-center gap-2 pt-3 text-xl font-black uppercase tracking-tight text-[#0f172a]"
               >
-                <span className="inline-block h-2.5 w-2.5 bg-[#ff4d00]" />
+                <span className="inline-block h-2.5 w-2.5 bg-[var(--zolf-accent)]" />
                 {renderInline(block.text)}
               </h3>
             );
@@ -443,7 +443,7 @@ export function DispatchContent({
                 <li key={ii} className="space-y-1.5 text-sm leading-relaxed">
                   <div className="flex items-start gap-2.5">
                     <span
-                      className="mt-2 h-2 w-2 shrink-0 bg-[#ff4d00] ring-2 ring-[#ff4d00]/20"
+                      className="mt-2 h-2 w-2 shrink-0 bg-[var(--zolf-accent)] ring-2 ring-[var(--zolf-accent)]/20"
                       aria-hidden="true"
                     />
                     <span className="flex-1 text-slate-800">{renderInline(item.text)}</span>
@@ -472,7 +472,7 @@ export function DispatchContent({
             <ol key={idx} className="space-y-2 pl-1">
               {block.items.map((item, ii) => (
                 <li key={ii} className="flex items-start gap-2.5 text-sm leading-relaxed">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-[#0f172a] font-mono text-[10px] font-bold text-[#ff4d00]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-[#0f172a] font-mono text-[10px] font-bold text-[var(--zolf-accent)]">
                     {ii + 1}
                   </span>
                   <span className="flex-1">{renderInline(item)}</span>
@@ -495,9 +495,9 @@ export function DispatchContent({
 
       {/* References & External Links Ledger at Bottom */}
       {extractedLinks.length > 0 && (
-        <div className="mt-10 border-2 border-[#0f172a] bg-white shadow-[6px_6px_0_#ff4d00]">
+        <div className="mt-10 border-2 border-[#0f172a] bg-white shadow-[6px_6px_0_var(--zolf-accent)]">
           <div className="flex items-center justify-between border-b-2 border-[#0f172a] bg-[#0f172a] px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
-            <span className="flex items-center gap-1.5 text-[#ff4d00]">
+            <span className="flex items-center gap-1.5 text-[var(--zolf-accent)]">
               <Link2 className="h-3.5 w-3.5"/>
               References & Links
             </span>
@@ -523,7 +523,7 @@ export function DispatchContent({
                     href={link.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 border border-[#0f172a] bg-[#0f172a] px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white transition hover:bg-[#ff4d00] hover:border-[#ff4d00]"
+                    className="inline-flex items-center gap-1 border border-[#0f172a] bg-[#0f172a] px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white transition hover:bg-[var(--zolf-accent)] hover:border-[var(--zolf-accent)]"
                   >
                     Open
                     <ExternalLink className="h-3 w-3"/>

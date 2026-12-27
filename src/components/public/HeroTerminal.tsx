@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -42,14 +42,14 @@ function addBudgetTokens(tokens: number): number {
 }
 
 const INITIAL_LINES: Line[] = [
-  { type: "out", text: "ZOLF // NEXUS Console — Low-Token Mode (Groq -> Gemini Failover)" },
+  { type: "out", text: "ZOLF // NEXUS Console â€” Low-Token Mode (Groq -> Gemini Failover)" },
   { type: "out", text: "Type `help` (0 tokens) or ask a short question (capped per device/day)." },
 ];
 
 const BUILTIN_COMMANDS: Record<string, string> = {
   help: "Commands: whoami, projects, about, blog, gallery, contact, clear. Short questions use AI.",
-  whoami: "Zohaib Madni (ZOLF) — Security & Full-Stack. See [About](/about).",
-  projects: "Builds at [Projects](/projects) — GuardLoop, CyberSaathi, EZO.",
+  whoami: "Zohaib Madni (ZOLF) â€” Security & Full-Stack. See [About](/about).",
+  projects: "Builds at [Projects](/projects) â€” GuardLoop, CyberSaathi, EZO.",
   about: "Dossier & certs: [About](/about).",
   blog: "Notes: [Briefings](/blog).",
   gallery: "Shots: [Gallery](/gallery).",
@@ -67,7 +67,7 @@ function renderWithLinks(text: string) {
         <Link
           key={i}
           href={href}
-          className="font-bold text-[#ff4d00] underline decoration-[#ff4d00]/60 underline-offset-2 hover:text-white"
+          className="font-bold text-[var(--zolf-accent)] underline decoration-[var(--zolf-accent)]/60 underline-offset-2 hover:text-white"
         >
           {label}
         </Link>
@@ -79,7 +79,7 @@ function renderWithLinks(text: string) {
         href={href}
         target="_blank"
         rel="noreferrer"
-        className="font-bold text-[#ff4d00] underline decoration-[#ff4d00]/60 underline-offset-2 hover:text-white"
+        className="font-bold text-[var(--zolf-accent)] underline decoration-[var(--zolf-accent)]/60 underline-offset-2 hover:text-white"
       >
         {label}
       </a>
@@ -172,10 +172,10 @@ export function HeroTerminal() {
     <div className="flex flex-col bg-[#0b1120] font-mono text-xs text-slate-200">
       <div className="flex items-center justify-between border-b border-slate-700 bg-slate-950 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
         <span className="inline-flex items-center gap-2 text-white">
-          <Terminal className="h-3.5 w-3.5 text-[#ff4d00]" />
+          <Terminal className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
           zolf@nexus:~$
         </span>
-        <span className="text-emerald-400">● {remaining} TOK LEFT</span>
+        <span className="text-emerald-400">â— {remaining} TOK LEFT</span>
       </div>
 
       <div ref={scrollRef} className="h-64 space-y-2.5 overflow-y-auto p-4 leading-relaxed">
@@ -183,14 +183,14 @@ export function HeroTerminal() {
           <div key={idx} className="whitespace-pre-wrap break-words">
             {line.type === "cmd" && (
               <p className="text-white">
-                <span className="mr-2 font-bold text-[#ff4d00]">$</span>
+                <span className="mr-2 font-bold text-[var(--zolf-accent)]">$</span>
                 {line.text}
               </p>
             )}
             {line.type === "out" && <p className="text-slate-300">{renderWithLinks(line.text)}</p>}
             {line.type === "ai" && (
-              <div className="border-l-2 border-[#ff4d00] pl-3 text-slate-100">
-                <span className="mb-0.5 block text-[9px] font-bold uppercase tracking-widest text-[#ff4d00]">
+              <div className="border-l-2 border-[var(--zolf-accent)] pl-3 text-slate-100">
+                <span className="mb-0.5 block text-[9px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
                   AI // REPLY
                 </span>
                 {renderWithLinks(line.text)}
@@ -201,7 +201,7 @@ export function HeroTerminal() {
         ))}
 
         {loading && (
-          <div className="inline-flex items-center gap-2 text-[11px] text-[#ff4d00]">
+          <div className="inline-flex items-center gap-2 text-[11px] text-[var(--zolf-accent)]">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             <span>Routing query...</span>
           </div>
@@ -212,7 +212,7 @@ export function HeroTerminal() {
         onSubmit={handleSubmit}
         className="flex items-center gap-2 border-t border-slate-700 bg-slate-950 px-4 py-2.5"
       >
-        <span className="font-bold text-[#ff4d00]">$</span>
+        <span className="font-bold text-[var(--zolf-accent)]">$</span>
         <input
           type="text"
           value={input}
@@ -224,7 +224,7 @@ export function HeroTerminal() {
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-1 border border-slate-600 px-2.5 py-1 text-[10px] font-bold uppercase text-slate-200 transition hover:border-[#ff4d00] hover:bg-[#ff4d00] hover:text-white disabled:opacity-40"
+          className="inline-flex items-center gap-1 border border-slate-600 px-2.5 py-1 text-[10px] font-bold uppercase text-slate-200 transition hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)] hover:text-white disabled:opacity-40"
         >
           <CornerDownLeft className="h-3 w-3" />
           Run

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -167,7 +167,7 @@ export function HeroStatusPanel() {
   const trailX = Number((80 + 70 * Math.sin(trailRad)).toFixed(2));
   const trailY = Number((80 - 70 * Math.cos(trailRad)).toFixed(2));
 
-  const accent = isBroken ? "#ef4444" : "#ff4d00";
+  const accent = isBroken ? "#ef4444" : "var(--zolf-accent)";
   const bracketGap = isScanning ? Math.max(5, 13 - (scanProgress / 100) * 7) : 11;
   const echoRadius = Number((4 + (1 - pingPulse) * 16).toFixed(2));
 
@@ -179,7 +179,7 @@ export function HeroStatusPanel() {
         isBroken
           ? "border-red-500 shadow-[6px_6px_0_#ef4444]"
           : isScanning
-            ? "border-[#ff4d00] shadow-[6px_6px_0_#ff4d00]"
+            ? "border-[var(--zolf-accent)] shadow-[6px_6px_0_var(--zolf-accent)]"
             : "border-[#0f172a] hover:border-slate-700"
       }`}
     >
@@ -191,15 +191,15 @@ export function HeroStatusPanel() {
               isBroken
                 ? "bg-red-500"
                 : isScanning
-                  ? "bg-[#ff4d00] animate-ping"
+                  ? "bg-[var(--zolf-accent)] animate-ping"
                   : "bg-emerald-400"
             }`}
           />
-          <span className={isBroken ? "text-red-400" : "text-[#ff4d00]"}>
+          <span className={isBroken ? "text-red-400" : "text-[var(--zolf-accent)]"}>
             ZOLF // TRACKER
           </span>
         </span>
-        <span className="tabular-nums text-slate-400">AZM {isBroken ? "---°" : `${String(Math.round(sweepDeg)).padStart(3, "0")}°`}</span>
+        <span className="tabular-nums text-slate-400">AZM {isBroken ? "---Â°" : `${String(Math.round(sweepDeg)).padStart(3, "0")}Â°`}</span>
       </div>
 
       {/* Sonar Dial */}
@@ -235,7 +235,7 @@ export function HeroStatusPanel() {
                 cy="80"
                 r={Number((14 + ((scanProgress * 1.8) % 56)).toFixed(2))}
                 fill="none"
-                stroke="#ff4d00"
+                stroke="var(--zolf-accent)"
                 strokeWidth="1"
                 opacity={Number((1 - ((scanProgress * 1.8) % 56) / 56).toFixed(2))}
               />
@@ -272,7 +272,7 @@ export function HeroStatusPanel() {
                   y1="80"
                   x2={leadX}
                   y2={leadY}
-                  stroke="#ff4d00"
+                  stroke="var(--zolf-accent)"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
@@ -287,7 +287,7 @@ export function HeroStatusPanel() {
                   y1="80"
                   x2={blipX}
                   y2={blipY}
-                  stroke="#ff4d00"
+                  stroke="var(--zolf-accent)"
                   strokeWidth="0.75"
                   strokeDasharray="2 3"
                   opacity="0.45"
@@ -300,7 +300,7 @@ export function HeroStatusPanel() {
                     cy={blipY}
                     r={echoRadius}
                     fill="none"
-                    stroke="#ff4d00"
+                    stroke="var(--zolf-accent)"
                     strokeWidth="1.25"
                     opacity={pingPulse}
                   />
@@ -310,25 +310,25 @@ export function HeroStatusPanel() {
                 <path
                   d={`M${(blipX - bracketGap).toFixed(2)},${(blipY - bracketGap + 4).toFixed(2)} V${(blipY - bracketGap).toFixed(2)} H${(blipX - bracketGap + 4).toFixed(2)}`}
                   fill="none"
-                  stroke={isScanning ? "#ff4d00" : "#94a3b8"}
+                  stroke={isScanning ? "var(--zolf-accent)" : "#94a3b8"}
                   strokeWidth="1.25"
                 />
                 <path
                   d={`M${(blipX + bracketGap - 4).toFixed(2)},${(blipY - bracketGap).toFixed(2)} H${(blipX + bracketGap).toFixed(2)} V${(blipY - bracketGap + 4).toFixed(2)}`}
                   fill="none"
-                  stroke={isScanning ? "#ff4d00" : "#94a3b8"}
+                  stroke={isScanning ? "var(--zolf-accent)" : "#94a3b8"}
                   strokeWidth="1.25"
                 />
                 <path
                   d={`M${(blipX - bracketGap).toFixed(2)},${(blipY + bracketGap - 4).toFixed(2)} V${(blipY + bracketGap).toFixed(2)} H${(blipX - bracketGap + 4).toFixed(2)}`}
                   fill="none"
-                  stroke={isScanning ? "#ff4d00" : "#94a3b8"}
+                  stroke={isScanning ? "var(--zolf-accent)" : "#94a3b8"}
                   strokeWidth="1.25"
                 />
                 <path
                   d={`M${(blipX + bracketGap - 4).toFixed(2)},${(blipY + bracketGap).toFixed(2)} H${(blipX + bracketGap).toFixed(2)} V${(blipY + bracketGap - 4).toFixed(2)}`}
                   fill="none"
-                  stroke={isScanning ? "#ff4d00" : "#94a3b8"}
+                  stroke={isScanning ? "var(--zolf-accent)" : "#94a3b8"}
                   strokeWidth="1.25"
                 />
 
@@ -337,7 +337,7 @@ export function HeroStatusPanel() {
                   cx={blipX}
                   cy={blipY}
                   r={Number((3 + pingPulse * 2).toFixed(2))}
-                  fill={pingPulse > 0.3 ? "#ffffff" : "#ff4d00"}
+                  fill={pingPulse > 0.3 ? "#ffffff" : "var(--zolf-accent)"}
                 />
               </g>
             )}
@@ -368,7 +368,7 @@ export function HeroStatusPanel() {
       <div className="mb-3 h-[3px] w-full overflow-hidden bg-slate-800">
         <div
           className={`h-full transition-[width] duration-75 ${
-            isBroken ? "bg-red-500" : "bg-[#ff4d00]"
+            isBroken ? "bg-red-500" : "bg-[var(--zolf-accent)]"
           }`}
           style={{ width: `${scanProgress}%` }}
         />
@@ -379,7 +379,7 @@ export function HeroStatusPanel() {
         <div>
           <p className="text-slate-500">BEARING</p>
           <p className="mt-0.5 tabular-nums font-bold text-white">
-            {isBroken ? "---°" : `${String(bearing).padStart(3, "0")}°`}
+            {isBroken ? "---Â°" : `${String(bearing).padStart(3, "0")}Â°`}
           </p>
         </div>
         <div>
@@ -389,7 +389,7 @@ export function HeroStatusPanel() {
               isBroken
                 ? "text-red-400"
                 : isScanning
-                  ? "text-[#ff4d00]"
+                  ? "text-[var(--zolf-accent)]"
                   : "text-emerald-400"
             }`}
           >

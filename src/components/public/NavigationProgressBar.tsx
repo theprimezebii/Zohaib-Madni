@@ -44,7 +44,7 @@ export function NavigationProgressBar() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-x-0 top-0 z-[9999] h-[3px] overflow-hidden bg-transparent"
     >
-      <div className="h-full w-full origin-left animate-[navload_1.2s_ease-in-out_infinite] bg-[#ff4d00] shadow-[0_0_10px_#ff4d00]" />
+      <div className="h-full w-full origin-left animate-[navload_1.2s_ease-in-out_infinite] bg-[var(--zolf-accent)] shadow-[0_0_10px_var(--zolf-accent)]" />
       <style jsx>{`
         @keyframes navload {
           0% {
@@ -64,3 +64,4 @@ export function NavigationProgressBar() {
     </div>
   );
 }
+

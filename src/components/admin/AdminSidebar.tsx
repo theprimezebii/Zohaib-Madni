@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 
 import { NexusLogo } from "@/components/brand/NexusLogo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, User, Briefcase, GraduationCap, Award, Cpu, FolderKanban, FileText, Images, Mail, LogOut, ExternalLink, Terminal, BarChart3 } from "lucide-react";
+import { LayoutDashboard, User, Briefcase, GraduationCap, Award, Cpu, FolderKanban, FileText, Images, Mail, LogOut, ExternalLink, Terminal, BarChart3, Snowflake } from "lucide-react";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 
 const NAV_ITEMS = [
@@ -19,6 +19,7 @@ const NAV_ITEMS = [
   { label: "Gallery", href: "/admin/gallery", icon: Images },
   { label: "Messages", href: "/admin/messages", icon: Mail },
   { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+  { label: "Flavors", href: "/admin/flavors", icon: Snowflake },
 ];
 
 export function AdminSidebar() {
@@ -103,3 +104,4 @@ export function AdminSidebar() {
     </aside>
   );
 }
+

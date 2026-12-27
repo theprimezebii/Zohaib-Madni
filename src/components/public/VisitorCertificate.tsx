@@ -85,7 +85,7 @@ export function VisitorCertificate() {
       window.localStorage.removeItem(DISMISSED_KEY);
 
       if (data.alreadyIssued) {
-        setNotice("A credential was already issued for this email — restored your original record.");
+        setNotice("A credential was already issued for this email â€” restored your original record.");
       }
       setStep("PREVIEW");
     } catch {
@@ -110,7 +110,7 @@ export function VisitorCertificate() {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ZOLF // NEXUS — Credential ${serial}</title>
+  <title>ZOLF // NEXUS â€” Credential ${serial}</title>
   <style>
     @page { size: landscape; margin: 0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -138,20 +138,20 @@ export function VisitorCertificate() {
       justify-content: space-between;
       min-height: 540px;
     }
-    .corner { position: absolute; width: 22px; height: 22px; border-color: #ff4d00; border-style: solid; }
+    .corner { position: absolute; width: 22px; height: 22px; border-color: var(--zolf-accent); border-style: solid; }
     .tl { top: 12px; left: 12px; border-width: 3px 0 0 3px; }
     .tr { top: 12px; right: 12px; border-width: 3px 3px 0 0; }
     .bl { bottom: 12px; left: 12px; border-width: 0 0 3px 3px; }
     .br { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; }
     .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 16px; }
-    .brand { color: #ff4d00; font-size: 13px; font-weight: 800; letter-spacing: 0.25em; }
+    .brand { color: var(--zolf-accent); font-size: 13px; font-weight: 800; letter-spacing: 0.25em; }
     .subtitle { color: #0f172a; font-size: 12px; font-weight: 900; letter-spacing: 0.1em; margin-top: 4px; text-transform: uppercase; }
     .serial-wrap { text-align: right; font-size: 11px; color: #64748b; font-weight: 700; }
     .serial-val { color: #0f172a; font-size: 13px; margin-top: 2px; }
     .body { text-align: center; padding: 36px 0; }
     .intro { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: #64748b; text-transform: uppercase; }
     .name { font-family: system-ui, -apple-system, sans-serif; font-size: 46px; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: -0.02em; margin-top: 10px; }
-    .role { display: inline-block; background: #0f172a; color: #ff4d00; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; padding: 5px 14px; margin-top: 12px; text-transform: uppercase; }
+    .role { display: inline-block; background: #0f172a; color: var(--zolf-accent); font-size: 12px; font-weight: 800; letter-spacing: 0.18em; padding: 5px 14px; margin-top: 12px; text-transform: uppercase; }
     .desc { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: #334155; max-width: 540px; margin: 22px auto 0; line-height: 1.6; }
     .footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; border-top: 2px solid #0f172a; padding-top: 20px; }
     .meta-label { font-size: 10px; color: #94a3b8; font-weight: 700; letter-spacing: 0.12em; }
@@ -186,7 +186,7 @@ export function VisitorCertificate() {
       <div>
         <div class="meta-label">ISSUED ON</div>
         <div class="meta-val">${issuedOn}</div>
-        <div class="meta-sub">RWP // 33.6°N</div>
+        <div class="meta-sub">RWP // 33.6Â°N</div>
       </div>
       <div class="stamp-wrap">
         <svg viewBox="0 0 120 120" width="104" height="104" style="transform: rotate(-12deg);">
@@ -194,18 +194,18 @@ export function VisitorCertificate() {
             <path id="stTop" d="M 18,60 A 42,42 0 1,1 102,60" />
             <path id="stBot" d="M 102,60 A 42,42 0 1,1 18,60" />
           </defs>
-          <circle cx="60" cy="60" r="54" fill="#fff7ed" fill-opacity="0.45" stroke="#ff4d00" stroke-width="3.5" />
-          <circle cx="60" cy="60" r="47" fill="none" stroke="#ff4d00" stroke-width="1.2" stroke-dasharray="3 2" />
-          <circle cx="60" cy="60" r="31" fill="none" stroke="#ff4d00" stroke-width="1.5" />
-          <text fill="#ff4d00" font-size="8.2" font-weight="800" letter-spacing="2.4" font-family="monospace">
-            <textPath href="#stTop" startOffset="50%" text-anchor="middle">• VERIFIED CREDENTIAL •</textPath>
+          <circle cx="60" cy="60" r="54" fill="#fff7ed" fill-opacity="0.45" stroke="var(--zolf-accent)" stroke-width="3.5" />
+          <circle cx="60" cy="60" r="47" fill="none" stroke="var(--zolf-accent)" stroke-width="1.2" stroke-dasharray="3 2" />
+          <circle cx="60" cy="60" r="31" fill="none" stroke="var(--zolf-accent)" stroke-width="1.5" />
+          <text fill="var(--zolf-accent)" font-size="8.2" font-weight="800" letter-spacing="2.4" font-family="monospace">
+            <textPath href="#stTop" startOffset="50%" text-anchor="middle">â€¢ VERIFIED CREDENTIAL â€¢</textPath>
           </text>
-          <text fill="#ff4d00" font-size="8" font-weight="800" letter-spacing="2.2" font-family="monospace">
-            <textPath href="#stBot" startOffset="50%" text-anchor="middle">• ZOLF // NEXUS 2026 •</textPath>
+          <text fill="var(--zolf-accent)" font-size="8" font-weight="800" letter-spacing="2.2" font-family="monospace">
+            <textPath href="#stBot" startOffset="50%" text-anchor="middle">â€¢ ZOLF // NEXUS 2026 â€¢</textPath>
           </text>
           <text x="60" y="58" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900" letter-spacing="1.8" font-family="monospace">ZOLF</text>
-          <line x1="38" y1="63" x2="82" y2="63" stroke="#ff4d00" stroke-width="1.2" />
-          <text x="60" y="73" text-anchor="middle" fill="#ff4d00" font-size="6.5" font-weight="700" letter-spacing="1.6" font-family="monospace">OFFICIAL SEAL</text>
+          <line x1="38" y1="63" x2="82" y2="63" stroke="var(--zolf-accent)" stroke-width="1.2" />
+          <text x="60" y="73" text-anchor="middle" fill="var(--zolf-accent)" font-size="6.5" font-weight="700" letter-spacing="1.6" font-family="monospace">OFFICIAL SEAL</text>
         </svg>
       </div>
       <div class="sig-wrap">
@@ -214,7 +214,7 @@ export function VisitorCertificate() {
           <path d="M44 43 C50 32, 56 31, 56 38 C56 44, 48 45, 52 37 C56 29, 64 14, 65 13 C66 12, 60 35, 62 42 C63 45, 68 35, 73 34 C76 34, 75 42, 79 42 C84 42, 87 34, 91 34 C93 34, 92 42, 96 42 C100 42, 105 34, 109 34 C112 34, 111 41, 114 42 C117 43, 121 37, 123 34 C124 32, 122 42, 126 42 C131 42, 136 19, 138 15 C139 13, 132 38, 135 42 C138 45, 145 35, 147 37 C148 39, 144 43, 148 42" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           <circle cx="123" cy="27" r="1.4" fill="#0f172a" />
           <path d="M158 44 C162 24, 168 14, 170 15 C172 17, 171 34, 173 35 C175 36, 182 18, 184 18 C186 18, 185 38, 189 40 C193 42, 198 34, 202 35 C205 36, 204 41, 209 40 C214 39, 222 33, 229 32" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M16 53 C68 48, 152 46, 226 44" stroke="#ff4d00" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M16 53 C68 48, 152 46, 226 44" stroke="var(--zolf-accent)" stroke-width="1.5" stroke-linecap="round" />
         </svg>
         <div class="sig-line">
           <div class="meta-val">Zohaib Madni</div>
@@ -240,25 +240,25 @@ export function VisitorCertificate() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="print:hidden fixed bottom-5 left-5 z-40 flex items-center gap-2 border-2 border-[#0f172a] bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] shadow-[4px_4px_0_#0f172a] transition hover:-translate-y-0.5 hover:border-[#ff4d00] hover:shadow-[4px_4px_0_#ff4d00]"
+        className="print:hidden fixed bottom-5 left-5 z-40 flex items-center gap-2 border-2 border-[#0f172a] bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] shadow-[4px_4px_0_#0f172a] transition hover:-translate-y-0.5 hover:border-[var(--zolf-accent)] hover:shadow-[4px_4px_0_var(--zolf-accent)]"
       >
-        <Award className="h-3.5 w-3.5 text-[#ff4d00]" />
+        <Award className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
         {step === "PREVIEW" ? "My Credential" : "Claim Credential"}
       </button>
 
       {open && (
         <div className="print:static print:bg-white print:p-0 fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0f172a]/80 p-3 backdrop-blur-sm sm:p-4">
-          <div className="print:max-w-none print:border-0 print:shadow-none relative w-full max-w-2xl border-2 border-[#0f172a] bg-white shadow-[10px_10px_0_#ff4d00]">
+          <div className="print:max-w-none print:border-0 print:shadow-none relative w-full max-w-2xl border-2 border-[#0f172a] bg-white shadow-[10px_10px_0_var(--zolf-accent)]">
             <div className="print:hidden flex items-center justify-between border-b-2 border-[#0f172a] bg-[#0f172a] px-5 py-3 text-white">
               <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest">
-                <ShieldCheck className="h-4 w-4 text-[#ff4d00]" />
-                <span>ZOLF // NEXUS — First-Contact Credential</span>
+                <ShieldCheck className="h-4 w-4 text-[var(--zolf-accent)]" />
+                <span>ZOLF // NEXUS â€” First-Contact Credential</span>
               </div>
               <button
                 type="button"
                 onClick={handleDismiss}
                 aria-label="Close certificate modal"
-                className="p-1 text-slate-400 transition hover:text-[#ff4d00]"
+                className="p-1 text-slate-400 transition hover:text-[var(--zolf-accent)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -267,7 +267,7 @@ export function VisitorCertificate() {
             {step === "FORM" ? (
               <form onSubmit={handleGenerate} className="print:hidden space-y-5 p-6 sm:p-8">
                 <div>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff4d00]">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--zolf-accent)]">
                     CLEARANCE GRANTED // FIRST VISIT
                   </p>
                   <h2 className="mt-1 text-2xl font-black uppercase tracking-tight text-[#0f172a]">
@@ -296,7 +296,7 @@ export function VisitorCertificate() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Alex Mercer"
-                      className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[#ff4d00] focus:bg-white"
+                      className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[var(--zolf-accent)] focus:bg-white"
                     />
                   </div>
                   <div>
@@ -309,7 +309,7 @@ export function VisitorCertificate() {
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
                       placeholder="e.g. Security Analyst / Recruiter"
-                      className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[#ff4d00] focus:bg-white"
+                      className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[var(--zolf-accent)] focus:bg-white"
                     />
                   </div>
                 </div>
@@ -324,7 +324,7 @@ export function VisitorCertificate() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@gmail.com"
-                    className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[#ff4d00] focus:bg-white"
+                    className="w-full border-2 border-[#0f172a] bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0f172a] outline-none transition focus:border-[var(--zolf-accent)] focus:bg-white"
                   />
                 </div>
 
@@ -343,9 +343,9 @@ export function VisitorCertificate() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="border-2 border-[#0f172a] bg-[#ff4d00] px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#0f172a] disabled:opacity-60"
+                      className="border-2 border-[#0f172a] bg-[var(--zolf-accent)] px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#0f172a] disabled:opacity-60"
                     >
-                      {submitting ? "Verifying..." : "Generate Certificate →"}
+                      {submitting ? "Verifying..." : "Generate Certificate â†’"}
                     </button>
                   </div>
                 </div>
@@ -353,7 +353,7 @@ export function VisitorCertificate() {
             ) : (
               <div className="p-6 sm:p-8 print:p-0">
                 {notice && (
-                  <p className="print:hidden mb-4 border-2 border-[#ff4d00] bg-orange-50 px-3 py-2 font-mono text-[10px] font-bold text-[#0f172a]">
+                  <p className="print:hidden mb-4 border-2 border-[var(--zolf-accent)] bg-[var(--zolf-accent-soft)] px-3 py-2 font-mono text-[10px] font-bold text-[#0f172a]">
                     {notice}
                   </p>
                 )}
@@ -363,15 +363,15 @@ export function VisitorCertificate() {
                   className="relative overflow-hidden border-4 border-[#0f172a] bg-white p-6 sm:p-10"
                 >
                   {/* Corner blueprint brackets */}
-                  <span className="absolute left-2.5 top-2.5 h-5 w-5 border-l-2 border-t-2 border-[#ff4d00] sm:left-3 sm:top-3" />
-                  <span className="absolute right-2.5 top-2.5 h-5 w-5 border-r-2 border-t-2 border-[#ff4d00] sm:right-3 sm:top-3" />
-                  <span className="absolute bottom-2.5 left-2.5 h-5 w-5 border-b-2 border-l-2 border-[#ff4d00] sm:bottom-3 sm:left-3" />
-                  <span className="absolute bottom-2.5 right-2.5 h-5 w-5 border-b-2 border-r-2 border-[#ff4d00] sm:bottom-3 sm:right-3" />
+                  <span className="absolute left-2.5 top-2.5 h-5 w-5 border-l-2 border-t-2 border-[var(--zolf-accent)] sm:left-3 sm:top-3" />
+                  <span className="absolute right-2.5 top-2.5 h-5 w-5 border-r-2 border-t-2 border-[var(--zolf-accent)] sm:right-3 sm:top-3" />
+                  <span className="absolute bottom-2.5 left-2.5 h-5 w-5 border-b-2 border-l-2 border-[var(--zolf-accent)] sm:bottom-3 sm:left-3" />
+                  <span className="absolute bottom-2.5 right-2.5 h-5 w-5 border-b-2 border-r-2 border-[var(--zolf-accent)] sm:bottom-3 sm:right-3" />
 
                   {/* Header */}
                   <div className="flex flex-col gap-2 border-b-2 border-[#0f172a] pb-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#ff4d00] sm:text-[11px]">
+                      <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--zolf-accent)] sm:text-[11px]">
                         ZOLF // NEXUS
                       </p>
                       <p className="mt-0.5 text-sm font-black uppercase tracking-wider text-[#0f172a] sm:text-xs">
@@ -392,7 +392,7 @@ export function VisitorCertificate() {
                     <h3 className="mt-2.5 text-3xl font-black uppercase leading-tight tracking-tight text-[#0f172a] sm:text-4xl">
                       {name || "Guest Operator"}
                     </h3>
-                    <p className="mt-3 inline-block border border-[#0f172a] bg-[#0f172a] px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[#ff4d00] sm:text-[11px]">
+                    <p className="mt-3 inline-block border border-[#0f172a] bg-[#0f172a] px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[var(--zolf-accent)] sm:text-[11px]">
                       {role || "Guest Operator"}
                     </p>
                     <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-slate-700 sm:text-xs">
@@ -408,7 +408,7 @@ export function VisitorCertificate() {
                       <p className="mt-0.5 text-sm font-bold uppercase text-[#0f172a] sm:text-xs">
                         {issuedOn}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">RWP // 33.6°N</p>
+                      <p className="mt-0.5 text-[10px] text-slate-500">RWP // 33.6Â°N</p>
                     </div>
 
                     {/* Center: Authentic Double-Ring Ink Stamp SVG */}
@@ -435,7 +435,7 @@ export function VisitorCertificate() {
                           r="54"
                           fill="#fff7ed"
                           fillOpacity="0.45"
-                          stroke="#ff4d00"
+                          stroke="var(--zolf-accent)"
                           strokeWidth="3.5"
                         />
                         <circle
@@ -443,7 +443,7 @@ export function VisitorCertificate() {
                           cy="60"
                           r="47"
                           fill="none"
-                          stroke="#ff4d00"
+                          stroke="var(--zolf-accent)"
                           strokeWidth="1.2"
                           strokeDasharray="3 2"
                         />
@@ -452,30 +452,30 @@ export function VisitorCertificate() {
                           cy="60"
                           r="31"
                           fill="none"
-                          stroke="#ff4d00"
+                          stroke="var(--zolf-accent)"
                           strokeWidth="1.5"
                         />
                         {/* Curved seal text */}
                         <text
-                          fill="#ff4d00"
+                          fill="var(--zolf-accent)"
                           fontSize="8.2"
                           fontWeight="800"
                           letterSpacing="2.4"
                           fontFamily="monospace"
                         >
                           <textPath href="#zolfStampTop" startOffset="50%" textAnchor="middle">
-                            • VERIFIED CREDENTIAL •
+                            â€¢ VERIFIED CREDENTIAL â€¢
                           </textPath>
                         </text>
                         <text
-                          fill="#ff4d00"
+                          fill="var(--zolf-accent)"
                           fontSize="8"
                           fontWeight="800"
                           letterSpacing="2.2"
                           fontFamily="monospace"
                         >
                           <textPath href="#zolfStampBottom" startOffset="50%" textAnchor="middle">
-                            • ZOLF // NEXUS 2026 •
+                            â€¢ ZOLF // NEXUS 2026 â€¢
                           </textPath>
                         </text>
                         {/* Center monogram */}
@@ -491,12 +491,12 @@ export function VisitorCertificate() {
                         >
                           ZOLF
                         </text>
-                        <line x1="38" y1="63" x2="82" y2="63" stroke="#ff4d00" strokeWidth="1.2" />
+                        <line x1="38" y1="63" x2="82" y2="63" stroke="var(--zolf-accent)" strokeWidth="1.2" />
                         <text
                           x="60"
                           y="73"
                           textAnchor="middle"
-                          fill="#ff4d00"
+                          fill="var(--zolf-accent)"
                           fontSize="6.5"
                           fontWeight="700"
                           letterSpacing="1.6"
@@ -539,7 +539,7 @@ export function VisitorCertificate() {
                         />
                         <path
                           d="M16 53 C68 48, 152 46, 226 44"
-                          stroke="#ff4d00"
+                          stroke="var(--zolf-accent)"
                           strokeWidth="1.5"
                           strokeLinecap="round"
                         />
@@ -560,7 +560,7 @@ export function VisitorCertificate() {
                   <button
                     type="button"
                     onClick={handlePrint}
-                    className="flex items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition hover:border-[#ff4d00] hover:bg-[#ff4d00]"
+                    className="flex items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)]"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     Print / Save PDF

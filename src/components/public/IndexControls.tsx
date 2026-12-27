@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -79,7 +79,7 @@ export function IndexToolbar({
   }
 
   return (
-    <div className="sticky top-16 z-30 space-y-3 border-2 border-[#0f172a] bg-white/95 p-3.5 shadow-[5px_5px_0_#0f172a] backdrop-blur-sm dark:border-slate-700 dark:bg-[#111827]/95 dark:shadow-[5px_5px_0_#ff4d00]">
+    <div className="sticky top-16 z-30 space-y-3 border-2 border-[#0f172a] bg-white/95 p-3.5 shadow-[5px_5px_0_#0f172a] backdrop-blur-sm dark:border-slate-700 dark:bg-[#111827]/95 dark:shadow-[5px_5px_0_var(--zolf-accent)]">
       {/* Row 1: Category Chips (Left) + Sort & Grid/Spec Toggle (Right) */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
@@ -95,8 +95,8 @@ export function IndexToolbar({
                 onClick={() => onCategoryChange(cat)}
                 className={`border-2 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest transition ${
                   active
-                    ? "border-[#ff4d00] bg-[#ff4d00] text-white"
-                    : "border-[#0f172a] bg-white text-[#0f172a] hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-slate-300 dark:hover:border-[#ff4d00]"
+                    ? "border-[var(--zolf-accent)] bg-[var(--zolf-accent)] text-white"
+                    : "border-[#0f172a] bg-white text-[#0f172a] hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#0b1120] dark:text-slate-300 dark:hover:border-[var(--zolf-accent)]"
                 }`}
               >
                 {cat}
@@ -111,16 +111,16 @@ export function IndexToolbar({
               type="button"
               onClick={() => setCatOpen((v) => !v)}
               aria-expanded={catOpen}
-              className="flex w-full items-center justify-between gap-2 border-2 border-[#0f172a] bg-slate-50 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-slate-100 dark:hover:border-[#ff4d00]"
+              className="flex w-full items-center justify-between gap-2 border-2 border-[#0f172a] bg-slate-50 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#0b1120] dark:text-slate-100 dark:hover:border-[var(--zolf-accent)]"
             >
               <span className="truncate">
                 <span className="mr-1.5 text-slate-400">{filterLabel}:</span>
                 {activeCategory}
               </span>
-              <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-[#ff4d00] transition-transform ${catOpen ? "rotate-180" : ""}`} />
+              <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-[var(--zolf-accent)] transition-transform ${catOpen ? "rotate-180" : ""}`} />
             </button>
             {catOpen && (
-              <div className="absolute left-0 right-0 z-40 mt-1 max-h-60 overflow-y-auto border-2 border-[#0f172a] bg-white shadow-[4px_4px_0_#0f172a] dark:border-slate-700 dark:bg-[#111827] dark:shadow-[4px_4px_0_#ff4d00]">
+              <div className="absolute left-0 right-0 z-40 mt-1 max-h-60 overflow-y-auto border-2 border-[#0f172a] bg-white shadow-[4px_4px_0_#0f172a] dark:border-slate-700 dark:bg-[#111827] dark:shadow-[4px_4px_0_var(--zolf-accent)]">
                 {categories.map((cat) => {
                   const active = activeCategory === cat;
                   return (
@@ -133,7 +133,7 @@ export function IndexToolbar({
                       }}
                       className={`block w-full px-3 py-2 text-left font-mono text-[10px] font-bold uppercase tracking-widest transition ${
                         active
-                          ? "bg-[#ff4d00] text-white"
+                          ? "bg-[var(--zolf-accent)] text-white"
                           : "text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
                       }`}
                     >
@@ -149,13 +149,13 @@ export function IndexToolbar({
               <button
                 type="button"
                 onClick={() => setSortOpen((v) => !v)}
-                className="inline-flex items-center gap-2 border-2 border-[#0f172a] bg-slate-50 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-slate-200 dark:hover:border-[#ff4d00]"
+                className="inline-flex items-center gap-2 border-2 border-[#0f172a] bg-slate-50 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#0b1120] dark:text-slate-200 dark:hover:border-[var(--zolf-accent)]"
               >
                 {currentSortLabel}
-                <ChevronDown className="h-3.5 w-3.5 text-[#ff4d00]" />
+                <ChevronDown className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               </button>
               {sortOpen && (
-                <div className="absolute right-0 z-30 mt-1 min-w-[160px] border-2 border-[#0f172a] bg-white shadow-[4px_4px_0_#0f172a] dark:border-slate-700 dark:bg-[#111827] dark:shadow-[4px_4px_0_#ff4d00]">
+                <div className="absolute right-0 z-30 mt-1 min-w-[160px] border-2 border-[#0f172a] bg-white shadow-[4px_4px_0_#0f172a] dark:border-slate-700 dark:bg-[#111827] dark:shadow-[4px_4px_0_var(--zolf-accent)]">
                   {sortOptions.map((opt) => (
                     <button
                       key={opt.value}
@@ -166,7 +166,7 @@ export function IndexToolbar({
                       }}
                       className={`block w-full px-3 py-2 text-left font-mono text-[10px] font-bold uppercase tracking-widest transition ${
                         opt.value === activeSort
-                          ? "bg-[#ff4d00] text-white"
+                          ? "bg-[var(--zolf-accent)] text-white"
                           : "text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-[#0b1120]"
                       }`}
                     >
@@ -185,8 +185,8 @@ export function IndexToolbar({
                 onClick={() => onViewChange("GRID")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest transition ${
                   view === "GRID"
-                    ? "bg-[#ff4d00] text-white"
-                    : "bg-white text-[#0f172a] hover:text-[#ff4d00] dark:bg-[#0b1120] dark:text-slate-300"
+                    ? "bg-[var(--zolf-accent)] text-white"
+                    : "bg-white text-[#0f172a] hover:text-[var(--zolf-accent)] dark:bg-[#0b1120] dark:text-slate-300"
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -197,8 +197,8 @@ export function IndexToolbar({
                 onClick={() => onViewChange("SPEC")}
                 className={`inline-flex items-center gap-1.5 border-l-2 border-[#0f172a] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest transition dark:border-slate-700 ${
                   view === "SPEC"
-                    ? "bg-[#ff4d00] text-white"
-                    : "bg-white text-[#0f172a] hover:text-[#ff4d00] dark:bg-[#0b1120] dark:text-slate-300"
+                    ? "bg-[var(--zolf-accent)] text-white"
+                    : "bg-white text-[#0f172a] hover:text-[var(--zolf-accent)] dark:bg-[#0b1120] dark:text-slate-300"
                 }`}
               >
                 <List className="h-3.5 w-3.5" />
@@ -218,12 +218,12 @@ export function IndexToolbar({
             value={searchValue}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full border-2 border-[#0f172a] bg-slate-50 py-2 pl-9 pr-3 font-mono text-xs text-[#0f172a] outline-none transition focus:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white dark:focus:border-[#ff4d00]"
+            className="w-full border-2 border-[#0f172a] bg-slate-50 py-2 pl-9 pr-3 font-mono text-xs text-[#0f172a] outline-none transition focus:border-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white dark:focus:border-[var(--zolf-accent)]"
           />
         </div>
         <button
           type="submit"
-          className="inline-flex shrink-0 items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white transition hover:border-[#ff4d00] hover:bg-[#ff4d00] dark:border-[#ff4d00] dark:bg-[#ff4d00] dark:hover:bg-[#e04300]"
+          className="inline-flex shrink-0 items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white transition hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)] dark:border-[var(--zolf-accent)] dark:bg-[var(--zolf-accent)] dark:hover:bg-[var(--zolf-accent-hover)]"
         >
           <Search className="h-3.5 w-3.5" />
           Search
@@ -248,7 +248,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 border-2 border-dashed border-[#0f172a]/30 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-[#111827]">
-      <div className="flex h-10 w-10 items-center justify-center border-2 border-[#ff4d00] bg-[#ff4d00]/10 text-[#ff4d00]">
+      <div className="flex h-10 w-10 items-center justify-center border-2 border-[var(--zolf-accent)] bg-[var(--zolf-accent)]/10 text-[var(--zolf-accent)]">
         <SearchX className="h-5 w-5" />
       </div>
       <div className="space-y-1">
@@ -263,7 +263,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onReset}
-          className="mt-1 inline-flex items-center gap-1.5 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white transition hover:border-[#ff4d00] hover:bg-[#ff4d00] dark:border-[#ff4d00] dark:bg-[#ff4d00] dark:hover:bg-[#e04300]"
+          className="mt-1 inline-flex items-center gap-1.5 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white transition hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)] dark:border-[var(--zolf-accent)] dark:bg-[var(--zolf-accent)] dark:hover:bg-[var(--zolf-accent-hover)]"
         >
           <RotateCcw className="h-3 w-3" />
           {resetLabel}
@@ -272,4 +272,6 @@ export function EmptyState({
     </div>
   );
 }
+
+
 

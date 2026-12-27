@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
@@ -69,7 +69,7 @@ export function RecordDetailModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b-2 border-[#0f172a] px-5 py-3 dark:border-slate-700">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
             {item.category} // {String(activeIndex + 1).padStart(2, "0")} OF{" "}
             {String(items.length).padStart(2, "0")}
           </div>
@@ -77,7 +77,7 @@ export function RecordDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="border border-slate-300 p-1 text-slate-600 transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:text-slate-300"
+            className="border border-slate-300 p-1 text-slate-600 transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:border-slate-700 dark:text-slate-300"
           >
             <X className="h-4 w-4" />
           </button>
@@ -98,7 +98,7 @@ export function RecordDetailModal({
                   onClick={() =>
                     setImgIndex((i) => (i - 1 + validImages.length) % validImages.length)
                   }
-                  className="inline-flex items-center border border-[#0f172a] bg-white/90 px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#0f172a] hover:border-[#ff4d00] hover:text-[#ff4d00] dark:bg-[#0b1120]/90 dark:text-white"
+                  className="inline-flex items-center border border-[#0f172a] bg-white/90 px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#0f172a] hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:bg-[#0b1120]/90 dark:text-white"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   Prev Img
@@ -109,7 +109,7 @@ export function RecordDetailModal({
                 <button
                   type="button"
                   onClick={() => setImgIndex((i) => (i + 1) % validImages.length)}
-                  className="inline-flex items-center border border-[#0f172a] bg-white/90 px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#0f172a] hover:border-[#ff4d00] hover:text-[#ff4d00] dark:bg-[#0b1120]/90 dark:text-white"
+                  className="inline-flex items-center border border-[#0f172a] bg-white/90 px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#0f172a] hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:bg-[#0b1120]/90 dark:text-white"
                 >
                   Next Img
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -129,7 +129,7 @@ export function RecordDetailModal({
                 {item.title}
               </h3>
               {item.subtitle && (
-                <p className="mt-1 font-mono text-xs font-semibold text-[#ff4d00]">
+                <p className="mt-1 font-mono text-xs font-semibold text-[var(--zolf-accent)]">
                   {item.subtitle}
                 </p>
               )}
@@ -145,7 +145,7 @@ export function RecordDetailModal({
               <ul className="space-y-1.5 border-t border-slate-200 pt-4 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
                 {item.highlights.map((h, i) => (
                   <li key={i} className="flex gap-2">
-                    <span className="font-mono text-[#ff4d00]">→</span>
+                    <span className="font-mono text-[var(--zolf-accent)]">â†’</span>
                     <span>{h}</span>
                   </li>
                 ))}
@@ -158,7 +158,7 @@ export function RecordDetailModal({
                 href={item.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-white transition hover:border-[#ff4d00] hover:bg-[#ff4d00]"
+                className="inline-flex items-center gap-1.5 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-white transition hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)]"
               >
                 {item.externalLabel || "View Credential"}
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -169,7 +169,7 @@ export function RecordDetailModal({
                   href={item.secondaryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 border-2 border-[#0f172a] bg-white px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-600 dark:bg-[#0b1120] dark:text-white dark:hover:border-[#ff4d00] dark:hover:text-[#ff4d00]"
+                  className="inline-flex items-center gap-1.5 border-2 border-[#0f172a] bg-white px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:border-slate-600 dark:bg-[#0b1120] dark:text-white dark:hover:border-[var(--zolf-accent)] dark:hover:text-[var(--zolf-accent)]"
                 >
                   {item.secondaryLabel || "View Code"}
                 </a>
@@ -183,7 +183,7 @@ export function RecordDetailModal({
             <button
               type="button"
               onClick={() => onSelectIndex((activeIndex - 1 + items.length) % items.length)}
-              className="inline-flex items-center gap-1 border border-slate-300 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:text-slate-200"
+              className="inline-flex items-center gap-1 border border-slate-300 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:border-slate-700 dark:text-slate-200"
             >
               <ChevronLeft className="h-4 w-4" />
               Previous
@@ -191,7 +191,7 @@ export function RecordDetailModal({
             <button
               type="button"
               onClick={() => onSelectIndex((activeIndex + 1) % items.length)}
-              className="inline-flex items-center gap-1 border border-slate-300 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:text-slate-200"
+              className="inline-flex items-center gap-1 border border-slate-300 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:border-slate-700 dark:text-slate-200"
             >
               Next
               <ChevronRight className="h-4 w-4" />

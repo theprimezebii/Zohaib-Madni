@@ -29,7 +29,7 @@ function renderInline(text: string) {
           <Link
             key={idx}
             href={href}
-            className="font-bold text-[#ff4d00] underline decoration-[#ff4d00]/40 underline-offset-2 transition hover:decoration-[#ff4d00]"
+            className="font-bold text-[var(--zolf-accent)] underline decoration-[var(--zolf-accent)]/40 underline-offset-2 transition hover:decoration-[var(--zolf-accent)]"
           >
             {label}
           </Link>
@@ -41,7 +41,7 @@ function renderInline(text: string) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold text-[#ff4d00] underline decoration-[#ff4d00]/40 underline-offset-2 transition hover:decoration-[#ff4d00]"
+          className="font-bold text-[var(--zolf-accent)] underline decoration-[var(--zolf-accent)]/40 underline-offset-2 transition hover:decoration-[var(--zolf-accent)]"
         >
           {label}
         </a>
@@ -85,7 +85,7 @@ function renderMessageContent(text: string) {
         {listItems.map((item, i) => (
           <li
             key={i}
-            className="relative pl-1.5 text-[11.5px] leading-relaxed before:absolute before:-left-2.5 before:top-2 before:h-1 before:w-1 before:bg-[#ff4d00]"
+            className="relative pl-1.5 text-[11.5px] leading-relaxed before:absolute before:-left-2.5 before:top-2 before:h-1 before:w-1 before:bg-[var(--zolf-accent)]"
           >
             {renderInline(item)}
           </li>
@@ -202,12 +202,12 @@ export function NexusAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className="mb-3 flex h-[480px] w-[360px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden border-2 border-[#0f172a] bg-white shadow-[7px_7px_0_#0f172a] dark:border-slate-700 dark:bg-[#0b1120] dark:shadow-[7px_7px_0_#ff4d00]"
+            className="mb-3 flex h-[480px] w-[360px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden border-2 border-[#0f172a] bg-white shadow-[7px_7px_0_#0f172a] dark:border-slate-700 dark:bg-[#0b1120] dark:shadow-[7px_7px_0_var(--zolf-accent)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b-2 border-[#0f172a] bg-[#0f172a] px-4 py-3 text-white dark:border-slate-700">
               <div className="flex items-center gap-2.5">
-                <span className="relative flex h-7 w-7 items-center justify-center border border-[#ff4d00] bg-[#ff4d00]/15 text-[#ff4d00]">
+                <span className="relative flex h-7 w-7 items-center justify-center border border-[var(--zolf-accent)] bg-[var(--zolf-accent)]/15 text-[var(--zolf-accent)]">
                   <Bot className="h-4 w-4" />
                   <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-[#0f172a] bg-emerald-400" />
                 </span>
@@ -224,7 +224,7 @@ export function NexusAssistant() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="border border-slate-700 p-1.5 text-slate-300 transition hover:border-[#ff4d00] hover:text-[#ff4d00]"
+                className="border border-slate-700 p-1.5 text-slate-300 transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -247,8 +247,8 @@ export function NexusAssistant() {
                     <span
                       className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border ${
                         isUser
-                          ? "border-[#ff4d00] bg-[#ff4d00] text-white"
-                          : "border-[#0f172a] bg-white text-[#ff4d00] dark:border-slate-700 dark:bg-[#111827]"
+                          ? "border-[var(--zolf-accent)] bg-[var(--zolf-accent)] text-white"
+                          : "border-[#0f172a] bg-white text-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827]"
                       }`}
                     >
                       {isUser ? (
@@ -261,7 +261,7 @@ export function NexusAssistant() {
                     <div
                       className={`max-w-[82%] border-2 px-3 py-2.5 shadow-[3px_3px_0_rgba(15,23,42,0.08)] ${
                         isUser
-                          ? "border-[#0f172a] bg-[#ff4d00] text-[11.5px] font-medium leading-relaxed text-white dark:border-[#ff4d00]"
+                          ? "border-[#0f172a] bg-[var(--zolf-accent)] text-[11.5px] font-medium leading-relaxed text-white dark:border-[var(--zolf-accent)]"
                           : "border-[#0f172a] bg-white text-[#0f172a] dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200"
                       }`}
                     >
@@ -273,11 +273,11 @@ export function NexusAssistant() {
 
               {loading && (
                 <div className="flex items-start gap-2">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-[#0f172a] bg-white text-[#ff4d00] dark:border-slate-700 dark:bg-[#111827]">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-[#0f172a] bg-white text-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827]">
                     <Bot className="h-3 w-3" />
                   </span>
                   <div className="inline-flex items-center gap-2 border-2 border-[#0f172a] bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-400">
-                    <Loader2 className="h-3 w-3 animate-spin text-[#ff4d00]" />
+                    <Loader2 className="h-3 w-3 animate-spin text-[var(--zolf-accent)]" />
                     Processing...
                   </div>
                 </div>
@@ -294,7 +294,7 @@ export function NexusAssistant() {
                         key={prompt}
                         type="button"
                         onClick={() => sendMessage(prompt)}
-                        className="border-2 border-[#0f172a]/20 bg-white px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-[#0f172a] transition hover:border-[#ff4d00] hover:bg-[#ff4d00] hover:text-white dark:border-slate-700 dark:bg-[#111827] dark:text-slate-300 dark:hover:border-[#ff4d00] dark:hover:bg-[#ff4d00]"
+                        className="border-2 border-[#0f172a]/20 bg-white px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-[#0f172a] transition hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)] hover:text-white dark:border-slate-700 dark:bg-[#111827] dark:text-slate-300 dark:hover:border-[var(--zolf-accent)] dark:hover:bg-[var(--zolf-accent)]"
                       >
                         {prompt}
                       </button>
@@ -318,7 +318,7 @@ export function NexusAssistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask anything..."
-                  className="w-full border-2 border-[#0f172a] bg-slate-50 py-2 pl-3 pr-7 font-mono text-xs text-[#0f172a] outline-none transition focus:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white dark:focus:border-[#ff4d00]"
+                  className="w-full border-2 border-[#0f172a] bg-slate-50 py-2 pl-3 pr-7 font-mono text-xs text-[#0f172a] outline-none transition focus:border-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white dark:focus:border-[var(--zolf-accent)]"
                 />
                 <CornerDownLeft className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-slate-400" />
               </div>
@@ -326,7 +326,7 @@ export function NexusAssistant() {
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Send message"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#0f172a] bg-[#ff4d00] text-white transition hover:bg-[#e04300] disabled:opacity-40 dark:border-[#ff4d00]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#0f172a] bg-[var(--zolf-accent)] text-white transition hover:bg-[var(--zolf-accent-hover)] disabled:opacity-40 dark:border-[var(--zolf-accent)]"
               >
                 <Send className="h-3.5 w-3.5" />
               </button>
@@ -340,7 +340,7 @@ export function NexusAssistant() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close AI Assistant" : "Open AI Assistant"}
-        className="group inline-flex items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2.5 font-mono text-[10px] font-black uppercase tracking-widest text-white shadow-[4px_4px_0_#ff4d00] transition hover:-translate-y-0.5 hover:border-[#ff4d00] hover:bg-[#ff4d00] hover:shadow-[4px_4px_0_#0f172a] dark:border-[#ff4d00] dark:bg-[#111827] dark:hover:bg-[#ff4d00]"
+        className="group inline-flex items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2.5 font-mono text-[10px] font-black uppercase tracking-widest text-white shadow-[4px_4px_0_var(--zolf-accent)] transition hover:-translate-y-0.5 hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)] hover:shadow-[4px_4px_0_#0f172a] dark:border-[var(--zolf-accent)] dark:bg-[#111827] dark:hover:bg-[var(--zolf-accent)]"
       >
         {open ? (
           <>
@@ -349,7 +349,7 @@ export function NexusAssistant() {
           </>
         ) : (
           <>
-            <Sparkles className="h-4 w-4 text-[#ff4d00] transition group-hover:text-white" />
+            <Sparkles className="h-4 w-4 text-[var(--zolf-accent)] transition group-hover:text-white" />
             <span>Ask AI</span>
           </>
         )}
@@ -357,3 +357,5 @@ export function NexusAssistant() {
     </div>
   );
 }
+
+

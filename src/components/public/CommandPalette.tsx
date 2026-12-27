@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -142,10 +142,10 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group print:hidden fixed bottom-[4.75rem] right-5 z-40 inline-flex items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-white shadow-[4px_4px_0_#ff4d00] transition hover:bg-[#ff4d00] hover:shadow-[4px_4px_0_#0f172a] dark:border-slate-500 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-[#ff4d00] dark:hover:bg-[#ff4d00] dark:hover:text-white"
+        className="group print:hidden fixed bottom-[4.75rem] right-5 z-40 inline-flex items-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-white shadow-[4px_4px_0_var(--zolf-accent)] transition hover:bg-[var(--zolf-accent)] hover:shadow-[4px_4px_0_#0f172a] dark:border-slate-500 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-[var(--zolf-accent)] dark:hover:bg-[var(--zolf-accent)] dark:hover:text-white"
         aria-label="Open command palette"
       >
-        <Command className="h-3.5 w-3.5 text-[#ff4d00] transition group-hover:text-white" />
+        <Command className="h-3.5 w-3.5 text-[var(--zolf-accent)] transition group-hover:text-white" />
         <span>K</span>
       </button>
 
@@ -164,10 +164,10 @@ export function CommandPalette() {
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.16 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg overflow-hidden border-2 border-[#0f172a] bg-white shadow-[10px_10px_0_#ff4d00] dark:border-slate-600 dark:bg-[#111827]"
+              className="w-full max-w-lg overflow-hidden border-2 border-[#0f172a] bg-white shadow-[10px_10px_0_var(--zolf-accent)] dark:border-slate-600 dark:bg-[#111827]"
             >
               <div className="flex items-center gap-3 border-b-2 border-[#0f172a] bg-[#0f172a] px-4 py-3 text-white dark:border-slate-700 dark:bg-slate-950">
-                <Search className="h-4 w-4 text-[#ff4d00]" />
+                <Search className="h-4 w-4 text-[var(--zolf-accent)]" />
                 <input
                   ref={inputRef}
                   type="text"
@@ -200,19 +200,19 @@ export function CommandPalette() {
                         }}
                         className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition ${
                           active
-                            ? "bg-[#0f172a] text-white dark:bg-[#ff4d00] dark:text-white"
+                            ? "bg-[#0f172a] text-white dark:bg-[var(--zolf-accent)] dark:text-white"
                             : "bg-white text-[#0f172a] hover:bg-slate-50 dark:bg-[#111827] dark:text-slate-100 dark:hover:bg-slate-800"
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className={active ? "text-[#ff4d00] dark:text-white" : "text-slate-500 dark:text-slate-400"}>
+                          <span className={active ? "text-[var(--zolf-accent)] dark:text-white" : "text-slate-500 dark:text-slate-400"}>
                             {renderIcon(item.icon)}
                           </span>
                           <div>
                             <p className="text-xs font-bold">{item.label}</p>
                             <p
                               className={`font-mono text-[9px] uppercase tracking-wider ${
-                                active ? "text-slate-300 dark:text-orange-100" : "text-slate-400 dark:text-slate-500"
+                                active ? "text-slate-300 dark:text-[var(--zolf-accent-text)]" : "text-slate-400 dark:text-slate-500"
                               }`}
                             >
                               {item.group}
@@ -220,7 +220,7 @@ export function CommandPalette() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase">
-                          <span className={active ? "text-[#ff4d00] dark:text-white" : "text-slate-400 dark:text-slate-400"}>
+                          <span className={active ? "text-[var(--zolf-accent)] dark:text-white" : "text-slate-400 dark:text-slate-400"}>
                             {item.hint}
                           </span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -233,7 +233,7 @@ export function CommandPalette() {
 
               <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-2 font-mono text-[10px] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                 <span>↑↓ NAVIGATE · ENTER EXECUTE</span>
-                <span className="font-bold text-[#ff4d00]">ZOLF // CMD</span>
+                <span className="font-bold text-[var(--zolf-accent)]">ZOLF // CMD</span>
               </div>
             </motion.div>
           </motion.div>
@@ -243,3 +243,4 @@ export function CommandPalette() {
     document.body
   );
 }
+

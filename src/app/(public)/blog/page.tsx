@@ -74,11 +74,11 @@ export default async function BlogIndexPage() {
         aside={
           <>
             <span className="inline-flex items-center gap-2">
-              <FolderOpen className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <FolderOpen className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Folders: Nested Directory Tree
             </span>
             <span className="inline-flex items-center gap-2">
-              <BookOpen className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <BookOpen className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Scope: Direct Posts Only Per Level
             </span>
           </>
@@ -112,9 +112,9 @@ export default async function BlogIndexPage() {
           <section className="space-y-4">
             <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
               <h2 className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-slate-100">
-                <FileText className="h-4 w-4 text-[#ff4d00]" />
+                <FileText className="h-4 w-4 text-[var(--zolf-accent)]" />
                 <span>
-                  <span className="mr-2 text-[#ff4d00]">02 /</span>General Briefings
+                  <span className="mr-2 text-[var(--zolf-accent)]">02 /</span>General Briefings
                 </span>
               </h2>
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
@@ -127,16 +127,16 @@ export default async function BlogIndexPage() {
                 <Link
                   key={String(post._id)}
                   href={`/blog/${post.slug}`}
-                  className="space-y-2 border-2 border-[#0f172a] bg-white p-5 transition hover:border-[#ff4d00] hover:shadow-[6px_6px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827]"
+                  className="space-y-2 border-2 border-[#0f172a] bg-white p-5 transition hover:border-[var(--zolf-accent)] hover:shadow-[6px_6px_0_var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827]"
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-[#ff4d00]">
+                  <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-[var(--zolf-accent)]">
                     <span>{post.category || "GENERAL"}</span>
                     <span className="text-slate-500 dark:text-slate-400">
                       {post.readTime || "4 min read"}
                     </span>
                   </div>
                   <h3 className="flex items-center gap-2 text-lg font-black text-[#0f172a] dark:text-white">
-                    <FileText className="h-4 w-4 shrink-0 text-[#ff4d00]" />
+                    <FileText className="h-4 w-4 shrink-0 text-[var(--zolf-accent)]" />
                     <span>{post.title}</span>
                   </h3>
                   <p className="line-clamp-2 text-xs text-slate-600 dark:text-slate-300">
@@ -158,6 +158,7 @@ export default async function BlogIndexPage() {
     </div>
   );
 }
+
 
 
 

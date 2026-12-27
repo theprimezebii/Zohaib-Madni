@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Cpu, Database, Shield, Lock, Terminal, Server } from "lucide-react";
@@ -104,7 +104,7 @@ export function SystemArchMap() {
       <div className="border-2 border-[#0f172a] dark:border-slate-700 bg-[#0f172a] p-3 lg:col-span-8">
         <div className="mb-2 flex items-center justify-between border-b border-slate-700 pb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
           <span>SYS-TOPOLOGY // INTERACTIVE SCHEMATIC</span>
-          <span className="text-[#ff4d00]">CLICK NODE TO INSPECT</span>
+          <span className="text-[var(--zolf-accent)]">CLICK NODE TO INSPECT</span>
         </div>
         <svg viewBox="0 0 620 260" className="h-auto w-full" role="img" aria-label="Interactive system architecture map">
           <defs>
@@ -125,7 +125,7 @@ export function SystemArchMap() {
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke={isHighlighted ? "#ff4d00" : "#334155"}
+                stroke={isHighlighted ? "var(--zolf-accent)" : "#334155"}
                 strokeWidth={isHighlighted ? 2.2 : 1.3}
                 strokeDasharray={isHighlighted ? "none" : "4 4"}
               />
@@ -147,8 +147,8 @@ export function SystemArchMap() {
                   y={node.y - 26}
                   width="136"
                   height="52"
-                  fill={isActive ? "#ff4d00" : "#0b1120"}
-                  stroke={isActive ? "#ffffff" : isLinked ? "#ff4d00" : "#475569"}
+                  fill={isActive ? "var(--zolf-accent)" : "#0b1120"}
+                  stroke={isActive ? "#ffffff" : isLinked ? "var(--zolf-accent)" : "#475569"}
                   strokeWidth={isActive ? 2 : 1.4}
                 />
                 <text
@@ -181,15 +181,15 @@ export function SystemArchMap() {
       <div className="bp-card flex flex-col justify-between p-6 lg:col-span-4">
         <div className="space-y-4">
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
               NODE SPEC
             </span>
-            {activeNode.id === "guardloop" && <Shield className="h-4 w-4 text-[#ff4d00]" />}
-            {activeNode.id === "chromadb" && <Database className="h-4 w-4 text-[#ff4d00]" />}
-            {activeNode.id === "mitre" && <Shield className="h-4 w-4 text-[#ff4d00]" />}
-            {activeNode.id === "ezo" && <Terminal className="h-4 w-4 text-[#ff4d00]" />}
-            {activeNode.id === "tailscale" && <Lock className="h-4 w-4 text-[#ff4d00]" />}
-            {activeNode.id === "ollama" && <Cpu className="h-4 w-4 text-[#ff4d00]" />}
+            {activeNode.id === "guardloop" && <Shield className="h-4 w-4 text-[var(--zolf-accent)]" />}
+            {activeNode.id === "chromadb" && <Database className="h-4 w-4 text-[var(--zolf-accent)]" />}
+            {activeNode.id === "mitre" && <Shield className="h-4 w-4 text-[var(--zolf-accent)]" />}
+            {activeNode.id === "ezo" && <Terminal className="h-4 w-4 text-[var(--zolf-accent)]" />}
+            {activeNode.id === "tailscale" && <Lock className="h-4 w-4 text-[var(--zolf-accent)]" />}
+            {activeNode.id === "ollama" && <Cpu className="h-4 w-4 text-[var(--zolf-accent)]" />}
           </div>
           <div>
             <h3 className="text-xl font-black uppercase tracking-tight text-[#0f172a] dark:text-slate-100">
@@ -206,7 +206,7 @@ export function SystemArchMap() {
 
         <div className="mt-6 space-y-2 border-t border-slate-200 dark:border-slate-700 pt-4">
           <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <Server className="h-3.5 w-3.5 text-[#ff4d00]" />
+            <Server className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
             Components
           </div>
           <div className="flex flex-wrap gap-1.5">

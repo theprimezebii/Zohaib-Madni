@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -43,7 +43,7 @@ export function BlogFoldersClient({
   }, [folders, category, searchInput]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-12">
       <IndexToolbar
         filterLabel="Folder"
         categories={categories}
@@ -68,12 +68,12 @@ export function BlogFoldersClient({
           }}
         />
       ) : (
-        <section className="space-y-4">
+        <section className="space-y-4 pt-6 scroll-mt-36">
           <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
             <h2 className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-slate-100">
-              <FolderOpen className="h-4 w-4 text-[#ff4d00]" />
+              <FolderOpen className="h-4 w-4 text-[var(--zolf-accent)]" />
               <span>
-                <span className="mr-2 text-[#ff4d00]">01 /</span>Collections &amp; Folders
+                <span className="mr-2 text-[var(--zolf-accent)]">01 /</span>Collections &amp; Folders
               </span>
             </h2>
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
@@ -92,14 +92,14 @@ export function BlogFoldersClient({
               <Link
                 key={folder.slug}
                 href={`/blog/${folder.slug}`}
-                className={`group w-full border-2 border-[#0f172a] bg-white p-5 shadow-[5px_5px_0_#0f172a] transition duration-200 hover:-translate-y-0.5 hover:border-[#ff4d00] hover:shadow-[6px_6px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827] ${
+                className={`group w-full border-2 border-[#0f172a] bg-white p-5 shadow-[5px_5px_0_#0f172a] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--zolf-accent)] hover:shadow-[6px_6px_0_var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827] ${
                   view === "SPEC"
                     ? "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
                     : "flex flex-col justify-between"
                 }`}
               >
                 <div className="space-y-2">
-                  <div className="flex items-center gap-4 font-mono text-[10px] font-bold uppercase text-[#ff4d00]">
+                  <div className="flex items-center gap-4 font-mono text-[10px] font-bold uppercase text-[var(--zolf-accent)]">
                     <span>DIRECTORY</span>
                     <span className="text-slate-500 dark:text-slate-400">
                       {folder.postCount} POST{folder.postCount === 1 ? "" : "S"}
@@ -107,10 +107,10 @@ export function BlogFoldersClient({
                   </div>
                   <h3 className="flex items-center justify-between gap-2 text-lg font-black uppercase tracking-tight text-[#0f172a] dark:text-white">
                     <span className="inline-flex items-center gap-2">
-                      <FolderOpen className="h-4 w-4 text-[#ff4d00]" />
+                      <FolderOpen className="h-4 w-4 text-[var(--zolf-accent)]" />
                       {folder.label}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#ff4d00] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--zolf-accent)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </h3>
                 </div>
 
@@ -131,7 +131,7 @@ export function BlogFoldersClient({
                       </span>
                     ))}
                     {folder.subFolders.length > 3 && (
-                      <span className="font-mono text-[9px] font-bold text-[#ff4d00]">
+                      <span className="font-mono text-[9px] font-bold text-[var(--zolf-accent)]">
                         +{folder.subFolders.length - 3}
                       </span>
                     )}
@@ -145,3 +145,4 @@ export function BlogFoldersClient({
     </div>
   );
 }
+

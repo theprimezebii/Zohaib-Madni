@@ -1,4 +1,4 @@
-export const metadata = { title: "Projects" };
+﻿export const metadata = { title: "Projects" };
 
 import { FolderKanban, Terminal, ShieldCheck, Layers } from "lucide-react";
 import { connectDB } from "@/lib/db/connect";
@@ -46,15 +46,15 @@ export default async function ProjectsPage() {
         aside={
           <>
             <span className="inline-flex items-center gap-2">
-              <Terminal className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <Terminal className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Stack: Next.js / FastAPI / Python
             </span>
             <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Focus: Red Team / SOC / Web
             </span>
             <span className="inline-flex items-center gap-2">
-              <Layers className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <Layers className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Source: Live MongoDB Registry
             </span>
           </>
@@ -69,11 +69,11 @@ export default async function ProjectsPage() {
 
       <MotionFade delay={0.08}>
         <section className="space-y-5">
-          <div className="relative flex items-end justify-between border-b-2 border-[#0f172a] pb-3 dark:border-slate-700 before:absolute before:-bottom-[5px] before:left-0 before:h-2 before:w-2 before:bg-[#ff4d00]">
+          <div className="relative flex items-end justify-between border-b-2 border-[#0f172a] pb-3 dark:border-slate-700 before:absolute before:-bottom-[5px] before:left-0 before:h-2 before:w-2 before:bg-[var(--zolf-accent)]">
             <h2 className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-white">
-              <FolderKanban className="h-4 w-4 text-[#ff4d00]" />
+              <FolderKanban className="h-4 w-4 text-[var(--zolf-accent)]" />
               <span>
-                <span className="mr-2 text-[#ff4d00]">01 /</span>System Index
+                <span className="mr-2 text-[var(--zolf-accent)]">01 /</span>System Index
               </span>
             </h2>
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
@@ -94,4 +94,5 @@ export default async function ProjectsPage() {
     </div>
   );
 }
+
 

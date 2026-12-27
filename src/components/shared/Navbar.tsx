@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 
 import { NexusLogo } from "@/components/brand/NexusLogo";
@@ -46,7 +46,7 @@ export function Navbar({
           href="/"
           className="group flex shrink-0 items-center gap-2.5 font-mono text-sm font-black uppercase tracking-tight text-[#0f172a] dark:text-white"
         >
-          <span className="inline-block h-2.5 w-2.5 bg-[#ff4d00] transition-transform group-hover:rotate-45" />
+          <span className="inline-block h-2.5 w-2.5 bg-[var(--zolf-accent)] transition-transform group-hover:rotate-45" />
           <NexusLogo size="md" showWordmark={true} />
         </Link>
 
@@ -60,7 +60,7 @@ export function Navbar({
                 href={item.href}
                 className={`relative px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest transition ${
                   active
-                    ? "bg-[#0f172a] text-white dark:bg-[#ff4d00] dark:text-white"
+                    ? "bg-[#0f172a] text-white dark:bg-[var(--zolf-accent)] dark:text-white"
                     : "text-slate-600 hover:bg-slate-100 hover:text-[#0f172a] dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 }`}
               >
@@ -78,7 +78,7 @@ export function Navbar({
           </div>
           <Link
             href="/contact"
-            className="hidden items-center gap-1.5 border-2 border-[#0f172a] bg-[#ff4d00] px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-widest text-white shadow-[3px_3px_0_#0f172a] transition hover:-translate-y-0.5 hover:bg-[#e04300] sm:inline-flex dark:border-[#ff4d00] dark:shadow-[3px_3px_0_#ffffff]"
+            className="hidden items-center gap-1.5 border-2 border-[#0f172a] bg-[var(--zolf-accent)] px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-widest text-white shadow-[3px_3px_0_#0f172a] transition hover:-translate-y-0.5 hover:bg-[var(--zolf-accent-hover)] sm:inline-flex dark:border-[var(--zolf-accent)] dark:shadow-[3px_3px_0_#ffffff]"
           >
             <span>Hire</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -88,7 +88,7 @@ export function Navbar({
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center border-2 border-[#0f172a] bg-white text-[#0f172a] transition hover:border-[#ff4d00] hover:text-[#ff4d00] md:hidden dark:border-slate-700 dark:bg-[#111827] dark:text-slate-100"
+            className="inline-flex h-9 w-9 items-center justify-center border-2 border-[#0f172a] bg-white text-[#0f172a] transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] md:hidden dark:border-slate-700 dark:bg-[#111827] dark:text-slate-100"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -98,7 +98,7 @@ export function Navbar({
       {/* Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] origin-left bg-[#ff4d00]"
+        className="h-[2px] origin-left bg-[var(--zolf-accent)]"
       />
 
       {/* Mobile Drawer */}
@@ -121,12 +121,12 @@ export function Navbar({
                     onClick={() => setOpen(false)}
                     className={`flex items-center justify-between border-2 px-3 py-2.5 font-mono text-xs font-bold uppercase tracking-widest transition ${
                       active
-                        ? "border-[#ff4d00] bg-[#ff4d00] text-white"
+                        ? "border-[var(--zolf-accent)] bg-[var(--zolf-accent)] text-white"
                         : "border-transparent text-[#0f172a] hover:border-[#0f172a] hover:bg-slate-50 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-900"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className={active ? "text-white/80" : "text-[#ff4d00]"}>
+                      <span className={active ? "text-white/80" : "text-[var(--zolf-accent)]"}>
                         {String(idx).padStart(2, "0")}
                       </span>
                       {item.label}
@@ -140,7 +140,7 @@ export function Navbar({
                 <Link
                   href="/contact"
                   onClick={() => setOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2.5 font-mono text-[11px] font-black uppercase tracking-widest text-white transition hover:bg-[#ff4d00] dark:border-[#ff4d00]"
+                  className="flex w-full items-center justify-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-4 py-2.5 font-mono text-[11px] font-black uppercase tracking-widest text-white transition hover:bg-[var(--zolf-accent)] dark:border-[var(--zolf-accent)]"
                 >
                   <span>Initiate Dispatch</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -153,3 +153,4 @@ export function Navbar({
     </header>
   );
 }
+

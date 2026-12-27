@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 
@@ -41,10 +41,12 @@ export function BlueprintTiltCard({ children, className = "" }: BlueprintTiltCar
         className="pointer-events-none absolute inset-0 transition-opacity duration-200"
         style={{
           opacity: glow.opacity,
-          background: `radial-gradient(260px circle at ${glow.x}% ${glow.y}%, rgba(255, 77, 0, 0.08), transparent 65%)`,
+          background: `radial-gradient(260px circle at ${glow.x}% ${glow.y}%, var(--zolf-accent-soft, rgba(255,77,0,0.12)), transparent 65%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>
     </div>
   );
 }
+
+

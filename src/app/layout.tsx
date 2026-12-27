@@ -2,6 +2,7 @@ import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./eid-themes.css";
 import { SITE_CONFIG } from "@/lib/config/site";
 
 const inter = Inter({

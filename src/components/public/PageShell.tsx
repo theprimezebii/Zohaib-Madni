@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { type ReactNode } from "react";
@@ -31,7 +31,7 @@ export function PageHero({
     <div className="space-y-4">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-slate-500 transition hover:text-[#ff4d00] dark:text-slate-400 dark:hover:text-[#ff4d00]"
+        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-slate-500 transition hover:text-[var(--zolf-accent)] dark:text-slate-400 dark:hover:text-[var(--zolf-accent)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Overview
@@ -39,7 +39,7 @@ export function PageHero({
 
       <HeroSpotlight>
         <div className="space-y-3">
-          <div className="inline-flex items-center border border-[#ff4d00]/40 bg-[#ff4d00]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff4d00]">
+          <div className="inline-flex items-center border border-[var(--zolf-accent)]/40 bg-[var(--zolf-accent)]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--zolf-accent)]">
             {eyebrow}
           </div>
 

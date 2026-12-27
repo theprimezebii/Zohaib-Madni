@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 
 import { useState, type ReactNode } from "react";
@@ -39,7 +39,7 @@ export function BlueprintPageHeader({
       onMouseMove={handleMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative overflow-hidden border-2 border-[#0f172a] bg-white p-6 shadow-[6px_6px_0_#0f172a] transition-colors sm:p-8 dark:border-slate-700 dark:bg-[#0b1120] dark:shadow-[6px_6px_0_#ff4d00]"
+      className="relative overflow-hidden border-2 border-[#0f172a] bg-white p-6 shadow-[6px_6px_0_#0f172a] transition-colors sm:p-8 dark:border-slate-700 dark:bg-[#0b1120] dark:shadow-[6px_6px_0_var(--zolf-accent)]"
     >
       {/* Subtle blueprint grid */}
       <div
@@ -56,19 +56,19 @@ export function BlueprintPageHeader({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: hovered ? 1 : 0.4,
-          background: `radial-gradient(420px circle at ${pos.x}% ${pos.y}%, rgba(255,77,0,0.12), transparent 65%)`,
+          background: `radial-gradient(420px circle at ${pos.x}% ${pos.y}%, var(--zolf-accent-soft, rgba(255,77,0,0.12)), transparent 65%)`,
         }}
       />
 
       {/* Corner registration marks */}
-      <span className="pointer-events-none absolute left-2 top-2 h-2.5 w-2.5 border-l-2 border-t-2 border-[#ff4d00]" />
-      <span className="pointer-events-none absolute right-2 top-2 h-2.5 w-2.5 border-r-2 border-t-2 border-[#ff4d00]" />
-      <span className="pointer-events-none absolute bottom-2 left-2 h-2.5 w-2.5 border-b-2 border-l-2 border-[#ff4d00]" />
-      <span className="pointer-events-none absolute bottom-2 right-2 h-2.5 w-2.5 border-b-2 border-r-2 border-[#ff4d00]" />
+      <span className="pointer-events-none absolute left-2 top-2 h-2.5 w-2.5 border-l-2 border-t-2 border-[var(--zolf-accent)]" />
+      <span className="pointer-events-none absolute right-2 top-2 h-2.5 w-2.5 border-r-2 border-t-2 border-[var(--zolf-accent)]" />
+      <span className="pointer-events-none absolute bottom-2 left-2 h-2.5 w-2.5 border-b-2 border-l-2 border-[var(--zolf-accent)]" />
+      <span className="pointer-events-none absolute bottom-2 right-2 h-2.5 w-2.5 border-b-2 border-r-2 border-[var(--zolf-accent)]" />
 
       <div className="relative z-10 flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 border border-[#ff4d00]/40 bg-[#ff4d00]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff4d00]">
+          <div className="inline-flex items-center gap-2 border border-[var(--zolf-accent)]/40 bg-[var(--zolf-accent)]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--zolf-accent)]">
             <span>{index}</span>
             <span className="opacity-50">//</span>
             <span>{tag}</span>
@@ -76,7 +76,7 @@ export function BlueprintPageHeader({
 
           <h1 className="text-3xl font-black uppercase tracking-tight text-[#0f172a] sm:text-4xl dark:text-white">
             <ScrambleText text={title} />
-            <span className="ml-1 inline-block h-[0.82em] w-2 translate-y-[0.06em] animate-pulse bg-[#ff4d00]" />
+            <span className="ml-1 inline-block h-[0.82em] w-2 translate-y-[0.06em] animate-pulse bg-[var(--zolf-accent)]" />
           </h1>
 
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -89,3 +89,8 @@ export function BlueprintPageHeader({
     </motion.header>
   );
 }
+
+
+
+
+

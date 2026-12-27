@@ -1,7 +1,7 @@
 ﻿export default function ProjectsLoading() {
   return (
     <div className="space-y-5 animate-pulse">
-      <div className="border border-slate-300 border-t-2 border-t-[#ff4d00] bg-white p-5 dark:border-slate-700 dark:bg-[#111827]">
+      <div className="border border-slate-300 border-t-2 border-t-[var(--zolf-accent)] bg-white p-5 dark:border-slate-700 dark:bg-[#111827]">
         <div className="h-2.5 w-36 bg-slate-200 dark:bg-slate-800" />
         <div className="mt-3 h-8 w-56 bg-slate-200 dark:bg-slate-800" />
         <div className="mt-2 h-3.5 w-1/2 bg-slate-200 dark:bg-slate-800" />
@@ -31,3 +31,4 @@
     </div>
   );
 }
+

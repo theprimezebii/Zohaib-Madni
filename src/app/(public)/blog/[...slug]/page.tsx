@@ -231,7 +231,7 @@ export default async function BlogCatchAllPage({
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              <Link href="/blog" className="hover:text-[#ff4d00]">
+              <Link href="/blog" className="hover:text-[var(--zolf-accent)]">
                 Blog
               </Link>
               {segments.slice(0, -1).map((seg, idx) => {
@@ -239,14 +239,14 @@ export default async function BlogCatchAllPage({
                 const label = rawParts[idx] || seg.replace(/-/g, " ");
                 return (
                   <span key={href} className="inline-flex items-center gap-2">
-                    <ChevronRight className="h-3 w-3 text-[#ff4d00]" />
-                    <Link href={href} className="hover:text-[#ff4d00]">
+                    <ChevronRight className="h-3 w-3 text-[var(--zolf-accent)]" />
+                    <Link href={href} className="hover:text-[var(--zolf-accent)]">
                       {label}
                     </Link>
                   </span>
                 );
               })}
-              <span className="inline-flex items-center gap-2 text-[#ff4d00]">
+              <span className="inline-flex items-center gap-2 text-[var(--zolf-accent)]">
                 <ChevronRight className="h-3 w-3" />
                 <span>{exactPost.title}</span>
               </span>
@@ -254,7 +254,7 @@ export default async function BlogCatchAllPage({
 
             <Link
               href={backHref}
-              className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-700 transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-700 transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200"
             >
               <ArrowLeft className="h-3 w-3" />
               Back
@@ -262,20 +262,20 @@ export default async function BlogCatchAllPage({
           </div>
 
           <MotionFade>
-            <header className="overflow-hidden border-2 border-[#0f172a] bg-white shadow-[8px_8px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827]">
+            <header className="overflow-hidden border-2 border-[#0f172a] bg-white shadow-[8px_8px_0_var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827]">
               <div className="grid gap-0 lg:grid-cols-12">
                 <div className={`flex flex-col justify-between p-6 sm:p-8 ${cover ? "lg:col-span-7" : "lg:col-span-12"}`}>
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] font-bold uppercase tracking-widest">
-                      <span className="bg-[#ff4d00] px-2.5 py-0.5 text-white">
+                      <span className="bg-[var(--zolf-accent)] px-2.5 py-0.5 text-white">
                         {exactPost.category || "BRIEFING"}
                       </span>
                       <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
-                        <Calendar className="h-3.5 w-3.5 text-[#ff4d00]" />
+                        <Calendar className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
                         {formattedDate}
                       </span>
                       <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
-                        <Clock className="h-3.5 w-3.5 text-[#ff4d00]" />
+                        <Clock className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
                         {exactPost.readTime || "4 min read"}
                       </span>
                     </div>
@@ -285,7 +285,7 @@ export default async function BlogCatchAllPage({
                     </h1>
 
                     {exactPost.excerpt && (
-                      <p className="border-l-4 border-[#ff4d00] pl-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      <p className="border-l-4 border-[var(--zolf-accent)] pl-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                         {exactPost.excerpt}
                       </p>
                     )}
@@ -293,7 +293,7 @@ export default async function BlogCatchAllPage({
 
                   {tags.length > 0 && (
                     <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4 dark:border-slate-700">
-                      <Tag className="h-3.5 w-3.5 text-[#ff4d00]" />
+                      <Tag className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
                       {tags.map((tag) => (
                         <span
                           key={tag}
@@ -319,7 +319,7 @@ export default async function BlogCatchAllPage({
                     </div>
                     <div className="flex items-center justify-between border-t border-slate-800 pt-2.5 font-mono text-[9px] font-bold uppercase tracking-widest text-slate-400">
                       <span className="inline-flex items-center gap-1 text-slate-200">
-                        <BookOpen className="h-3 w-3 text-[#ff4d00]" />
+                        <BookOpen className="h-3 w-3 text-[var(--zolf-accent)]" />
                         Field Briefing
                       </span>
                       <span>ZOLF // NEXUS</span>
@@ -331,7 +331,7 @@ export default async function BlogCatchAllPage({
           </MotionFade>
 
           <MotionFade delay={0.05}>
-            <div className="flex items-center gap-3 pt-1 sm:pt-2"><span className="h-[2px] w-8 bg-[#ff4d00]" /><span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dispatch Content</span><span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" /></div>
+            <div className="flex items-center gap-3 pt-1 sm:pt-2"><span className="h-[2px] w-8 bg-[var(--zolf-accent)]" /><span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Dispatch Content</span><span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" /></div>
             <article className="w-full border-2 border-[#0f172a] bg-white p-5 dark:border-slate-700 dark:bg-[#111827] sm:p-8 lg:p-10">
               <BlogContentRenderer content={exactPost.content} />
             </article>
@@ -403,11 +403,11 @@ export default async function BlogCatchAllPage({
         aside={
           <>
             <span className="inline-flex items-center gap-2">
-              <FolderOpen className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <FolderOpen className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Folders: Nested Directory Tree
             </span>
             <span className="inline-flex items-center gap-2">
-              <BookOpen className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <BookOpen className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Scope: Direct Posts Only Per Level
             </span>
           </>
@@ -466,6 +466,7 @@ export function buildBlogOgUrl(slugParts?: string[]) {
   const params = new URLSearchParams({ tag: "LOG", title, subtitle: "Zohaib Madni · Technical Notes" });
   return `/api/og?${params.toString()}`;
 }
+
 
 
 

@@ -1,4 +1,4 @@
-﻿@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 @import "tailwindcss";
 
 :root {
@@ -45,15 +45,15 @@ body {
 .bp-card::before {
   top: -1px;
   left: -1px;
-  border-top: 2px solid var(--accent-orange);
-  border-left: 2px solid var(--accent-orange);
+  border-top: 2px solid var(--zolf-accent, var(--accent-orange));
+  border-left: 2px solid var(--zolf-accent, var(--accent-orange));
 }
 
 .bp-card::after {
   bottom: -1px;
   right: -1px;
-  border-bottom: 2px solid var(--accent-orange);
-  border-right: 2px solid var(--accent-orange);
+  border-bottom: 2px solid var(--zolf-accent, var(--accent-orange));
+  border-right: 2px solid var(--zolf-accent, var(--accent-orange));
 }
 
 .bp-card:hover {
@@ -67,9 +67,9 @@ body {
 }
 
 .bp-btn-primary {
-  background: var(--accent-orange);
+  background: var(--zolf-accent, var(--accent-orange));
   color: #ffffff;
-  border: 1px solid var(--accent-orange);
+  border: 1px solid var(--zolf-accent, var(--accent-orange));
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
@@ -120,16 +120,16 @@ html.dark .bp-card {
   background-color: #111827 !important;
   border-color: #334155 !important;
   color: #f1f5f9 !important;
-  box-shadow: 6px 6px 0 #ff4d00 !important;
+  box-shadow: 6px 6px 0 var(--zolf-accent, #ff4d00) !important;
 }
 
 html.dark .bp-card:hover {
-  border-color: #ff4d00 !important;
+  border-color: var(--zolf-accent, #ff4d00) !important;
 }
 
 html.dark .bp-btn-primary {
-  background-color: #ff4d00 !important;
-  border-color: #ff4d00 !important;
+  background-color: var(--zolf-accent, #ff4d00) !important;
+  border-color: var(--zolf-accent, #ff4d00) !important;
   color: #ffffff !important;
 }
 /* High-contrast dark-mode blueprint cursor (light mode untouched) */

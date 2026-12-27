@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useMemo, useEffect, useRef } from "react";
 import { ArrowUpRight, Code2, ChevronDown } from "lucide-react";
@@ -51,7 +51,7 @@ export function ProjectShowcase({
       filtered.map((p) => ({
         id: p.id,
         title: p.title,
-        subtitle: p.techStack.join(" · "),
+        subtitle: p.techStack.join(" Â· "),
         category: p.category.toUpperCase(),
         meta: p.status,
         summary: p.description || p.summary,
@@ -88,7 +88,7 @@ export function ProjectShowcase({
                 {active && (
                   <motion.span
                     layoutId="activeFilterAccent"
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#ff4d00]"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--zolf-accent)]"
                   />
                 )}
               </button>
@@ -123,7 +123,7 @@ export function ProjectShowcase({
                     />
                     <div className="p-6">
                       <div className="flex items-center justify-end font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        <span className="text-[#ff4d00]">{project.status}</span>
+                        <span className="text-[var(--zolf-accent)]">{project.status}</span>
                       </div>
                       <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-[#0f172a] dark:text-slate-100">
                         {project.title}
@@ -153,7 +153,7 @@ export function ProjectShowcase({
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 text-slate-500 hover:text-[#ff4d00] dark:text-slate-400"
+                          className="inline-flex items-center gap-1 text-slate-500 hover:text-[var(--zolf-accent)] dark:text-slate-400"
                         >
                           <Code2 className="h-3 w-3" />
                           Code
@@ -165,7 +165,7 @@ export function ProjectShowcase({
                           e.stopPropagation();
                           setActiveIndex(index);
                         }}
-                        className="inline-flex items-center gap-1 text-[#ff4d00] hover:underline"
+                        className="inline-flex items-center gap-1 text-[var(--zolf-accent)] hover:underline"
                       >
                         Inspect
                         <ArrowUpRight className="h-3 w-3" />

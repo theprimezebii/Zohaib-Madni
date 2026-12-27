@@ -1,4 +1,4 @@
-export const metadata = { title: "About" };
+﻿export const metadata = { title: "About" };
 
 import { GraduationCap, Briefcase, Award } from "lucide-react";
 import { connectDB } from "@/lib/db/connect";
@@ -33,9 +33,9 @@ export default async function AboutPage() {
   const experienceRecords: DetailRecord[] = experiences.map((exp, idx) => ({
     id: String(exp._id),
     category: `EXP-${String(idx + 1).padStart(2, "0")}`,
-    meta: `${exp.startDate} – ${exp.current ? "PRESENT" : exp.endDate || "DONE"}`,
+    meta: `${exp.startDate} â€“ ${exp.current ? "PRESENT" : exp.endDate || "DONE"}`,
     title: exp.role,
-    subtitle: exp.organization + (exp.location ? ` · ${exp.location}` : ""),
+    subtitle: exp.organization + (exp.location ? ` Â· ${exp.location}` : ""),
     summary: (exp as any).description || exp.summary || "",
     highlights: Array.isArray(exp.highlights) ? exp.highlights : [],
     images: exp.imageUrl ? [exp.imageUrl] : [],
@@ -46,7 +46,7 @@ export default async function AboutPage() {
     category: `CERT-${String(idx + 1).padStart(2, "0")}`,
     meta: c.issueDate || "VERIFIED",
     title: c.title,
-    subtitle: `${c.issuer} · ${(c.category || "CERTIFIED").toUpperCase()}`,
+    subtitle: `${c.issuer} Â· ${(c.category || "CERTIFIED").toUpperCase()}`,
     summary: `Issued by ${c.issuer}.`,
     images: (c as any).imageUrl ? [(c as any).imageUrl] : [],
     externalUrl: c.credentialUrl || undefined,
@@ -89,7 +89,7 @@ export default async function AboutPage() {
         <section className="space-y-4">
           <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
                 01 // CAPABILITY MATRIX
               </p>
               <h2 className="text-2xl font-black uppercase tracking-tight text-[#0f172a] dark:text-white">
@@ -108,11 +108,11 @@ export default async function AboutPage() {
         <section className="space-y-4">
           <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
                 02 // FIELD LOG
               </p>
               <h2 className="flex items-center gap-2 text-2xl font-black uppercase tracking-tight text-[#0f172a] dark:text-white">
-                <Briefcase className="h-5 w-5 text-[#ff4d00]" />
+                <Briefcase className="h-5 w-5 text-[var(--zolf-accent)]" />
                 Experience &amp; Internships
               </h2>
             </div>
@@ -128,11 +128,11 @@ export default async function AboutPage() {
         <section className="space-y-4">
           <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
                 03 // CREDENTIALS
               </p>
               <h2 className="flex items-center gap-2 text-2xl font-black uppercase tracking-tight text-[#0f172a] dark:text-white">
-                <Award className="h-5 w-5 text-[#ff4d00]" />
+                <Award className="h-5 w-5 text-[var(--zolf-accent)]" />
                 Certifications &amp; Tracks
               </h2>
             </div>
@@ -148,11 +148,11 @@ export default async function AboutPage() {
         <section className="space-y-4">
           <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
                 04 // EDUCATION
               </p>
               <h2 className="flex items-center gap-2 text-2xl font-black uppercase tracking-tight text-[#0f172a] dark:text-white">
-                <GraduationCap className="h-5 w-5 text-[#ff4d00]" />
+                <GraduationCap className="h-5 w-5 text-[var(--zolf-accent)]" />
                 Academic Foundation
               </h2>
             </div>
@@ -166,3 +166,4 @@ export default async function AboutPage() {
     </div>
   );
 }
+

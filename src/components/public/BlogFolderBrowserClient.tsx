@@ -135,16 +135,16 @@ export function BlogFolderBrowserClient({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400"
           >
-            <Link href="/blog" className="hover:text-[#ff4d00]">
+            <Link href="/blog" className="hover:text-[var(--zolf-accent)]">
               Blog
             </Link>
             {breadcrumbs.map((crumb) => (
               <span key={crumb.href} className="inline-flex items-center gap-2">
-                <ChevronRight className="h-3 w-3 text-[#ff4d00]" />
+                <ChevronRight className="h-3 w-3 text-[var(--zolf-accent)]" />
                 {crumb.isLast ? (
-                  <span className="text-[#ff4d00]">{crumb.label}</span>
+                  <span className="text-[var(--zolf-accent)]">{crumb.label}</span>
                 ) : (
-                  <Link href={crumb.href} className="hover:text-[#ff4d00]">
+                  <Link href={crumb.href} className="hover:text-[var(--zolf-accent)]">
                     {crumb.label}
                   </Link>
                 )}
@@ -169,9 +169,9 @@ export function BlogFolderBrowserClient({
             <section className="space-y-4">
               <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
                 <h2 className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-slate-100">
-                  <FolderOpen className="h-4 w-4 text-[#ff4d00]" />
+                  <FolderOpen className="h-4 w-4 text-[var(--zolf-accent)]" />
                   <span>
-                    <span className="mr-2 text-[#ff4d00]">01 /</span>Subcategories
+                    <span className="mr-2 text-[var(--zolf-accent)]">01 /</span>Subcategories
                   </span>
                 </h2>
                 <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
@@ -190,17 +190,17 @@ export function BlogFolderBrowserClient({
                   <Link
                     key={folder.slug}
                     href={`/blog/${currentPath}/${folder.slug}`}
-                    className={`group flex items-center justify-between border-2 border-[#0f172a] bg-white p-4 shadow-[4px_4px_0_#0f172a] transition hover:-translate-y-0.5 hover:border-[#ff4d00] hover:shadow-[5px_5px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827] ${
+                    className={`group flex items-center justify-between border-2 border-[#0f172a] bg-white p-4 shadow-[4px_4px_0_#0f172a] transition hover:-translate-y-0.5 hover:border-[var(--zolf-accent)] hover:shadow-[5px_5px_0_var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827] ${
                       view === "SPEC" ? "w-full" : ""
                     }`}
                   >
                     <span className="inline-flex items-center gap-2 font-bold uppercase text-[#0f172a] dark:text-white">
-                      <FolderOpen className="h-4 w-4 text-[#ff4d00]" />
+                      <FolderOpen className="h-4 w-4 text-[var(--zolf-accent)]" />
                       {folder.label}
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">
                       {folder.count}
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#ff4d00] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--zolf-accent)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </Link>
                 ))}
@@ -212,9 +212,9 @@ export function BlogFolderBrowserClient({
             <section className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
                 <h2 className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-slate-100">
-                  <FileText className="h-4 w-4 text-[#ff4d00]" />
+                  <FileText className="h-4 w-4 text-[var(--zolf-accent)]" />
                   <span>
-                    <span className="mr-2 text-[#ff4d00]">02 /</span>Briefings in this Folder
+                    <span className="mr-2 text-[var(--zolf-accent)]">02 /</span>Briefings in this Folder
                   </span>
                 </h2>
 
@@ -224,17 +224,17 @@ export function BlogFolderBrowserClient({
                     onClick={() =>
                       setSortOrder((prev) => (prev === "DESC" ? "ASC" : "DESC"))
                     }
-                    className="inline-flex items-center gap-1.5 border border-[#0f172a] bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[#ff4d00] hover:text-[#ff4d00] dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200"
+                    className="inline-flex items-center gap-1.5 border border-[#0f172a] bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0f172a] transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200"
                     title="Toggle order based on admin folder number"
                   >
                     {sortOrder === "DESC" ? (
                       <>
-                        <ArrowDownWideNarrow className="h-3.5 w-3.5 text-[#ff4d00]" />
+                        <ArrowDownWideNarrow className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
                         <span>High → Low</span>
                       </>
                     ) : (
                       <>
-                        <ArrowUpNarrowWide className="h-3.5 w-3.5 text-[#ff4d00]" />
+                        <ArrowUpNarrowWide className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
                         <span>Low → High</span>
                       </>
                     )}
@@ -256,7 +256,7 @@ export function BlogFolderBrowserClient({
                   <Link
                     key={post.id}
                     href={`/blog/${currentPath}/${post.slug}`}
-                    className={`group overflow-hidden border-2 border-[#0f172a] bg-white shadow-[5px_5px_0_#0f172a] transition hover:-translate-y-0.5 hover:border-[#ff4d00] hover:shadow-[6px_6px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827] ${
+                    className={`group overflow-hidden border-2 border-[#0f172a] bg-white shadow-[5px_5px_0_#0f172a] transition hover:-translate-y-0.5 hover:border-[var(--zolf-accent)] hover:shadow-[6px_6px_0_var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827] ${
                       view === "SPEC"
                         ? "flex flex-col sm:flex-row sm:items-center sm:justify-between"
                         : "flex flex-col"
@@ -273,7 +273,7 @@ export function BlogFolderBrowserClient({
                     )}
                     <div className="flex flex-1 flex-col justify-between gap-3 p-5">
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-[#ff4d00]">
+                        <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-[var(--zolf-accent)]">
                           <span>{post.category}</span>
                           <span className="text-slate-500 dark:text-slate-400">
                             {post.readTime}
@@ -281,10 +281,10 @@ export function BlogFolderBrowserClient({
                         </div>
                         <h3 className="flex items-center justify-between gap-2 text-lg font-black text-[#0f172a] dark:text-white">
                           <span className="inline-flex items-center gap-2">
-                            <FileText className="h-4 w-4 shrink-0 text-[#ff4d00]" />
+                            <FileText className="h-4 w-4 shrink-0 text-[var(--zolf-accent)]" />
                             {post.title}
                           </span>
-                          <ArrowUpRight className="h-4 w-4 shrink-0 text-[#ff4d00] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--zolf-accent)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </h3>
                         <p className="line-clamp-2 text-xs text-slate-600 dark:text-slate-300">
                           {post.excerpt}
@@ -313,4 +313,5 @@ export function BlogFolderBrowserClient({
     </div>
   );
 }
+
 

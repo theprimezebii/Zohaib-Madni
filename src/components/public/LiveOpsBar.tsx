@@ -1,12 +1,12 @@
-"use client";
+﻿"use client";
 
 import { Radio, ShieldCheck, Server, GraduationCap } from "lucide-react";
 
 const ITEMS = [
   { label: "HTB RANK", value: "#345 // 17.3K PTS", Icon: ShieldCheck },
   { label: "THM LABS", value: "ACTIVE DAILY OPS", Icon: Radio },
-  { label: "HOME LAB", value: "VMWARE · KALI · UBUNTU", Icon: Server },
-  { label: "DEGREE", value: "BSSE · PMAS-AAUR (3.51)", Icon: GraduationCap },
+  { label: "HOME LAB", value: "VMWARE Â· KALI Â· UBUNTU", Icon: Server },
+  { label: "DEGREE", value: "BSSE Â· PMAS-AAUR (3.51)", Icon: GraduationCap },
 ];
 
 export function LiveOpsBar() {
@@ -15,7 +15,7 @@ export function LiveOpsBar() {
       {ITEMS.map(({ label, value, Icon }) => (
         <div
           key={label}
-          className="flex items-center gap-3 border-l-2 border-[#ff4d00] bg-slate-50 px-3 py-2"
+          className="flex items-center gap-3 border-l-2 border-[var(--zolf-accent)] bg-slate-50 px-3 py-2"
         >
           <Icon className="h-4 w-4 shrink-0 text-[#0f172a]" />
           <div className="min-w-0">

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Crosshair, Clock, Activity } from "lucide-react";
@@ -43,21 +43,21 @@ export function HeroTelemetry({ handle }: { handle: string }) {
 
   return (<div className="sticky top-[64px] z-30 flex flex-wrap items-center justify-between gap-4 border-y border-slate-300 dark:border-slate-600 bg-white dark:bg-[#0f172a]/95 px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
       <div className="flex items-center gap-3">
-        <span className="bg-[#ff4d00] px-2 py-0.5 text-white">ID</span>
+        <span className="bg-[var(--zolf-accent)] px-2 py-0.5 text-white">ID</span>
         <span className="text-[#0f172a] dark:text-slate-100">{handle}</span>
       </div>
 
       <div className="flex flex-wrap items-center gap-5 text-[10px] text-slate-500 dark:text-slate-400 sm:text-[11px]">
         <span className="hidden items-center gap-1.5 sm:inline-flex">
-          <Crosshair className="h-3.5 w-3.5 text-[#ff4d00]" />
+          <Crosshair className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
           X:{String(coords.x).padStart(4, "0")} Y:{String(coords.y).padStart(4, "0")}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Activity className="h-3.5 w-3.5 text-[#ff4d00]" />
+          <Activity className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
           SCR:{String(scrollPct).padStart(3, "0")}%
         </span>
         <span className="inline-flex items-center gap-1.5 tabular-nums text-[#0f172a] dark:text-slate-100">
-          <Clock className="h-3.5 w-3.5 text-[#ff4d00]" />
+          <Clock className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
           RWP / {time} PKT
         </span>
       </div>

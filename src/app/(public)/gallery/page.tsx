@@ -1,4 +1,4 @@
-export const metadata = { title: "Gallery" };
+﻿export const metadata = { title: "Gallery" };
 
 import { Camera, Award, ShieldCheck, Layers } from "lucide-react";
 import { connectDB } from "@/lib/db/connect";
@@ -47,15 +47,15 @@ export default async function GalleryPage() {
         aside={
           <>
             <span className="inline-flex items-center gap-2">
-              <Camera className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <Camera className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               View: Sectioned Blueprint Grid
             </span>
             <span className="inline-flex items-center gap-2">
-              <Award className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <Award className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Scope: Events, Certs &amp; Labs
             </span>
             <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#ff4d00]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
               Source: Live MongoDB Archive
             </span>
           </>
@@ -89,3 +89,4 @@ export default async function GalleryPage() {
     </div>
   );
 }
+

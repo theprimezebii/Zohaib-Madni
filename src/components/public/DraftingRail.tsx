@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 
@@ -47,12 +47,12 @@ export function DraftingRail() {
             type="button"
             onClick={() => jumpTo(s.id)}
             className={`group flex items-center gap-2 font-mono text-[10px] font-bold tracking-widest transition ${
-              isCurrent ? "text-[#ff4d00]" : "text-slate-400 hover:text-[#0f172a]"
+              isCurrent ? "text-[var(--zolf-accent)]" : "text-slate-400 hover:text-[#0f172a]"
             }`}
           >
             <span
               className={`h-[2px] transition-all ${
-                isCurrent ? "w-6 bg-[#ff4d00]" : "w-3 bg-slate-300 group-hover:w-5 group-hover:bg-[#0f172a]"
+                isCurrent ? "w-6 bg-[var(--zolf-accent)]" : "w-3 bg-slate-300 group-hover:w-5 group-hover:bg-[#0f172a]"
               }`}
             />
             <span>{s.num}</span>

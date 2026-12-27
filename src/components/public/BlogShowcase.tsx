@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -63,7 +63,7 @@ export function BlogShowcase({ posts }: { posts: ShowcaseBlog[] }) {
                 {active && (
                   <motion.span
                     layoutId="activeBlogFilterAccent"
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#ff4d00]"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--zolf-accent)]"
                   />
                 )}
               </button>
@@ -99,13 +99,13 @@ export function BlogShowcase({ posts }: { posts: ShowcaseBlog[] }) {
                     />
                     <div className="p-6">
                       <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-wider">
-                        <span className="text-[#ff4d00]">{post.category}</span>
+                        <span className="text-[var(--zolf-accent)]">{post.category}</span>
                         <span className="inline-flex items-center gap-1 text-slate-500">
                           <Clock className="h-3 w-3" />
                           {post.readTime}
                         </span>
                       </div>
-                      <h2 className="mt-2.5 text-xl font-bold text-[#0f172a] transition group-hover:text-[#ff4d00]">
+                      <h2 className="mt-2.5 text-xl font-bold text-[#0f172a] transition group-hover:text-[var(--zolf-accent)]">
                         {post.title}
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -121,13 +121,13 @@ export function BlogShowcase({ posts }: { posts: ShowcaseBlog[] }) {
                           key={tag}
                           className="inline-flex items-center gap-1 bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700"
                         >
-                          <Tag className="h-2.5 w-2.5 text-[#ff4d00]" />
+                          <Tag className="h-2.5 w-2.5 text-[var(--zolf-accent)]" />
                           {tag}
                         </span>
                       ))}
                     </div>
                     <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-bold uppercase text-[#0f172a]">
-                      Read <ArrowRight className="h-3.5 w-3.5 text-[#ff4d00]" />
+                      Read <ArrowRight className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
                     </span>
                   </div>
                 </Link>

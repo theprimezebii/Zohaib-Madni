@@ -1,0 +1,143 @@
+/* Complete Flavor + Eid Variable Restoration (all 5 --zolf-accent* tokens) */
+
+:root {
+  --zolf-accent: #ff4d00;
+  --zolf-accent-hover: #e04300;
+  --zolf-accent-text: #c2410c;
+  --zolf-accent-border: rgba(255, 77, 0, 0.35);
+  --zolf-accent-soft: rgba(255, 77, 0, 0.10);
+}
+
+html.dark {
+  --zolf-accent: #ff6a2b;
+  --zolf-accent-hover: #ff8552;
+  --zolf-accent-text: #ff9d73;
+  --zolf-accent-border: rgba(255, 106, 43, 0.42);
+  --zolf-accent-soft: rgba(255, 106, 43, 0.14);
+}
+
+/* Snow */
+html[data-flavor-theme="snow"] {
+  --zolf-accent: #0284c7;
+  --zolf-accent-hover: #0369a1;
+  --zolf-accent-text: #0369a1;
+  --zolf-accent-border: rgba(2, 132, 199, 0.38);
+  --zolf-accent-soft: rgba(2, 132, 199, 0.12);
+}
+html.dark[data-flavor-theme="snow"] {
+  --zolf-accent: #38bdf8;
+  --zolf-accent-hover: #7dd3fc;
+  --zolf-accent-text: #7dd3fc;
+  --zolf-accent-border: rgba(56, 189, 248, 0.45);
+  --zolf-accent-soft: rgba(56, 189, 248, 0.15);
+}
+
+/* Cyber */
+html[data-flavor-theme="cyber"] {
+  --zolf-accent: #0891b2;
+  --zolf-accent-hover: #0e7490;
+  --zolf-accent-text: #0e7490;
+  --zolf-accent-border: rgba(8, 145, 178, 0.40);
+  --zolf-accent-soft: rgba(8, 145, 178, 0.12);
+}
+html.dark[data-flavor-theme="cyber"] {
+  --zolf-accent: #00ff66;
+  --zolf-accent-hover: #9fef00;
+  --zolf-accent-text: #00ff66;
+  --zolf-accent-border: rgba(0, 255, 102, 0.45);
+  --zolf-accent-soft: rgba(0, 255, 102, 0.14);
+}
+
+/* Embers */
+html[data-flavor-theme="embers"] {
+  --zolf-accent: #ea580c;
+  --zolf-accent-hover: #c2410c;
+  --zolf-accent-text: #c2410c;
+  --zolf-accent-border: rgba(234, 88, 12, 0.40);
+  --zolf-accent-soft: rgba(234, 88, 12, 0.12);
+}
+html.dark[data-flavor-theme="embers"] {
+  --zolf-accent: #fb923c;
+  --zolf-accent-hover: #fdba74;
+  --zolf-accent-text: #fdba74;
+  --zolf-accent-border: rgba(251, 146, 60, 0.45);
+  --zolf-accent-soft: rgba(251, 146, 60, 0.15);
+}
+
+/* Emerald */
+html[data-flavor-theme="emerald"] {
+  --zolf-accent: #059669;
+  --zolf-accent-hover: #047857;
+  --zolf-accent-text: #047857;
+  --zolf-accent-border: rgba(5, 150, 105, 0.38);
+  --zolf-accent-soft: rgba(5, 150, 105, 0.12);
+}
+html.dark[data-flavor-theme="emerald"] {
+  --zolf-accent: #34d399;
+  --zolf-accent-hover: #6ee7b7;
+  --zolf-accent-text: #6ee7b7;
+  --zolf-accent-border: rgba(52, 211, 153, 0.45);
+  --zolf-accent-soft: rgba(52, 211, 153, 0.15);
+}
+
+/* CAD */
+html[data-flavor-theme="cad"] {
+  --zolf-accent: #2563eb;
+  --zolf-accent-hover: #1d4ed8;
+  --zolf-accent-text: #1d4ed8;
+  --zolf-accent-border: rgba(37, 99, 235, 0.38);
+  --zolf-accent-soft: rgba(37, 99, 235, 0.12);
+}
+html.dark[data-flavor-theme="cad"] {
+  --zolf-accent: #60a5fa;
+  --zolf-accent-hover: #93c5fd;
+  --zolf-accent-text: #93c5fd;
+  --zolf-accent-border: rgba(96, 165, 250, 0.45);
+  --zolf-accent-soft: rgba(96, 165, 250, 0.15);
+}
+
+/* Meethi Eid / Eid-ul-Fitr */
+html[data-flavor-theme="eid-fitr"] {
+  --zolf-accent: #059669;
+  --zolf-accent-hover: #047857;
+  --zolf-accent-text: #047857;
+  --zolf-accent-border: rgba(5, 150, 105, 0.45);
+  --zolf-accent-soft: rgba(5, 150, 105, 0.14);
+}
+html.dark[data-flavor-theme="eid-fitr"] {
+  --zolf-accent: #d4af37;
+  --zolf-accent-hover: #facc15;
+  --zolf-accent-text: #f3d26b;
+  --zolf-accent-border: rgba(212, 175, 55, 0.52);
+  --zolf-accent-soft: rgba(212, 175, 55, 0.16);
+}
+
+html[data-flavor-theme="eid-fitr"] main section:first-of-type:not(:has(form)) {
+  position: relative;
+  border-color: rgba(212, 175, 55, 0.55) !important;
+  box-shadow: 0 0 48px -10px rgba(212, 175, 55, 0.28), inset 0 0 36px -18px rgba(16, 185, 129, 0.22);
+}
+
+
+
+/* Bakra Eid / Eid-ul-Adha */
+html[data-flavor-theme="eid-adha"] {
+  --zolf-accent: #b45309;
+  --zolf-accent-hover: #92400e;
+  --zolf-accent-text: #92400e;
+  --zolf-accent-border: rgba(180, 83, 9, 0.45);
+  --zolf-accent-soft: rgba(180, 83, 9, 0.14);
+}
+html.dark[data-flavor-theme="eid-adha"] {
+  --zolf-accent: #f59e0b;
+  --zolf-accent-hover: #fbbf24;
+  --zolf-accent-text: #fcd34d;
+  --zolf-accent-border: rgba(245, 158, 11, 0.52);
+  --zolf-accent-soft: rgba(245, 158, 11, 0.16);
+}
+
+html[data-flavor-theme="eid-adha"] main section:first-of-type:not(:has(form)) {
+  position: relative;
+  border-color: rgba(245, 158, 11, 0.55) !important;
+  box-shadow: 0 0 50px -10px rgba(245, 158, 11, 0.3), inset 0 0 36px -18px rgba(180, 83, 9, 0.24);
+}

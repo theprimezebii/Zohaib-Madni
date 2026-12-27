@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type ReactNode } from "react";
 import { Copy, Check } from "lucide-react";
@@ -19,11 +19,11 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
   return (
     <div className="my-5 overflow-hidden border-2 border-[#0f172a] bg-[#0b1120] dark:border-slate-700">
       <div className="flex items-center justify-between border-b border-slate-800 bg-[#111827] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest">
-        <span className="text-[#ff4d00]">{lang || "TERMINAL"}</span>
+        <span className="text-[var(--zolf-accent)]">{lang || "TERMINAL"}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 border border-slate-700 bg-slate-900 px-2 py-0.5 text-slate-200 transition hover:border-[#ff4d00] hover:text-[#ff4d00]"
+          className="inline-flex items-center gap-1 border border-slate-700 bg-slate-900 px-2 py-0.5 text-slate-200 transition hover:border-[var(--zolf-accent)] hover:text-[var(--zolf-accent)]"
         >
           {copied ? (
             <>
@@ -80,7 +80,7 @@ function renderInline(text: string): ReactNode[] {
           href={linkMatch[2]}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold text-[#ff4d00] underline decoration-[#ff4d00]/50 underline-offset-2 transition hover:decoration-[#ff4d00]"
+          className="font-bold text-[var(--zolf-accent)] underline decoration-[var(--zolf-accent)]/50 underline-offset-2 transition hover:decoration-[var(--zolf-accent)]"
         >
           {linkMatch[1]}
         </a>
@@ -92,7 +92,7 @@ function renderInline(text: string): ReactNode[] {
       return (
         <code
           key={idx}
-          className="border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[12px] font-bold text-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120]"
+          className="border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[12px] font-bold text-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#0b1120]"
         >
           {part.slice(1, -1)}
         </code>
@@ -258,7 +258,7 @@ export function BlogContentRenderer({ content }: { content: string }) {
       blocks.push(
         <h2
           key={`h2-${i}`}
-          className="mt-8 border-l-4 border-[#ff4d00] pl-3 text-xl font-black uppercase tracking-tight text-[#0f172a] dark:text-white"
+          className="mt-8 border-l-4 border-[var(--zolf-accent)] pl-3 text-xl font-black uppercase tracking-tight text-[#0f172a] dark:text-white"
         >
           {renderInline(line.slice(3))}
         </h2>
@@ -286,7 +286,7 @@ export function BlogContentRenderer({ content }: { content: string }) {
       blocks.push(
         <blockquote
           key={`q-${i}`}
-          className="my-5 border-l-4 border-[#ff4d00] bg-[#ff4d00]/5 p-4 text-sm font-medium text-slate-800 dark:bg-[#ff4d00]/10 dark:text-slate-100"
+          className="my-5 border-l-4 border-[var(--zolf-accent)] bg-[var(--zolf-accent)]/5 p-4 text-sm font-medium text-slate-800 dark:bg-[var(--zolf-accent)]/10 dark:text-slate-100"
         >
           {renderInline(quoteLines.join(" "))}
         </blockquote>
@@ -302,7 +302,7 @@ export function BlogContentRenderer({ content }: { content: string }) {
         i += 1;
       }
       blocks.push(
-        <ul key={`ul-${i}`} className="my-4 list-disc space-y-1.5 pl-6 text-sm text-slate-700 marker:text-[#ff4d00] dark:text-slate-200">
+        <ul key={`ul-${i}`} className="my-4 list-disc space-y-1.5 pl-6 text-sm text-slate-700 marker:text-[var(--zolf-accent)] dark:text-slate-200">
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item)}</li>
           ))}
@@ -319,7 +319,7 @@ export function BlogContentRenderer({ content }: { content: string }) {
         i += 1;
       }
       blocks.push(
-        <ol key={`ol-${i}`} className="my-4 list-decimal space-y-1.5 pl-6 text-sm text-slate-700 marker:font-mono marker:font-bold marker:text-[#ff4d00] dark:text-slate-200">
+        <ol key={`ol-${i}`} className="my-4 list-decimal space-y-1.5 pl-6 text-sm text-slate-700 marker:font-mono marker:font-bold marker:text-[var(--zolf-accent)] dark:text-slate-200">
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item)}</li>
           ))}
@@ -345,3 +345,4 @@ export function BlogContentRenderer({ content }: { content: string }) {
 
   return <div className="space-y-1">{blocks}</div>;
 }
+

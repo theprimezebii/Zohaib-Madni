@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -55,18 +55,18 @@ const TONE_STYLES: Record<
   }
 > = {
   ORANGE: {
-    dot: "bg-[#ff5a1f] shadow-[0_0_0_1.5px_rgba(15,23,42,0.55)]",
-    ringBorder: "border-[#ff5a1f]",
-    tick: "bg-[#ff5a1f]",
-    hud: "border-[#ff5a1f] bg-[#0f172a] text-[#ff7a45]",
-    ripple: "border-[#ff5a1f]",
+    dot: "bg-[var(--zolf-accent,#ff5a1f)] shadow-[0_0_0_1.5px_rgba(15,23,42,0.55)]",
+    ringBorder: "border-[var(--zolf-accent,#ff5a1f)]",
+    tick: "bg-[var(--zolf-accent,#ff5a1f)]",
+    hud: "border-[var(--zolf-accent,#ff5a1f)] bg-[#0f172a] text-[var(--zolf-accent-text,#ff7a45)]",
+    ripple: "border-[var(--zolf-accent,#ff5a1f)]",
   },
   DARK_ORANGE: {
-    dot: "bg-[#c2410c] shadow-[0_0_0_1.5px_rgba(255,255,255,0.65)]",
-    ringBorder: "border-[#c2410c]",
-    tick: "bg-[#c2410c]",
-    hud: "border-[#9a3412] bg-[#0f172a] text-[#fb923c]",
-    ripple: "border-[#c2410c]",
+    dot: "bg-[var(--zolf-accent,#c2410c)] shadow-[0_0_0_1.5px_rgba(255,255,255,0.65)]",
+    ringBorder: "border-[var(--zolf-accent,#c2410c)]",
+    tick: "bg-[var(--zolf-accent,#c2410c)]",
+    hud: "border-[var(--zolf-accent-border,#9a3412)] bg-[#0f172a] text-[var(--zolf-accent-text,#fb923c)]",
+    ripple: "border-[var(--zolf-accent,#c2410c)]",
   },
   DARK_BLUE: {
     dot: "bg-[#0f172a] shadow-[0_0_0_1.5px_rgba(255,255,255,0.7)]",

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -304,8 +304,8 @@ export function ContactClient({
   function inputClass(hasError: boolean) {
     return `w-full border px-3 py-2.5 font-mono text-xs text-[#0f172a] dark:text-white placeholder-slate-400 dark:text-white dark:placeholder-slate-500 outline-none transition ${
       hasError
-        ? "border-[#ff4d00] bg-orange-50/40 focus:border-[#ff4d00]"
-        : "border-slate-300 bg-slate-50 focus:border-[#0f172a] focus:bg-white dark:border-slate-700 dark:bg-[#0b1120] dark:focus:border-[#ff4d00] dark:focus:bg-[#0b1120]"
+        ? "border-[var(--zolf-accent)] bg-[var(--zolf-accent-soft)] focus:border-[var(--zolf-accent)]"
+        : "border-slate-300 bg-slate-50 focus:border-[#0f172a] focus:bg-white dark:border-slate-700 dark:bg-[#0b1120] dark:focus:border-[var(--zolf-accent)] dark:focus:bg-[#0b1120]"
     }`;
   }
 
@@ -314,9 +314,9 @@ export function ContactClient({
       {/* Left: Direct Channels & Telemetry */}
 {/* Right: Message Dispatch Form */}
       <section className="w-full">
-        <div className="border-2 border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827] shadow-[8px_8px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827]">
+        <div className="border-2 border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827] shadow-[8px_8px_0_var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827]">
           <div className="flex items-center justify-between border-b-2 border-[#0f172a] bg-[#0f172a] px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
-            <span className="text-[#ff4d00]">TRANSMISSION // NEW INQUIRY</span>
+            <span className="text-[var(--zolf-accent)]">TRANSMISSION // NEW INQUIRY</span>
             <span className="text-slate-400">DIRECT</span>
           </div>
 
@@ -326,12 +326,12 @@ export function ContactClient({
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 border border-slate-300 bg-slate-50 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
+                <div className="inline-flex items-center gap-2 border border-slate-300 bg-slate-50 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
                   <span>RECEIPT // {receiptId}</span>
                   <button
                     type="button"
                     onClick={() => copyText(receiptId, setReceiptCopied)}
-                    className="text-[#0f172a] dark:text-white hover:text-[#ff4d00]"
+                    className="text-[#0f172a] dark:text-white hover:text-[var(--zolf-accent)]"
                     aria-label="Copy receipt ID"
                   >
                     {receiptCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
@@ -382,7 +382,7 @@ export function ContactClient({
                   >
                     <span>{topic}</span>
                     <ChevronDown
-                      className={`h-4 w-4 text-[#ff4d00] transition-transform ${
+                      className={`h-4 w-4 text-[var(--zolf-accent)] transition-transform ${
                         topicOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -394,7 +394,7 @@ export function ContactClient({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.12 }}
-                        className="absolute inset-x-0 z-40 mt-1 border-2 border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827] shadow-[4px_4px_0_#ff4d00]"
+                        className="absolute inset-x-0 z-40 mt-1 border-2 border-[#0f172a] bg-white dark:border-slate-700 dark:bg-[#111827] shadow-[4px_4px_0_var(--zolf-accent)]"
                       >
                         {TOPICS.map((t) => {
                           const active = topic === t;
@@ -407,11 +407,11 @@ export function ContactClient({
                                 setTopicOpen(false);
                               }}
                               className={`flex w-full items-center justify-between px-3 py-2.5 text-left font-mono text-[11px] font-bold uppercase tracking-wider ${
-                                active ? "bg-slate-100 text-[#ff4d00] dark:bg-slate-800" : "text-[#0f172a] dark:text-white dark:text-slate-200"
+                                active ? "bg-slate-100 text-[var(--zolf-accent)] dark:bg-slate-800" : "text-[#0f172a] dark:text-white dark:text-slate-200"
                               }`}
                             >
                               <span>{t}</span>
-                              {active && <Check className="h-3.5 w-3.5 text-[#ff4d00]" />}
+                              {active && <Check className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />}
                             </button>
                           );
                         })}
@@ -465,7 +465,7 @@ export function ContactClient({
                     className={inputClass(Boolean(touched.name && errors.name))}
                   />
                   {touched.name && errors.name && (
-                    <p className="flex items-center gap-1 font-mono text-[10px] font-bold text-[#ff4d00]">
+                    <p className="flex items-center gap-1 font-mono text-[10px] font-bold text-[var(--zolf-accent)]">
                       <AlertCircle className="h-3 w-3 shrink-0" />
                       {errors.name}
                     </p>
@@ -490,7 +490,7 @@ export function ContactClient({
                   />
                   {touched.email && errors.email && (
                     <div className="space-y-1">
-                      <p className="flex items-center gap-1 font-mono text-[10px] font-bold text-[#ff4d00]">
+                      <p className="flex items-center gap-1 font-mono text-[10px] font-bold text-[var(--zolf-accent)]">
                         <AlertCircle className="h-3 w-3 shrink-0" />
                         {errors.email}
                       </p>
@@ -498,7 +498,7 @@ export function ContactClient({
                         <button
                           type="button"
                           onClick={() => setSenderEmail(emailSuggestion)}
-                          className="inline-flex items-center gap-1 border border-[#0f172a] bg-[#0f172a] px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-white transition hover:border-[#ff4d00] hover:bg-[#ff4d00] dark:border-slate-600 dark:bg-slate-800"
+                          className="inline-flex items-center gap-1 border border-[#0f172a] bg-[#0f172a] px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-white transition hover:border-[var(--zolf-accent)] hover:bg-[var(--zolf-accent)] dark:border-slate-600 dark:bg-slate-800"
                         >
                           <Sparkles className="h-2.5 w-2.5" />
                           Fix to {emailSuggestion}
@@ -532,7 +532,7 @@ export function ContactClient({
                   className={inputClass(Boolean(touched.subject && errors.subject))}
                 />
                 {touched.subject && errors.subject && (
-                  <p className="flex items-center gap-1 font-mono text-[10px] font-bold text-[#ff4d00]">
+                  <p className="flex items-center gap-1 font-mono text-[10px] font-bold text-[var(--zolf-accent)]">
                     <AlertCircle className="h-3 w-3 shrink-0" />
                     {errors.subject}
                   </p>
@@ -566,13 +566,13 @@ export function ContactClient({
                 <div className="h-1 w-full bg-slate-200">
                   <div
                     className={`h-full transition-all duration-200 ${
-                      !errors.message ? "bg-emerald-500" : "bg-[#ff4d00]"
+                      !errors.message ? "bg-emerald-500" : "bg-[var(--zolf-accent)]"
                     }`}
                     style={{ width: `${msgProgress}%` }}
                   />
                 </div>
                 {touched.message && errors.message && (
-                  <p className="flex items-center gap-1 font-mono text-[10px] font-bold text-[#ff4d00]">
+                  <p className="flex items-center gap-1 font-mono text-[10px] font-bold text-[var(--zolf-accent)]">
                     <AlertCircle className="h-3 w-3 shrink-0" />
                     {errors.message}
                   </p>
@@ -580,8 +580,8 @@ export function ContactClient({
               </div>
 
               {status === "ERROR" && serverError && (
-                <div className="flex items-start gap-2.5 border-2 border-[#ff4d00] bg-orange-50 px-3.5 py-2.5 font-mono text-[11px] font-bold text-[#0f172a] dark:text-white">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ff4d00]" />
+                <div className="flex items-start gap-2.5 border-2 border-[var(--zolf-accent)] bg-[var(--zolf-accent-soft)] px-3.5 py-2.5 font-mono text-[11px] font-bold text-[#0f172a] dark:text-white">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--zolf-accent)]" />
                   <span>{serverError}</span>
                 </div>
               )}
@@ -593,7 +593,7 @@ export function ContactClient({
                 <button
                   type="submit"
                   disabled={status === "SENDING"}
-                  className="inline-flex w-full items-center justify-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[#ff4d00] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto dark:border-[#ff4d00] dark:bg-[#ff4d00] dark:hover:bg-[#e04300]"
+                  className="inline-flex w-full items-center justify-center gap-2 border-2 border-[#0f172a] bg-[#0f172a] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[var(--zolf-accent)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto dark:border-[var(--zolf-accent)] dark:bg-[var(--zolf-accent)] dark:hover:bg-[var(--zolf-accent-hover)]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   {status === "SENDING" ? "Dispatching..." : "Send Dispatch"}
@@ -606,6 +606,8 @@ export function ContactClient({
     </div>
   );
 }
+
+
 
 
 

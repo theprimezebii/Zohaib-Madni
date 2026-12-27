@@ -1,4 +1,4 @@
-﻿import mongoose, { Schema, Model } from "mongoose";
+import mongoose, { Schema, Model } from "mongoose";
 
 export interface ISocialChannel {
   code: string;
@@ -52,6 +52,17 @@ export interface IProfile {
     speed: number;
     caps: boolean;
   };
+  cyberConfig?: {
+    enabled: boolean;
+    count: number;
+    speed: number;
+  };
+  embersConfig?: {
+    enabled: boolean;
+    count: number;
+    speed: number;
+  };
+  flavorTheme?: "original" | "snow" | "cyber" | "embers" | "emerald" | "cad" | "eid-fitr" | "eid-adha";
 }
 
 const SocialChannelSchema = new Schema<ISocialChannel>(
@@ -143,10 +154,25 @@ const ProfileSchema = new Schema<IProfile>(
       speed: { type: Number, default: 1 },
       caps: { type: Boolean, default: true },
     },
+    cyberConfig: {
+      enabled: { type: Boolean, default: false },
+      count: { type: Number, default: 32 },
+      speed: { type: Number, default: 1 },
+    },
+    embersConfig: {
+      enabled: { type: Boolean, default: false },
+      count: { type: Number, default: 42 },
+      speed: { type: Number, default: 1 },
+    },
+    flavorTheme: { type: String, enum: ["original", "snow", "cyber", "embers", "emerald", "cad", "eid-fitr", "eid-adha"], default: "original" },
   },
   { timestamps: true }
 );
 
 export const Profile: Model<IProfile> =
   mongoose.models.Profile || mongoose.model<IProfile>("Profile", ProfileSchema);
+
+
+
+
 

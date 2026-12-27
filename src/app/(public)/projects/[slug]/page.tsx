@@ -94,10 +94,10 @@ export default async function ProjectDetailPage({
       </Link>
 
       <MotionFade>
-        <article className="space-y-6 border-2 border-[#0f172a] bg-white p-6 shadow-[8px_8px_0_#ff4d00] dark:border-slate-700 dark:bg-[#111827] sm:p-8">
+        <article className="space-y-6 border-2 border-[#0f172a] bg-white p-6 shadow-[8px_8px_0_var(--zolf-accent)] dark:border-slate-700 dark:bg-[#111827] sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-700">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest">
-              <span className="bg-[#ff4d00] px-2 py-0.5 text-white">
+              <span className="bg-[var(--zolf-accent)] px-2 py-0.5 text-white">
                 {project.category || "SYSTEM"}
               </span>
               <span className="bg-slate-100 px-2 py-0.5 text-[#0f172a] dark:bg-slate-800 dark:text-slate-200">
@@ -127,7 +127,7 @@ export default async function ProjectDetailPage({
           {stack.length > 0 && (
             <div className="space-y-2 border-t border-slate-200 pt-5 dark:border-slate-700">
               <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                <Layers className="h-3.5 w-3.5 text-[#ff4d00]" />
+                <Layers className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
                 Tech Stack
               </p>
               <div className="flex flex-wrap gap-2">
@@ -145,7 +145,7 @@ export default async function ProjectDetailPage({
 
           {project.description && (
             <div className="space-y-2 border-t border-slate-200 pt-5 dark:border-slate-700">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff4d00]">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--zolf-accent)]">
                 Architecture &amp; Notes
               </p>
               <div className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -161,7 +161,7 @@ export default async function ProjectDetailPage({
                   href={liveHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 border-2 border-[#0f172a] bg-[#ff4d00] px-4 py-2 font-mono text-xs font-bold uppercase text-white transition hover:bg-[#0f172a] dark:border-slate-600"
+                  className="inline-flex items-center gap-2 border-2 border-[#0f172a] bg-[var(--zolf-accent)] px-4 py-2 font-mono text-xs font-bold uppercase text-white transition hover:bg-[#0f172a] dark:border-slate-600"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Open Live Deployment
@@ -172,9 +172,9 @@ export default async function ProjectDetailPage({
                   href={repoHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 border-2 border-[#0f172a] bg-slate-50 px-4 py-2 font-mono text-xs font-bold uppercase text-[#0f172a] transition hover:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white"
+                  className="inline-flex items-center gap-2 border-2 border-[#0f172a] bg-slate-50 px-4 py-2 font-mono text-xs font-bold uppercase text-[#0f172a] transition hover:border-[var(--zolf-accent)] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white"
                 >
-                  <GitBranch className="h-3.5 w-3.5 text-[#ff4d00]" />
+                  <GitBranch className="h-3.5 w-3.5 text-[var(--zolf-accent)]" />
                   Source Repository
                 </a>
               )}
@@ -185,3 +185,4 @@ export default async function ProjectDetailPage({
     </div>
   );
 }
+
