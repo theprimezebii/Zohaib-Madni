@@ -29,13 +29,11 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   openGraph: {
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, type: "image/png" }],
-    type: "website",
-    locale: "en_US",
-    url: SITE_CONFIG.url,
     title: "Zohaib's Portfolio",
     description: SITE_CONFIG.description,
     siteName: "Zohaib's Portfolio",
+    type: "website",
+    images: [{ url: "https://zohaibmadni.pages.dev/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
       images: ["/opengraph-image"],
