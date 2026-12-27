@@ -49,6 +49,26 @@ export const metadata: Metadata = {
   },
 };
 
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Zohaib Madni",
+  alternateName: "ZOLF",
+  url: "https://zohaibmadni.pages.dev",
+  sameAs: [
+    "https://github.com/theprimezebii",
+    "https://www.linkedin.com/in/zohaib-sec",
+    "https://tryhackme.com/p/z0lf",
+    "https://profile.hackthebox.com/profile/019c5d50-87bd-73ed-9dd1-f65d52c10ea5",
+    "https://pingmynetwork.com/profile/Z0lf"
+  ],
+  affiliation: {
+    "@type": "Organization",
+    name: "UIIT, PMAS-Arid Agriculture University, Rawalpindi"
+  }
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -61,6 +81,7 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

@@ -30,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const blogRoutes = posts
       .filter((p) => Boolean(p.slug))
       .map((p) => ({
-        url: `${baseUrl}/blog/${p.slug}`,
+        url: `${baseUrl}/blog/writeups/p.slug`,
         lastModified: p.updatedAt ? new Date(String(p.updatedAt)) : new Date(),
         changeFrequency: "monthly" as const,
         priority: 0.7,
