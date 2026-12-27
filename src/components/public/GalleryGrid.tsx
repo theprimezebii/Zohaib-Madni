@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   X,
@@ -12,6 +12,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { IndexToolbar, EmptyState } from "@/components/public/IndexControls";
+import { IndexPagination } from "@/components/public/IndexPagination";
 import { RecordDetailModal, type DetailRecord } from "@/components/public/RecordDetailModal";
 
 export interface SerializedGalleryItem {
@@ -45,6 +46,8 @@ export function GalleryGrid({ items }: { items: SerializedGalleryItem[] }) {
   const [activeEvent, setActiveEvent] = useState<string | null>(null);
   const [activeSubEvent, setActiveSubEvent] = useState<string>("ALL");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(6);
 const categories = useMemo(() => {
     const unique = Array.from(
       new Set(items.map((i) => (i.category || "OTHER").toUpperCase()))
@@ -58,8 +61,7 @@ const categories = useMemo(() => {
       const catOk =
         category === "ALL" || (item.category || "").toUpperCase() === category;
       if (!catOk) return false;
-      if (!q) return true;
-      return (
+      if (!q) return true;    return (
         item.title.toLowerCase().includes(q) ||
         (item.caption || "").toLowerCase().includes(q) ||
         (item.eventName || "").toLowerCase().includes(q) ||
@@ -124,6 +126,20 @@ const categories = useMemo(() => {
       (i) => (i.subEvent || "").trim() === activeSubEvent
     );
   }, [currentGroup, activeSubEvent]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [category, searchInput, activeEvent, activeSubEvent, pageSize]);
+
+  const pageOffset = (page - 1) * pageSize;
+  const paginatedPhotos = useMemo(
+    () => visiblePhotos.slice(pageOffset, pageOffset + pageSize),
+    [visiblePhotos, pageOffset, pageSize]
+  );
+  const paginatedGroups = useMemo(
+    () => eventGroups.slice(pageOffset, pageOffset + pageSize),
+    [eventGroups, pageOffset, pageSize]
+  );
 
   return (
     <div className="space-y-6">
@@ -218,7 +234,7 @@ const categories = useMemo(() => {
           )}
 
           <div className={view === "GRID" ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3" : "space-y-3"}>
-            {visiblePhotos.map((item) => (
+            {paginatedPhotos.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -272,7 +288,7 @@ const categories = useMemo(() => {
           </div>
 
           <div className={view === "GRID" ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3" : "space-y-3"}>
-            {eventGroups.map((group) => (
+            {paginatedGroups.map((group) => (
               <button
                 key={group.name}
                 type="button"
@@ -322,6 +338,14 @@ const categories = useMemo(() => {
       )}
 
       <RecordDetailModal items={modalItems} activeIndex={activeIndex} onClose={() => setActiveIndex(null)} onSelectIndex={setActiveIndex} />
+      <IndexPagination
+        currentPage={page}
+        totalItems={activeEvent ? visiblePhotos.length : eventGroups.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+        itemLabel={activeEvent ? "IMAGES" : "FOLDERS"}
+      />
     </div>
   );
 }

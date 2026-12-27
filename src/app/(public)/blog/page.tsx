@@ -1,4 +1,4 @@
-﻿export const metadata = { title: "Briefings" };
+export const metadata = { title: "Briefings" };
 
 import Link from "next/link";
 import { FolderOpen, FileText, ArrowUpRight, BookOpen } from "lucide-react";
@@ -64,7 +64,7 @@ export default async function BlogIndexPage() {
   const topFolders = Array.from(folderMap.values());
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <PageHero
         eyebrow="KNOWLEDGE BASE // BRIEFINGS"
         statusText="INDEX ACTIVE"

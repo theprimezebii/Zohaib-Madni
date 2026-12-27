@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { FolderOpen, ArrowUpRight } from "lucide-react";
 import { IndexToolbar, EmptyState } from "@/components/public/IndexControls";
+import { IndexPagination } from "@/components/public/IndexPagination";
 
 export interface SerializedBlogFolder {
   label: string;
@@ -20,6 +21,8 @@ export function BlogFoldersClient({
   const [category, setCategory] = useState("ALL");
   const [searchInput, setSearchInput] = useState("");
   const [view, setView] = useState<"GRID" | "SPEC">("GRID");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(6);
 
   const categories = useMemo(() => {
     const unique = Array.from(
@@ -34,16 +37,25 @@ export function BlogFoldersClient({
       const catOk =
         category === "ALL" || folder.label.toUpperCase() === category;
       if (!catOk) return false;
-      if (!q) return true;
-      return (
+      if (!q) return true;    return (
         folder.label.toLowerCase().includes(q) ||
         folder.subFolders.some((s) => s.toLowerCase().includes(q))
       );
     });
   }, [folders, category, searchInput]);
 
+  useEffect(() => {
+    setPage(1);
+  }, [category, searchInput, pageSize]);
+
+  const pageOffset = (page - 1) * pageSize;
+  const paginatedFolders = useMemo(
+    () => filtered.slice(pageOffset, pageOffset + pageSize),
+    [filtered, pageOffset, pageSize]
+  );
+
   return (
-    <div className="space-y-12">
+    <div className="space-y-6">
       <IndexToolbar
         filterLabel="Folder"
         categories={categories}
@@ -68,7 +80,7 @@ export function BlogFoldersClient({
           }}
         />
       ) : (
-        <section className="space-y-4 pt-6 scroll-mt-36">
+        <section className="space-y-4 scroll-mt-36">
           <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
             <h2 className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-slate-100">
               <FolderOpen className="h-4 w-4 text-[var(--zolf-accent)]" />
@@ -88,7 +100,7 @@ export function BlogFoldersClient({
                 : "space-y-3"
             }
           >
-            {filtered.map((folder) => (
+            {paginatedFolders.map((folder) => (
               <Link
                 key={folder.slug}
                 href={`/blog/${folder.slug}`}
@@ -142,6 +154,14 @@ export function BlogFoldersClient({
           </div>
         </section>
       )}
+      <IndexPagination
+        currentPage={page}
+        totalItems={filtered.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+        itemLabel="FOLDERS"
+      />
     </div>
   );
 }

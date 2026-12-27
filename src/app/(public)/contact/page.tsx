@@ -1,4 +1,4 @@
-﻿export const metadata = { title: "Contact" };
+export const metadata = { title: "Contact" };
 
 import { Mail, MapPin, ShieldCheck, Clock } from "lucide-react";
 import { ContactClient } from "@/components/public/ContactClient";
@@ -7,7 +7,7 @@ import { MotionFade } from "@/components/public/MotionFade";
 
 export default function ContactPage() {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <PageHero
         eyebrow="CHANNEL // DISPATCH"
         statusText="RECEIVING"

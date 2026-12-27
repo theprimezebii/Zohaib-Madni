@@ -1,4 +1,4 @@
-﻿export const metadata = { title: "Gallery" };
+export const metadata = { title: "Gallery" };
 
 import { Camera, Award, ShieldCheck, Layers } from "lucide-react";
 import { connectDB } from "@/lib/db/connect";
@@ -37,7 +37,7 @@ export default async function GalleryPage() {
   const categoryCount = new Set(items.map((i) => i.category)).size;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <PageHero
         eyebrow="ARCHIVE // VISUAL EVIDENCE"
         statusText="INDEX ACTIVE"

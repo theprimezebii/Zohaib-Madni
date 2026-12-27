@@ -1,4 +1,4 @@
-﻿export const metadata = { title: { absolute: "Zohaib's Portfolio" } };
+export const metadata = { title: { absolute: "Zohaib's Portfolio" } };
 
 import Link from "next/link";
 import {
@@ -82,9 +82,9 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="space-y-16 pb-10">
+    <div className="space-y-12 pb-10">
       {/* 01 // Elevated 2-Column Hero (100% driven by /admin/profile + live MongoDB counts) */}
-      <HeroSpotlight>
+      <div className="eid-hero-shell relative"><HeroSpotlight>
         <div className="grid items-center gap-8 lg:grid-cols-12">
           {/* Left: Identity & CTAs */}
           <div className="space-y-6 lg:col-span-7">
@@ -172,7 +172,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-      </HeroSpotlight>
+      </HeroSpotlight></div>
 
       {/* 02 // Core Focus (hidden automatically if unitCards is empty) */}
       {unitCards.length > 0 && (

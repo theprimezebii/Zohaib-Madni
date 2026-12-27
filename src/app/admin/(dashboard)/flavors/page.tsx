@@ -1,8 +1,29 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Snowflake, Save, Sparkles, Terminal, Flame, Shield } from "lucide-react";
+import {
+  Snowflake,
+  Save,
+  Sparkles,
+  Terminal,
+  Flame,
+  Shield,
+  Palette,
+  Moon,
+  Sun,
+  Check,
+} from "lucide-react";
 import { useAdminUI } from "@/components/admin/AdminUIProvider";
+
+type FlavorThemeId =
+  | "original"
+  | "snow"
+  | "cyber"
+  | "embers"
+  | "emerald"
+  | "cad"
+  | "eid-fitr"
+  | "eid-adha";
 
 interface SnowConfigState {
   enabled: boolean;
@@ -42,12 +63,27 @@ const DEFAULT_CYBER: CyberConfigState = {
   speed: 1,
 };
 
+const COLOR_THEMES: {
+  id: FlavorThemeId;
+  name: string;
+  hex: string;
+}[] = [
+  { id: "original", name: "Signal Orange", hex: "#ff4d00" },
+  { id: "snow", name: "Frost Cyan", hex: "#38bdf8" },
+  { id: "cyber", name: "Neon Green", hex: "#00ff66" },
+  { id: "embers", name: "Molten Amber", hex: "#f97316" },
+  { id: "emerald", name: "Emerald Green", hex: "#10b981" },
+  { id: "cad", name: "Blueprint Blue", hex: "#3b82f6" },
+  { id: "eid-fitr", name: "Royal Gold", hex: "#eab308" },
+  { id: "eid-adha", name: "Antique Bronze", hex: "#d97706" },
+];
+
 export default function AdminFlavorsPage() {
   const { toast } = useAdminUI();
   const [snow, setSnow] = useState<SnowConfigState>(DEFAULT_SNOW);
   const [cyber, setCyber] = useState<CyberConfigState>(DEFAULT_CYBER);
   const [embers, setEmbers] = useState<EmbersConfigState>(DEFAULT_EMBERS);
-  const [flavorTheme, setFlavorTheme] = useState<"original" | "snow" | "cyber" | "embers" | "emerald" | "cad" | "eid-fitr" | "eid-adha">("original");
+  const [flavorTheme, setFlavorTheme] = useState<FlavorThemeId>("original");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -72,8 +108,8 @@ export default function AdminFlavorsPage() {
               speed: Number(data.embersConfig.speed ?? 1),
             });
           }
-          if (["original", "snow", "cyber", "embers", "emerald", "cad", "eid-fitr", "eid-adha"].includes(data?.flavorTheme)) {
-            setFlavorTheme(data.flavorTheme);
+          if (COLOR_THEMES.some((t) => t.id === data?.flavorTheme)) {
+            setFlavorTheme(data.flavorTheme as FlavorThemeId);
           }
           if (data?.cyberConfig) {
             setCyber({
@@ -97,528 +133,543 @@ export default function AdminFlavorsPage() {
       const res = await fetch("/api/profile", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ snowConfig: snow, cyberConfig: cyber, embersConfig: embers, flavorTheme }),
+        body: JSON.stringify({
+          flavorTheme,
+          snowConfig: snow,
+          cyberConfig: cyber,
+          embersConfig: embers,
+        }),
       });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        toast(err?.error || "Failed to save flavor settings.", "error");
-        return;
-      }
-      toast("Seasonal flavor settings saved.", "success");
+      if (!res.ok) throw new Error("Failed to save flavor settings");
+      toast("Color theme & flavor settings saved", "success");
+    } catch {
+      toast("Could not save settings. Please try again.", "error");
     } finally {
       setSaving(false);
     }
   }
 
+  const activeColor =
+    COLOR_THEMES.find((t) => t.id === flavorTheme) ?? COLOR_THEMES[0];
+
+  const eidFitrEnabled = flavorTheme === "eid-fitr";
+  const eidAdhaEnabled = flavorTheme === "eid-adha";
+
+  const activeEffects = [
+    snow.enabled ? "Winter / Snow" : null,
+    cyber.enabled ? "Cyber Rain" : null,
+    embers.enabled ? "Embers" : null,
+    eidFitrEnabled ? "Meethi Eid" : null,
+    eidAdhaEnabled ? "Bakra Eid" : null,
+  ].filter(Boolean) as string[];
+
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#ff4d00]">
+    <div className="space-y-8 pb-8">
+      {/* Header */}
+      <div className="border-b-2 border-[#0f172a] pb-4 dark:border-slate-700">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff4d00]">
           CMS // Seasonal Flavors
         </p>
         <h1 className="mt-1 text-2xl font-black uppercase tracking-tight text-[#0f172a] dark:text-white">
-          Site Flavors &amp; Effects
+          Site Colors &amp; Flavors
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Uniform flavor cards with permanent visual themes. Toggle and tune any active effect without touching code.
+        <p className="mt-1 max-w-2xl text-xs text-slate-600 dark:text-slate-400">
+          Pick any global color accent independently, then enable or disable any flavor below. Each flavor card always previews its own visual style.
         </p>
       </div>
 
       {loading ? (
-        <div className="border-2 border-[#0f172a] bg-white p-6 font-mono text-xs text-slate-500 dark:border-slate-700 dark:bg-[#111827]">
-          Loading flavor configuration...
+        <div className="border-2 border-[#0f172a] bg-white p-10 text-center font-mono text-xs uppercase text-slate-500 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-400">
+          Loading configuration...
         </div>
       ) : (
-        <form onSubmit={handleSave} className="space-y-6">
-          {/* Site Color Theme Selector */}
-          <div className="border-2 border-[#0f172a] bg-white p-5 dark:border-slate-700 dark:bg-[#111827]">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h2 className="font-mono text-xs font-black uppercase tracking-widest text-[#0f172a] dark:text-white">
+        <form onSubmit={handleSave} className="space-y-10">
+          {/* 01 / Site Color Theme (Pure color names) */}
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
+              <div className="flex items-center gap-2">
+                <Palette className="h-4 w-4 text-[#ff4d00]" />
+                <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-white">
+                  <span className="mr-1.5 text-[#ff4d00]">01 /</span>
                   Site Color Theme
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  Keep your original orange accent or adopt the active flavor&apos;s color palette across the public site.
-                </p>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("original")}
-                  className={`border-2 px-3.5 py-2 font-mono text-[11px] font-bold uppercase transition ${
-                    flavorTheme === "original"
-                      ? "border-[#ff4d00] bg-[#ff4d00] text-white"
-                      : "border-slate-300 bg-slate-50 text-slate-700 hover:border-[#ff4d00] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
-                  }`}
-                >
-                  Original (#ff4d00)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("snow")}
-                  className={`border-2 px-3.5 py-2 font-mono text-[11px] font-bold uppercase transition ${
-                    flavorTheme === "snow"
-                      ? "border-sky-600 bg-sky-600 text-white dark:border-sky-300 dark:bg-sky-300 dark:text-slate-950"
-                      : "border-sky-300 bg-sky-50 text-sky-800 hover:border-sky-500 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-200"
-                  }`}
-                >
-                  Adopt Snow
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("cyber")}
-                  className={`border-2 px-3.5 py-2 font-mono text-[11px] font-bold uppercase transition ${
-                    flavorTheme === "cyber"
-                      ? "border-emerald-600 bg-emerald-600 text-white dark:border-[#00FF66] dark:bg-[#00FF66] dark:text-slate-950"
-                      : "border-emerald-300 bg-emerald-50 text-emerald-800 hover:border-emerald-500 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200"
-                  }`}
-                >
-                  Adopt Cyber
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("embers")}
-                  className={`border-2 px-3.5 py-2 font-mono text-[11px] font-bold uppercase transition ${
-                    flavorTheme === "embers"
-                      ? "border-amber-600 bg-amber-600 text-white dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950"
-                      : "border-amber-300 bg-amber-50 text-amber-800 hover:border-amber-500 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200"
-                  }`}
-                >
-                  Adopt Embers
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("emerald")}
-                  className={`border-2 px-3.5 py-2 font-mono text-[11px] font-bold uppercase transition ${
-                    flavorTheme === "emerald"
-                      ? "border-emerald-700 bg-emerald-700 text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950"
-                      : "border-emerald-300 bg-emerald-50 text-emerald-800 hover:border-emerald-600 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200"
-                  }`}
-                >
-                  Adopt Emerald
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("cad")}
-                  className={`border-2 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest transition ${
-                    flavorTheme === "cad"
-                      ? "border-sky-600 bg-sky-600 text-white dark:border-[#00D4FF] dark:bg-[#00D4FF] dark:text-slate-950"
-                      : "border-sky-300 bg-sky-50 text-sky-800 hover:border-sky-500 dark:border-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-200"
-                  }`}
-                >
-                  Adopt CAD
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("eid-fitr")}
-                  className={`border-2 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest transition ${
-                    flavorTheme === "eid-fitr"
-                      ? "border-emerald-700 bg-emerald-700 text-amber-200 dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#062118]"
-                      : "border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-amber-500 dark:border-amber-700 dark:bg-emerald-950/60 dark:text-amber-200"
-                  }`}
-                >
-                  Meethi Eid (Choti)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("eid-adha")}
-                  className={`border-2 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest transition ${
-                    flavorTheme === "eid-adha"
-                      ? "border-amber-700 bg-amber-700 text-white dark:border-amber-400 dark:bg-amber-500 dark:text-[#1a0d04]"
-                      : "border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-600 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200"
-                  }`}
-                >
-                  Bakra Eid (Bari)
-                </button>
-              </div>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Selected:{" "}
+                <span className="text-[#0f172a] dark:text-white">
+                  {activeColor.name} ({activeColor.hex})
+                </span>
+              </span>
             </div>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* 1. Winter / Snow Card */}
-            <div className="relative flex flex-col justify-between border-2 border-sky-400/80 bg-gradient-to-br from-sky-100/90 via-white to-blue-100/80 p-6 shadow-[6px_6px_0_rgba(56,189,248,0.3)] dark:border-sky-400/50 dark:from-[#081526] dark:via-[#0d2038] dark:to-[#071321] dark:shadow-[6px_6px_0_rgba(56,189,248,0.2)]">
-              <div
-                aria-hidden="true"
-                className="zolf-snow-card-bg pointer-events-none absolute inset-0 overflow-hidden opacity-85"
-              />
-              <div className="relative z-10 flex h-full flex-col">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 pb-4 dark:border-sky-900/60">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-sky-400 bg-sky-500/10 text-sky-600 dark:border-sky-400/60 dark:bg-sky-400/15 dark:text-sky-300">
-                      <Snowflake className="h-5 w-5" />
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {COLOR_THEMES.map((theme) => {
+                const selected = flavorTheme === theme.id;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setFlavorTheme(theme.id)}
+                    className={`flex items-center justify-between border-2 p-3 text-left transition ${
+                      selected
+                        ? "border-[#0f172a] bg-[#0f172a] text-white dark:border-white dark:bg-white dark:text-[#0f172a]"
+                        : "border-[#0f172a]/80 bg-white text-[#0f172a] hover:border-[#ff4d00] dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200 dark:hover:border-[#ff4d00]"
+                    }`}
+                    style={
+                      selected
+                        ? { boxShadow: `4px 4px 0 ${theme.hex}` }
+                        : undefined
+                    }
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="h-7 w-7 shrink-0 border-2 border-[#0f172a] dark:border-slate-600"
+                        style={{ backgroundColor: theme.hex }}
+                      />
+                      <div>
+                        <p className="font-mono text-xs font-bold uppercase leading-tight">
+                          {theme.name}
+                        </p>
+                        <p
+                          className={`font-mono text-[10px] uppercase ${
+                            selected
+                              ? "text-slate-300 dark:text-slate-600"
+                              : "text-slate-500 dark:text-slate-400"
+                          }`}
+                        >
+                          {theme.hex}
+                        </p>
+                      </div>
+                    </div>
+                    {selected && (
+                      <span
+                        className="flex h-5 w-5 items-center justify-center text-[#0f172a]"
+                        style={{ backgroundColor: theme.hex }}
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 02 / Visual Effects & Flavors (Each card permanently reflects its own UI) */}
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-[#ff4d00]" />
+                <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-white">
+                  <span className="mr-1.5 text-[#ff4d00]">02 /</span>
+                  Visual Effects &amp; Flavors
+                </h2>
+              </div>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Active:{" "}
+                <span className="text-[#0f172a] dark:text-white">
+                  {activeEffects.length > 0 ? activeEffects.join(" + ") : "None"}
+                </span>
+              </span>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {/* Winter / Snow — Permanent frost cyan UI */}
+              <div className="flex flex-col justify-between border-2 border-sky-500 bg-sky-50/70 p-5 shadow-[5px_5px_0_#38bdf8] dark:border-sky-400/80 dark:bg-[#071929]">
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center border-2 border-sky-500 bg-sky-500 text-white">
+                        <Snowflake className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-mono text-xs font-bold uppercase text-sky-950 dark:text-sky-100">
+                          Winter / Snow
+                        </h3>
+                        <p className="font-mono text-[10px] text-sky-700 dark:text-sky-300">
+                          Canvas Flakes + Caps
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
+                        snow.enabled
+                          ? "border-sky-500 bg-sky-500 text-white"
+                          : "border-sky-400/60 bg-transparent text-sky-700 dark:text-sky-300"
+                      }`}
+                    >
+                      {snow.enabled ? "ON" : "OFF"}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3 border-t border-sky-200 pt-3 dark:border-sky-900">
+                    <div>
+                      <div className="mb-1 flex justify-between font-mono text-[10px] uppercase text-sky-800 dark:text-sky-200">
+                        <span>Intensity</span>
+                        <span className="font-bold">{snow.count}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={15}
+                        max={120}
+                        value={snow.count}
+                        onChange={(e) =>
+                          setSnow((s) => ({ ...s, count: Number(e.target.value) }))
+                        }
+                        className="w-full accent-sky-500"
+                      />
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                          Winter / Snow
-                        </h2>
-                        <span className="border border-sky-400/60 bg-sky-500/10 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-sky-700 dark:text-sky-300">
-                          {snow.enabled ? "ACTIVE" : "OFF"}
-                        </span>
+                      <div className="mb-1 flex justify-between font-mono text-[10px] uppercase text-sky-800 dark:text-sky-200">
+                        <span>Fall Speed</span>
+                        <span className="font-bold">{snow.speed.toFixed(1)}x</span>
                       </div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-sky-700/80 dark:text-sky-300/70">
-                        Canvas Flakes + Selective Snow Caps
-                      </p>
+                      <input
+                        type="range"
+                        min={0.5}
+                        max={2.5}
+                        step={0.1}
+                        value={snow.speed}
+                        onChange={(e) =>
+                          setSnow((s) => ({ ...s, speed: Number(e.target.value) }))
+                        }
+                        className="w-full accent-sky-500"
+                      />
                     </div>
-                  </div>
-
-                  <label className="inline-flex cursor-pointer items-center gap-2 border border-sky-300 bg-white/80 px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-slate-900 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-100">
-                    <input
-                      type="checkbox"
-                      checked={snow.enabled}
-                      onChange={(e) => setSnow((prev) => ({ ...prev, enabled: e.target.checked }))}
-                      className="h-4 w-4 accent-sky-500"
-                    />
-                    {snow.enabled ? "On" : "Off"}
-                  </label>
-                </div>
-
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label className="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-800 dark:text-sky-200/80">
-                        Intensity
-                      </label>
-                      <span className="font-mono text-xs font-bold text-sky-600 dark:text-sky-300">
-                        {snow.count}
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min={10}
-                      max={140}
-                      step={5}
-                      value={snow.count}
-                      onChange={(e) => setSnow((prev) => ({ ...prev, count: Number(e.target.value) }))}
-                      className="w-full accent-sky-500"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label className="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-800 dark:text-sky-200/80">
-                        Fall Speed
-                      </label>
-                      <span className="font-mono text-xs font-bold text-sky-600 dark:text-sky-300">
-                        {snow.speed.toFixed(1)}x
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min={0.3}
-                      max={2.5}
-                      step={0.1}
-                      value={snow.speed}
-                      onChange={(e) => setSnow((prev) => ({ ...prev, speed: Number(e.target.value) }))}
-                      className="w-full accent-sky-500"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <label className="flex cursor-pointer items-center gap-3 border border-sky-200 bg-white/70 px-3.5 py-2.5 dark:border-sky-900/60 dark:bg-[#08101e]">
+                    <label className="flex cursor-pointer items-center justify-between pt-1 font-mono text-[10px] font-bold uppercase text-sky-900 dark:text-sky-200">
+                      <span>Selective Snow Caps</span>
                       <input
                         type="checkbox"
                         checked={snow.caps}
-                        onChange={(e) => setSnow((prev) => ({ ...prev, caps: e.target.checked }))}
+                        onChange={(e) =>
+                          setSnow((s) => ({ ...s, caps: e.target.checked }))
+                        }
                         className="h-4 w-4 accent-sky-500"
                       />
-                      <span className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-slate-900 dark:text-white">
-                        <Sparkles className="h-3.5 w-3.5 text-sky-500" />
-                        Selective Snow Caps
-                      </span>
                     </label>
                   </div>
                 </div>
-              </div>
-            </div>
 
-            {/* 2. Cyber Rain Card (Identical Structure & Controls) */}
-            <div className="relative flex flex-col justify-between border-2 border-emerald-500/80 bg-gradient-to-br from-emerald-50 via-white to-cyan-50/70 p-6 shadow-[6px_6px_0_rgba(16,185,129,0.28)] dark:border-[#00FF66]/50 dark:from-[#061811] dark:via-[#081f16] dark:to-[#051318] dark:shadow-[6px_6px_0_rgba(0,255,102,0.18)]">
-              <div
-                aria-hidden="true"
-                className="zolf-cyber-card-bg pointer-events-none absolute inset-0 overflow-hidden opacity-85"
-              />
-              <div className="relative z-10 flex h-full flex-col">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 pb-4 dark:border-emerald-900/60">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:border-[#00FF66]/60 dark:bg-[#00FF66]/10 dark:text-[#00FF66]">
-                      <Terminal className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-black uppercase tracking-tight text-slate-900 dark:text-white">
+                <button
+                  type="button"
+                  onClick={() => { const next = !snow.enabled; setSnow((s) => ({ ...s, enabled: next })); if (next) { setCyber((c) => ({ ...c, enabled: false })); setEmbers((e) => ({ ...e, enabled: false })); } }}
+                  className={`mt-5 w-full border-2 border-sky-500 py-2 font-mono text-[11px] font-bold uppercase transition ${
+                    snow.enabled
+                      ? "bg-sky-500 text-white hover:bg-sky-600"
+                      : "bg-white text-sky-700 hover:bg-sky-100 dark:bg-transparent dark:text-sky-300 dark:hover:bg-sky-950"
+                  }`}
+                >
+                  {snow.enabled ? "Disable" : "Enable"}
+                </button>
+              </div>
+
+              {/* Cyber Rain — Permanent neon green terminal UI */}
+              <div className="flex flex-col justify-between border-2 border-emerald-500 bg-emerald-50/70 p-5 shadow-[5px_5px_0_#00ff66] dark:border-[#00ff66] dark:bg-[#04160b]">
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center border-2 border-emerald-600 bg-emerald-600 text-white dark:border-[#00ff66] dark:bg-[#00ff66] dark:text-[#04160b]">
+                        <Terminal className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-mono text-xs font-bold uppercase text-emerald-950 dark:text-[#9FEF00]">
                           Cyber Rain
-                        </h2>
-                        <span className="border border-emerald-500/60 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-emerald-700 dark:text-[#00FF66]">
-                          {cyber.enabled ? "ACTIVE" : "OFF"}
-                        </span>
+                        </h3>
+                        <p className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
+                          Neon Hex Streaks
+                        </p>
                       </div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-700/80 dark:text-[#00D4FF]/80">
-                        Neon Hex Streaks + Terminal Drop
-                      </p>
                     </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
+                        cyber.enabled
+                          ? "border-emerald-600 bg-emerald-600 text-white dark:border-[#00ff66] dark:bg-[#00ff66] dark:text-[#04160b]"
+                          : "border-emerald-500/60 bg-transparent text-emerald-700 dark:text-[#00ff66]"
+                      }`}
+                    >
+                      {cyber.enabled ? "ON" : "OFF"}
+                    </span>
                   </div>
 
-                  <label className="inline-flex cursor-pointer items-center gap-2 border border-emerald-300 bg-white/80 px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-slate-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-100">
-                    <input
-                      type="checkbox"
-                      checked={cyber.enabled}
-                      onChange={(e) => setCyber((prev) => ({ ...prev, enabled: e.target.checked }))}
-                      className="h-4 w-4 accent-emerald-500"
-                    />
-                    {cyber.enabled ? "On" : "Off"}
-                  </label>
-                </div>
-
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label className="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-800 dark:text-[#00D4FF]">
-                        Intensity
-                      </label>
-                      <span className="font-mono text-xs font-bold text-emerald-600 dark:text-[#00FF66]">
-                        {cyber.count}
-                      </span>
+                  <div className="space-y-3 border-t border-emerald-200 pt-3 dark:border-emerald-900">
+                    <div>
+                      <div className="mb-1 flex justify-between font-mono text-[10px] uppercase text-emerald-800 dark:text-emerald-200">
+                        <span>Intensity</span>
+                        <span className="font-bold">{cyber.count}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={15}
+                        max={100}
+                        value={cyber.count}
+                        onChange={(e) =>
+                          setCyber((c) => ({ ...c, count: Number(e.target.value) }))
+                        }
+                        className="w-full accent-emerald-500"
+                      />
                     </div>
-                    <input
-                      type="range"
-                      min={8}
-                      max={90}
-                      step={4}
-                      value={cyber.count}
-                      onChange={(e) => setCyber((prev) => ({ ...prev, count: Number(e.target.value) }))}
-                      className="w-full accent-emerald-500"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label className="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-800 dark:text-[#00D4FF]">
-                        Fall Speed
-                      </label>
-                      <span className="font-mono text-xs font-bold text-emerald-600 dark:text-[#00FF66]">
-                        {cyber.speed.toFixed(1)}x
-                      </span>
+                    <div>
+                      <div className="mb-1 flex justify-between font-mono text-[10px] uppercase text-emerald-800 dark:text-emerald-200">
+                        <span>Fall Speed</span>
+                        <span className="font-bold">{cyber.speed.toFixed(1)}x</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0.5}
+                        max={2.5}
+                        step={0.1}
+                        value={cyber.speed}
+                        onChange={(e) =>
+                          setCyber((c) => ({ ...c, speed: Number(e.target.value) }))
+                        }
+                        className="w-full accent-emerald-500"
+                      />
                     </div>
-                    <input
-                      type="range"
-                      min={0.4}
-                      max={2.2}
-                      step={0.1}
-                      value={cyber.speed}
-                      onChange={(e) => setCyber((prev) => ({ ...prev, speed: Number(e.target.value) }))}
-                      className="w-full accent-emerald-500"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <div className="border border-emerald-200 bg-white/70 px-3.5 py-2.5 font-mono text-[11px] uppercase text-emerald-700 dark:border-emerald-900/60 dark:bg-[#05110d] dark:text-[#00FF66]/80">
+                    <p className="pt-1 text-[11px] text-emerald-800/80 dark:text-emerald-300/80">
                       Best for CTF write-up drops &amp; late-night labs.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 3. Embers / Launch Card (Identical Structure & Controls) */}
-            <div className="relative flex flex-col justify-between border-2 border-amber-500/80 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 p-6 shadow-[6px_6px_0_rgba(245,158,11,0.28)] dark:border-amber-400/50 dark:from-[#1c100a] dark:via-[#22130c] dark:to-[#180d08] dark:shadow-[6px_6px_0_rgba(251,146,60,0.2)]">
-              <div
-                aria-hidden="true"
-                className="zolf-embers-card-bg pointer-events-none absolute inset-0 overflow-hidden opacity-85"
-              />
-              <div className="relative z-10 flex h-full flex-col">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 pb-4 dark:border-orange-900/60">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-amber-500 bg-amber-500/10 text-amber-600 dark:border-amber-400/60 dark:bg-amber-400/15 dark:text-amber-300">
-                      <Flame className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                          Embers / Launch
-                        </h2>
-                        <span className="border border-amber-500/60 bg-amber-500/10 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-300">
-                          {embers.enabled ? "ACTIVE" : "OFF"}
-                        </span>
-                      </div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-amber-700/80 dark:text-amber-300/75">
-                        Rising Sparks + Heat Trails
-                      </p>
-                    </div>
-                  </div>
-
-                  <label className="inline-flex cursor-pointer items-center gap-2 border border-amber-300 bg-white/80 px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-slate-900 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-100">
-                    <input
-                      type="checkbox"
-                      checked={embers.enabled}
-                      onChange={(e) => setEmbers((prev) => ({ ...prev, enabled: e.target.checked }))}
-                      className="h-4 w-4 accent-amber-500"
-                    />
-                    {embers.enabled ? "On" : "Off"}
-                  </label>
-                </div>
-
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label className="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-800 dark:text-amber-200/80">
-                        Intensity
-                      </label>
-                      <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-300">
-                        {embers.count}
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min={10}
-                      max={100}
-                      step={5}
-                      value={embers.count}
-                      onChange={(e) => setEmbers((prev) => ({ ...prev, count: Number(e.target.value) }))}
-                      className="w-full accent-amber-500"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label className="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-800 dark:text-amber-200/80">
-                        Rise Speed
-                      </label>
-                      <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-300">
-                        {embers.speed.toFixed(1)}x
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min={0.3}
-                      max={2.5}
-                      step={0.1}
-                      value={embers.speed}
-                      onChange={(e) => setEmbers((prev) => ({ ...prev, speed: Number(e.target.value) }))}
-                      className="w-full accent-amber-500"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <div className="border border-amber-200 bg-white/70 px-3.5 py-2.5 font-mono text-[11px] uppercase text-amber-700 dark:border-orange-900/60 dark:bg-[#120a06] dark:text-amber-300/85">
-                      Built for major launches, Eid &amp; milestone announcements.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-                        {/* 4. Meethi Eid (Eid-ul-Fitr / Choti Eid) Card */}
-            <div className="relative flex flex-col justify-between border-2 border-emerald-600/80 bg-gradient-to-br from-emerald-50 via-white to-amber-50/70 p-6 shadow-[6px_6px_0_rgba(5,150,105,0.28)] dark:border-[#D4AF37]/60 dark:from-[#051a13] dark:via-[#072219] dark:to-[#1a1506] dark:shadow-[6px_6px_0_rgba(212,175,55,0.2)]">
-              <div className="relative z-10 flex flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200/80 pb-4 dark:border-[#D4AF37]/30">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-emerald-600 bg-emerald-600/10 font-mono text-lg text-emerald-700 dark:border-[#D4AF37]/70 dark:bg-[#D4AF37]/10 dark:text-[#D4AF37]">
-                      ☽
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                          Meethi Eid (Choti)
-                        </h2>
-                        <span className="border border-emerald-600/60 bg-emerald-600/10 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-emerald-800 dark:border-[#D4AF37]/60 dark:bg-[#D4AF37]/10 dark:text-[#D4AF37]">
-                          {flavorTheme === "eid-fitr" ? "ACTIVE" : "READY"}
-                        </span>
-                      </div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-700/80 dark:text-[#f3d26b]/80">
-                        Eid-ul-Fitr &middot; Emerald + Gold Starlight
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="border border-emerald-200 bg-white/75 px-3.5 py-2.5 font-mono text-[11px] text-emerald-800 dark:border-[#D4AF37]/30 dark:bg-[#04140e] dark:text-[#f3d26b]/90">
-                  Twinkling golden starlight overlay with emerald-gold accents &amp; EID-UL-FITR header tag.
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("eid-fitr")}
-                  className={`w-full border-2 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest transition ${
-                    flavorTheme === "eid-fitr"
-                      ? "border-emerald-700 bg-emerald-700 text-amber-200 dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#062118]"
-                      : "border-emerald-600 bg-white text-emerald-900 hover:bg-emerald-700 hover:text-white dark:border-[#D4AF37]/60 dark:bg-[#062118] dark:text-[#D4AF37] dark:hover:bg-[#D4AF37] dark:hover:text-[#062118]"
-                  }`}
-                >
-                  {flavorTheme === "eid-fitr" ? "Selected — Save to Apply" : "Adopt Meethi Eid"}
-                </button>
-              </div>
-            </div>
-
-            {/* 5. Bakra Eid (Eid-ul-Adha / Bari Eid) Card */}
-            <div className="relative flex flex-col justify-between border-2 border-amber-700/80 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 p-6 shadow-[6px_6px_0_rgba(180,83,9,0.28)] dark:border-amber-500/60 dark:from-[#1a0f05] dark:via-[#221307] dark:to-[#1a0d04] dark:shadow-[6px_6px_0_rgba(245,158,11,0.2)]">
-              <div className="relative z-10 flex flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 pb-4 dark:border-amber-500/30">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-amber-700 bg-amber-700/10 font-mono text-lg text-amber-800 dark:border-amber-400/70 dark:bg-amber-500/10 dark:text-amber-300">
-                      ◆
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                          Bakra Eid (Bari)
-                        </h2>
-                        <span className="border border-amber-700/60 bg-amber-700/10 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/10 dark:text-amber-300">
-                          {flavorTheme === "eid-adha" ? "ACTIVE" : "READY"}
-                        </span>
-                      </div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-amber-800/80 dark:text-amber-300/80">
-                        Eid-ul-Adha &middot; Bronze + Lantern Glow
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="border border-amber-200 bg-white/75 px-3.5 py-2.5 font-mono text-[11px] text-amber-900 dark:border-amber-500/30 dark:bg-[#140b04] dark:text-amber-200/90">
-                  Warm dual fanoos/lantern top glow with antique bronze-amber accents &amp; EID-UL-ADHA header tag.
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setFlavorTheme("eid-adha")}
-                  className={`w-full border-2 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest transition ${
-                    flavorTheme === "eid-adha"
-                      ? "border-amber-700 bg-amber-700 text-white dark:border-amber-400 dark:bg-amber-500 dark:text-[#1a0d04]"
-                      : "border-amber-700 bg-white text-amber-900 hover:bg-amber-700 hover:text-white dark:border-amber-400/60 dark:bg-[#1a0d04] dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-[#1a0d04]"
-                  }`}
-                >
-                  {flavorTheme === "eid-adha" ? "Selected — Save to Apply" : "Adopt Bakra Eid"}
-                </button>
-              </div>
-            </div>
-            {/* 6. Tactical Scanline Card (Identical Structure) */}
-            <div className="relative flex flex-col justify-between border-2 border-slate-400/70 bg-gradient-to-br from-slate-50 via-white to-slate-100 p-6 shadow-[6px_6px_0_rgba(100,116,139,0.22)] dark:border-slate-600 dark:from-[#0f172a] dark:via-[#111827] dark:to-[#0b1120] dark:shadow-[6px_6px_0_rgba(148,163,184,0.12)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-slate-400 bg-slate-200/60 text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                    <Shield className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-base font-black uppercase tracking-tight text-slate-900 dark:text-white">
-                        Tactical Scanline
-                      </h2>
-                      <span className="border border-slate-400/60 bg-slate-200/40 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-slate-600 dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-400">
-                        SOON
-                      </span>
-                    </div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Minimal CRT Grid + HUD Frame
                     </p>
                   </div>
                 </div>
-              </div>
-              <p className="mt-4 text-xs text-slate-600 dark:text-slate-400">
-                Ultra-faint scanline overlay for pure distraction-free reading.
-              </p>
-            </div>
-          </div>
 
-          <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => { const next = !cyber.enabled; setCyber((c) => ({ ...c, enabled: next })); if (next) { setSnow((s) => ({ ...s, enabled: false })); setEmbers((e) => ({ ...e, enabled: false })); } }}
+                  className={`mt-5 w-full border-2 border-emerald-600 py-2 font-mono text-[11px] font-bold uppercase transition dark:border-[#00ff66] ${
+                    cyber.enabled
+                      ? "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-[#00ff66] dark:text-[#04160b] dark:hover:opacity-90"
+                      : "bg-white text-emerald-800 hover:bg-emerald-100 dark:bg-transparent dark:text-[#00ff66] dark:hover:bg-emerald-950"
+                  }`}
+                >
+                  {cyber.enabled ? "Disable" : "Enable"}
+                </button>
+              </div>
+
+              {/* Embers / Launch — Permanent molten orange UI */}
+              <div className="flex flex-col justify-between border-2 border-orange-500 bg-orange-50/70 p-5 shadow-[5px_5px_0_#f97316] dark:border-orange-500 dark:bg-[#1f0e05]">
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center border-2 border-orange-500 bg-orange-500 text-white">
+                        <Flame className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-mono text-xs font-bold uppercase text-orange-950 dark:text-orange-100">
+                          Embers / Launch
+                        </h3>
+                        <p className="font-mono text-[10px] text-orange-700 dark:text-orange-300">
+                          Rising Sparks + Heat
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
+                        embers.enabled
+                          ? "border-orange-500 bg-orange-500 text-white"
+                          : "border-orange-400/60 bg-transparent text-orange-700 dark:text-orange-300"
+                      }`}
+                    >
+                      {embers.enabled ? "ON" : "OFF"}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3 border-t border-orange-200 pt-3 dark:border-orange-900">
+                    <div>
+                      <div className="mb-1 flex justify-between font-mono text-[10px] uppercase text-orange-800 dark:text-orange-200">
+                        <span>Intensity</span>
+                        <span className="font-bold">{embers.count}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={15}
+                        max={100}
+                        value={embers.count}
+                        onChange={(e) =>
+                          setEmbers((s) => ({ ...s, count: Number(e.target.value) }))
+                        }
+                        className="w-full accent-orange-500"
+                      />
+                    </div>
+                    <div>
+                      <div className="mb-1 flex justify-between font-mono text-[10px] uppercase text-orange-800 dark:text-orange-200">
+                        <span>Rise Speed</span>
+                        <span className="font-bold">{embers.speed.toFixed(1)}x</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0.5}
+                        max={2.5}
+                        step={0.1}
+                        value={embers.speed}
+                        onChange={(e) =>
+                          setEmbers((s) => ({ ...s, speed: Number(e.target.value) }))
+                        }
+                        className="w-full accent-orange-500"
+                      />
+                    </div>
+                    <p className="pt-1 text-[11px] text-orange-800/80 dark:text-orange-300/80">
+                      Built for major launches &amp; milestone drops.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => { const next = !embers.enabled; setEmbers((e) => ({ ...e, enabled: next })); if (next) { setSnow((s) => ({ ...s, enabled: false })); setCyber((c) => ({ ...c, enabled: false })); } }}
+                  className={`mt-5 w-full border-2 border-orange-500 py-2 font-mono text-[11px] font-bold uppercase transition ${
+                    embers.enabled
+                      ? "bg-orange-500 text-white hover:bg-orange-600"
+                      : "bg-white text-orange-800 hover:bg-orange-100 dark:bg-transparent dark:text-orange-300 dark:hover:bg-orange-950"
+                  }`}
+                >
+                  {embers.enabled ? "Disable" : "Enable"}
+                </button>
+              </div>
+
+              {/* Meethi Eid — Permanent emerald + gold UI */}
+              <div className="flex flex-col justify-between border-2 border-yellow-500 bg-yellow-50/70 p-5 shadow-[5px_5px_0_#eab308] dark:border-yellow-500/90 dark:bg-[#081c15]">
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center border-2 border-yellow-600 bg-yellow-500 text-[#081c15]">
+                        <Moon className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-mono text-xs font-bold uppercase text-yellow-950 dark:text-yellow-200">
+                          Meethi Eid
+                        </h3>
+                        <p className="font-mono text-[10px] text-emerald-800 dark:text-emerald-300">
+                          Eid-ul-Fitr Starlight
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
+                        eidFitrEnabled
+                          ? "border-yellow-500 bg-yellow-500 text-[#081c15]"
+                          : "border-yellow-500/70 bg-transparent text-yellow-800 dark:text-yellow-300"
+                      }`}
+                    >
+                      {eidFitrEnabled ? "ON" : "OFF"}
+                    </span>
+                  </div>
+                  <p className="border-t border-yellow-300/70 pt-3 text-xs text-emerald-950/80 dark:border-emerald-900 dark:text-emerald-100/80">
+                    Twinkling golden starlight overlay, festive crescent styling, and the EID-UL-FITR header badge.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFlavorTheme(eidFitrEnabled ? "original" : "eid-fitr")
+                  }
+                  className={`mt-5 w-full border-2 border-yellow-500 py-2 font-mono text-[11px] font-bold uppercase transition ${
+                    eidFitrEnabled
+                      ? "bg-yellow-500 text-[#081c15] hover:bg-yellow-400"
+                      : "bg-white text-yellow-900 hover:bg-yellow-100 dark:bg-transparent dark:text-yellow-300 dark:hover:bg-emerald-950"
+                  }`}
+                >
+                  {eidFitrEnabled ? "Disable" : "Enable"}
+                </button>
+              </div>
+
+              {/* Bakra Eid — Permanent bronze + amber UI */}
+              <div className="flex flex-col justify-between border-2 border-amber-600 bg-amber-50/70 p-5 shadow-[5px_5px_0_#d97706] dark:border-amber-500/90 dark:bg-[#1c1208]">
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center border-2 border-amber-700 bg-amber-600 text-white">
+                        <Sun className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-mono text-xs font-bold uppercase text-amber-950 dark:text-amber-200">
+                          Bakra Eid
+                        </h3>
+                        <p className="font-mono text-[10px] text-amber-800 dark:text-amber-300">
+                          Eid-ul-Adha Lanterns
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
+                        eidAdhaEnabled
+                          ? "border-amber-600 bg-amber-600 text-white"
+                          : "border-amber-600/70 bg-transparent text-amber-800 dark:text-amber-300"
+                      }`}
+                    >
+                      {eidAdhaEnabled ? "ON" : "OFF"}
+                    </span>
+                  </div>
+                  <p className="border-t border-amber-300/70 pt-3 text-xs text-amber-950/80 dark:border-amber-900 dark:text-amber-100/80">
+                    Warm dual lantern glow, antique bronze accents, and the EID-UL-ADHA header badge.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFlavorTheme(eidAdhaEnabled ? "original" : "eid-adha")
+                  }
+                  className={`mt-5 w-full border-2 border-amber-600 py-2 font-mono text-[11px] font-bold uppercase transition ${
+                    eidAdhaEnabled
+                      ? "bg-amber-600 text-white hover:bg-amber-500"
+                      : "bg-white text-amber-900 hover:bg-amber-100 dark:bg-transparent dark:text-amber-300 dark:hover:bg-amber-950"
+                  }`}
+                >
+                  {eidAdhaEnabled ? "Disable" : "Enable"}
+                </button>
+              </div>
+
+              {/* Tactical Scanline — Permanent monochrome CRT UI */}
+              <div className="flex flex-col justify-between border-2 border-dashed border-slate-400 bg-slate-100/70 p-5 shadow-[5px_5px_0_#64748b] dark:border-slate-600 dark:bg-[#0b1120]">
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center border-2 border-slate-500 bg-slate-600 text-white">
+                        <Shield className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-mono text-xs font-bold uppercase text-slate-900 dark:text-slate-100">
+                          Tactical Scanline
+                        </h3>
+                        <p className="font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                          Minimal CRT Grid + HUD
+                        </p>
+                      </div>
+                    </div>
+                    <span className="border border-slate-400/70 bg-transparent px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-slate-600 dark:border-slate-500 dark:text-slate-300">
+                      SOON
+                    </span>
+                  </div>
+                  <p className="border-t border-slate-300 pt-3 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                    Ultra-faint scanline overlay for distraction-free reading.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled
+                  className="mt-5 w-full cursor-not-allowed border-2 border-slate-400 bg-transparent py-2 font-mono text-[11px] font-bold uppercase text-slate-500 dark:border-slate-600 dark:text-slate-400"
+                >
+                  Coming Soon
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Inline Save Bar (normal page flow, never sticky) */}
+          <div className="flex flex-col gap-3 border-2 border-[#0f172a] bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-[#111827]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-300">
+              Color:{" "}
+              <span className="font-bold text-[#0f172a] dark:text-white">
+                {activeColor.name}
+              </span>{" "}
+              <span className="mx-1.5 text-slate-400">|</span> Flavors:{" "}
+              <span className="font-bold text-[#0f172a] dark:text-white">
+                {activeEffects.length > 0 ? activeEffects.join(", ") : "None"}
+              </span>
+            </p>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 border-2 border-[#0f172a] bg-[#ff4d00] px-5 py-2.5 font-mono text-xs font-bold uppercase text-white transition hover:bg-[#0f172a] disabled:opacity-50 dark:border-slate-600"
+              className="inline-flex items-center justify-center gap-2 border-2 border-[#0f172a] bg-[#ff4d00] px-5 py-2.5 font-mono text-xs font-bold uppercase text-white transition hover:bg-[#0f172a] disabled:opacity-50 dark:border-slate-600"
             >
               <Save className="h-4 w-4" />
               {saving ? "Saving..." : "Save Flavor Settings"}
@@ -629,8 +680,3 @@ export default function AdminFlavorsPage() {
     </div>
   );
 }
-
-
-
-
-

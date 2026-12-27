@@ -1,4 +1,4 @@
-/* Complete Flavor + Eid Variable Restoration (all 5 --zolf-accent* tokens) */
+/* Complete Flavor + Eid Variable Restoration (single right lantern, top-hero animals, footer kids) */
 
 :root {
   --zolf-accent: #ff4d00;
@@ -96,7 +96,7 @@ html.dark[data-flavor-theme="cad"] {
   --zolf-accent-soft: rgba(96, 165, 250, 0.15);
 }
 
-/* Meethi Eid / Eid-ul-Fitr */
+/* Eid-ul-Fitr */
 html[data-flavor-theme="eid-fitr"] {
   --zolf-accent: #059669;
   --zolf-accent-hover: #047857;
@@ -112,15 +112,7 @@ html.dark[data-flavor-theme="eid-fitr"] {
   --zolf-accent-soft: rgba(212, 175, 55, 0.16);
 }
 
-html[data-flavor-theme="eid-fitr"] main section:first-of-type:not(:has(form)) {
-  position: relative;
-  border-color: rgba(212, 175, 55, 0.55) !important;
-  box-shadow: 0 0 48px -10px rgba(212, 175, 55, 0.28), inset 0 0 36px -18px rgba(16, 185, 129, 0.22);
-}
-
-
-
-/* Bakra Eid / Eid-ul-Adha */
+/* Eid-ul-Adha */
 html[data-flavor-theme="eid-adha"] {
   --zolf-accent: #b45309;
   --zolf-accent-hover: #92400e;
@@ -136,8 +128,230 @@ html.dark[data-flavor-theme="eid-adha"] {
   --zolf-accent-soft: rgba(245, 158, 11, 0.16);
 }
 
-html[data-flavor-theme="eid-adha"] main section:first-of-type:not(:has(form)) {
+/* Single large lantern hanging on the right below the header */
+@keyframes eidLanternSwing {
+  0%, 100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes eidLanternGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.55)) drop-shadow(0 0 42px rgba(245, 158, 11, 0.34));
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(254, 240, 138, 0.85)) drop-shadow(0 0 64px rgba(245, 158, 11, 0.52));
+  }
+}
+
+@keyframes eidAnimalsBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.9deg);
+  }
+}
+
+@keyframes eidKidsBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0.8deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-0.9deg);
+  }
+}
+
+/* Shared base geometry for the single right-side Eid fanoos lantern */
+html[data-flavor-theme^="eid-"] body::after {
+  content: "";
+  position: fixed;
+  top: var(--header-height, 64px);
+  right: 28px;
+  width: 78px;
+  height: 136px;
+  pointer-events: none;
+  z-index: 36;
+  transform-origin: 50% 0%;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: contain;
+}
+
+/* Light mode: ornate Eid fanoos, inner bulb/core turned OFF (no swing, no aura) */
+html:not(.dark)[data-flavor-theme^="eid-"] body::after {
+  opacity: 0.88;
+  animation: none;
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.16));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 156'%3E%3Cline x1='45' y1='0' x2='45' y2='14' stroke='%2392400e' stroke-width='2.4'/%3E%3Cpath d='M49 7 A5 5 0 1 0 49 17 A3.6 3.6 0 1 1 49 7 Z' fill='%23b45309'/%3E%3Cpath d='M32 24 L45 14 L58 24 Z' fill='%2378350f' stroke='%23b45309' stroke-width='1.8'/%3E%3Cpath d='M25 32 L65 32 L74 84 L62 110 L28 110 L16 84 Z' fill='%2378350f' fill-opacity='0.82' stroke='%23b45309' stroke-width='2.2'/%3E%3Cpath d='M45 32 L45 110 M21 58 L69 58 M23 84 L67 84' stroke='%23451a03' stroke-width='1.8' opacity='0.75'/%3E%3Cpolygon points='45,42 57,71 45,100 33,71' fill='none' stroke='%23d97706' stroke-width='1.5' opacity='0.7'/%3E%3Cellipse cx='45' cy='71' rx='10' ry='16' fill='%231e293b' opacity='0.82'/%3E%3Cpath d='M28 110 L62 110 L54 120 L36 120 Z' fill='%2392400e'/%3E%3Cline x1='45' y1='120' x2='45' y2='144' stroke='%2392400e' stroke-width='2.2'/%3E%3Ccircle cx='45' cy='148' r='4.5' fill='%2378350f'/%3E%3C/svg%3E");
+}
+
+/* Dark mode: lit Eid fanoos ON with swing + warm surrounding halo */
+html.dark[data-flavor-theme^="eid-"] body::after {
+  opacity: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 156'%3E%3Cdefs%3E%3CradialGradient id='aura' cx='50%25' cy='48%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23fef9c3' stop-opacity='0.98'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b' stop-opacity='0.76'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='45' cy='72' r='40' fill='url(%23aura)'/%3E%3Cline x1='45' y1='0' x2='45' y2='14' stroke='%23fbbf24' stroke-width='2.4'/%3E%3Cpath d='M49 7 A5 5 0 1 0 49 17 A3.6 3.6 0 1 1 49 7 Z' fill='%23fcd34d'/%3E%3Cpath d='M32 24 L45 14 L58 24 Z' fill='%23d97706' stroke='%23fef08a' stroke-width='1.8'/%3E%3Cpath d='M25 32 L65 32 L74 84 L62 110 L28 110 L16 84 Z' fill='%23f59e0b' fill-opacity='0.92' stroke='%23fef08a' stroke-width='2.3'/%3E%3Cpath d='M45 32 L45 110 M21 58 L69 58 M23 84 L67 84' stroke='%2378350f' stroke-width='1.9' opacity='0.7'/%3E%3Cpolygon points='45,42 57,71 45,100 33,71' fill='none' stroke='%23fef9c3' stroke-width='1.6' opacity='0.8'/%3E%3Cellipse cx='45' cy='71' rx='11' ry='17' fill='%23fef9c3' opacity='0.88'/%3E%3Cpath d='M28 110 L62 110 L54 120 L36 120 Z' fill='%23b45309' stroke='%23fde68a' stroke-width='1.4'/%3E%3Cline x1='45' y1='120' x2='45' y2='144' stroke='%23fbbf24' stroke-width='2.2'/%3E%3Ccircle cx='45' cy='148' r='4.5' fill='%23fcd34d'/%3E%3C/svg%3E");
+  animation: eidLanternSwing 4.6s ease-in-out infinite, eidLanternGlow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dark[data-flavor-theme^="eid-"] body::after {
+    animation: none;
+    filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.65));
+  }
+}
+
+/* Top hero only: Eid Mubarak badge inside + animals image outside top-left corner */
+html[data-flavor-theme="eid-fitr"] .eid-hero-shell,
+html[data-flavor-theme="eid-adha"] .eid-hero-shell {
   position: relative;
-  border-color: rgba(245, 158, 11, 0.55) !important;
-  box-shadow: 0 0 50px -10px rgba(245, 158, 11, 0.3), inset 0 0 36px -18px rgba(180, 83, 9, 0.24);
+}
+
+html:not(.dark)[data-flavor-theme="eid-fitr"] .eid-hero-shell {
+  box-shadow: 0 12px 32px -18px rgba(5, 150, 105, 0.35);
+}
+
+html:not(.dark)[data-flavor-theme="eid-adha"] .eid-hero-shell {
+  box-shadow: 0 12px 32px -18px rgba(180, 83, 9, 0.35);
+}
+
+html[data-flavor-theme="eid-fitr"] .eid-hero-shell::before {
+  content: "EID MUBARAK // EID-UL-FITR";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  padding: 4px 10px;
+  border: 1px solid rgba(212, 175, 55, 0.75);
+  background: rgba(6, 33, 24, 0.88);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #f3d26b;
+  pointer-events: none;
+  z-index: 15;
+}
+
+html[data-flavor-theme="eid-adha"] .eid-hero-shell::before {
+  content: "EID MUBARAK // EID-UL-ADHA";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  padding: 4px 10px;
+  border: 1px solid rgba(245, 158, 11, 0.75);
+  background: rgba(26, 13, 4, 0.9);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #fcd34d;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* Animals image outside top-left corner of hero with subtle motion + hover lift */
+html[data-flavor-theme="eid-adha"] .eid-hero-shell::after {
+  content: "";
+  position: absolute;
+  top: -54px;
+  left: 16px;
+  width: 152px;
+  height: 76px;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0.96;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: contain;
+  background-image: url("/images/eid-animals.png");
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+  animation: eidAnimalsBob 4.2s ease-in-out infinite;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+html[data-flavor-theme="eid-adha"] .eid-hero-shell:hover::after {
+  opacity: 1;
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.05);
+  filter: drop-shadow(0 12px 18px rgba(245, 158, 11, 0.45));
+}
+
+/* Footer only: kids / extra artwork with subtle motion + hover lift */
+html[data-flavor-theme="eid-adha"] footer {
+  position: relative;
+}
+
+html[data-flavor-theme="eid-adha"] footer::after {
+  content: "";
+  position: absolute;
+  top: -56px;
+  right: 32px;
+  width: 156px;
+  height: 78px;
+  pointer-events: none;
+  z-index: 20;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: contain;
+  background-image: url("/images/eid-adha-extra.png");
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+  animation: eidKidsBob 4.8s ease-in-out infinite;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+html[data-flavor-theme="eid-adha"] footer:hover::after {
+  animation-play-state: paused;
+  transform: translateY(-5px) scale(1.04);
+  filter: drop-shadow(0 12px 18px rgba(245, 158, 11, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-flavor-theme="eid-adha"] .eid-hero-shell::after,
+  html[data-flavor-theme="eid-adha"] footer::after {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   Eid Scoped Artwork Backgrounds (SVG patterns + ambient glow)
+   ========================================================= */
+
+/* Meethi Eid (eid-fitr) — Crescent moons, 8-point stars & geometric trellis */
+html[data-flavor-theme="eid-fitr"] body {
+  background-color: #f3faf6;
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.16), transparent 36%),
+    radial-gradient(circle at 86% 12%, rgba(212, 175, 55, 0.18), transparent 34%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23059669' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpolygon points='80,18 96,42 124,42 108,66 124,90 96,90 80,114 64,90 36,90 52,66 36,42 64,42'/%3E%3Ccircle cx='80' cy='66' r='22' stroke-opacity='0.12'/%3E%3C/g%3E%3Cpath d='M28 24 A10 10 0 1 0 38 38 A8 8 0 1 1 28 24 Z' fill='%23b45309' fill-opacity='0.16'/%3E%3Cpolygon points='132,20 134,26 140,26 135,30 137,36 132,32 127,36 129,30 124,26 130,26' fill='%23d4af37' fill-opacity='0.24'/%3E%3Cpolygon points='26,128 28,133 33,133 29,136 30,141 26,138 22,141 23,136 19,133 24,133' fill='%23d4af37' fill-opacity='0.2'/%3E%3Cpath d='M132 122 A9 9 0 1 0 140 134 A7 7 0 1 1 132 122 Z' fill='%23059669' fill-opacity='0.16'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 180px 180px;
+}
+
+html.dark[data-flavor-theme="eid-fitr"] body {
+  background-color: #05140f;
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.2), transparent 40%),
+    radial-gradient(circle at 86% 12%, rgba(234, 179, 8, 0.16), transparent 36%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23eab308' stroke-opacity='0.13' stroke-width='1.1'%3E%3Cpolygon points='80,18 96,42 124,42 108,66 124,90 96,90 80,114 64,90 36,90 52,66 36,42 64,42'/%3E%3Ccircle cx='80' cy='66' r='22' stroke-opacity='0.1'/%3E%3C/g%3E%3Cpath d='M28 24 A10 10 0 1 0 38 38 A8 8 0 1 1 28 24 Z' fill='%23fde047' fill-opacity='0.16'/%3E%3Cpolygon points='132,20 134,26 140,26 135,30 137,36 132,32 127,36 129,30 124,26 130,26' fill='%23fde047' fill-opacity='0.22'/%3E%3Cpolygon points='26,128 28,133 33,133 29,136 30,141 26,138 22,141 23,136 19,133 24,133' fill='%2310b981' fill-opacity='0.2'/%3E%3Cpath d='M132 122 A9 9 0 1 0 140 134 A7 7 0 1 1 132 122 Z' fill='%2310b981' fill-opacity='0.16'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 180px 180px;
+}
+
+/* Bakra Eid (eid-adha) — Islamic arched lattice, hanging fanoos lanterns & stars */
+html[data-flavor-theme="eid-adha"] body {
+  background-color: #fbf6ee;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(217, 119, 6, 0.16), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(180, 83, 9, 0.14), transparent 36%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23b45309' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpath d='M90 12 L106 36 L106 68 L90 80 L74 68 L74 36 Z'/%3E%3Cline x1='90' y1='0' x2='90' y2='12'/%3E%3Ccircle cx='90' cy='86' r='2.5' fill='%23b45309' fill-opacity='0.16'/%3E%3Cpath d='M30 120 Q45 92 60 120 T90 120 T120 120 T150 120' stroke-opacity='0.11'/%3E%3C/g%3E%3Cpath d='M30 34 A9 9 0 1 0 38 46 A7 7 0 1 1 30 34 Z' fill='%23b45309' fill-opacity='0.16'/%3E%3Cpolygon points='148,136 150,141 155,141 151,144 152,149 148,146 144,149 145,144 141,141 146,141' fill='%23d97706' fill-opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 190px 190px;
+}
+
+html.dark[data-flavor-theme="eid-adha"] body {
+  background-color: #120b05;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.2), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(180, 83, 9, 0.18), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpath d='M90 12 L106 36 L106 68 L90 80 L74 68 L74 36 Z'/%3E%3Cline x1='90' y1='0' x2='90' y2='12'/%3E%3Ccircle cx='90' cy='86' r='2.5' fill='%23fbbf24' fill-opacity='0.18'/%3E%3Cpath d='M30 120 Q45 92 60 120 T90 120 T120 120 T150 120' stroke-opacity='0.1'/%3E%3C/g%3E%3Cpath d='M30 34 A9 9 0 1 0 38 46 A7 7 0 1 1 30 34 Z' fill='%23fcd34d' fill-opacity='0.18'/%3E%3Cpolygon points='148,136 150,141 155,141 151,144 152,149 148,146 144,149 145,144 141,141 146,141' fill='%23f59e0b' fill-opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 190px 190px;
 }

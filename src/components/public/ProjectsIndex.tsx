@@ -1,10 +1,11 @@
-﻿"use client";
+"use client";
 
 import { BlueprintVisual } from "@/components/public/BlueprintVisual";
 import { RecordDetailModal, type DetailRecord } from "@/components/public/RecordDetailModal";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IndexToolbar, EmptyState } from "@/components/public/IndexControls";
+import { IndexPagination } from "@/components/public/IndexPagination";
 import {
   Search,
   LayoutGrid,
@@ -54,6 +55,8 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
   const [sortBy, setSortBy] = useState<SortKey>("FEATURED");
   const [sortOpen, setSortOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(6);
   const catRef = useRef<HTMLDivElement>(null);
   const sortRef = useRef<HTMLDivElement>(null);
 
@@ -153,6 +156,16 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
   const activeSortLabel =
     SORT_OPTIONS.find((o) => o.value === sortBy)?.label ?? "Featured First";
 
+  useEffect(() => {
+    setPage(1);
+  }, [query, category, sortBy, pageSize]);
+
+  const pageOffset = (page - 1) * pageSize;
+  const paginatedProjects = useMemo(
+    () => filtered.slice(pageOffset, pageOffset + pageSize),
+    [filtered, pageOffset, pageSize]
+  );
+
   return (
     <div className="space-y-6">
       {/* Standardized 2-Row Blueprint Control Bar */}
@@ -174,6 +187,15 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
         countLabel="RECORDS"
       />
 
+      <div className="flex items-end justify-between border-b-2 border-[#0f172a] pb-2 dark:border-slate-700">
+        <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0f172a] dark:text-white">
+          <span className="mr-2 text-[var(--zolf-accent)]">01 /</span>System Index
+        </span>
+        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          {filtered.length} {filtered.length === 1 ? "RECORD" : "RECORDS"}
+        </span>
+      </div>
+
       {/* Empty State */}
       {filtered.length === 0 ? (
         <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 dark:border-slate-600 bg-white dark:bg-[#111827] p-12 text-center">
@@ -187,7 +209,7 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
         </div>
       ) : view === "GRID" ? (
         <div className="grid gap-5 md:grid-cols-2">
-          {filtered.map((proj, idx) => (
+          {paginatedProjects.map((proj, idx) => (
             <article
               key={proj.id}
               className="group flex flex-col justify-between border-2 border-[#0f172a] dark:border-slate-700 bg-white dark:bg-[#111827] transition hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--zolf-accent)]"
@@ -195,7 +217,7 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
               <div>
                 <div className="flex items-center justify-between border-b-2 border-[#0f172a] dark:border-slate-700 bg-[#0f172a] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
                   <span className="text-[var(--zolf-accent)]">
-                    MOD-{String(idx + 1).padStart(2, "0")} // {proj.category || "BUILD"}
+                    MOD-{String(pageOffset + idx + 1).padStart(2, "0")} // {proj.category || "BUILD"}
                   </span>
                   <span className={`px-2 py-0.5 text-[9px] ${statusBadge(proj.status)}`}>
                     {proj.status || "ACTIVE"}
@@ -299,13 +321,13 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {filtered.map((proj, idx) => (
+                {paginatedProjects.map((proj, idx) => (
                   <tr
                     key={proj.id}
                     className="group h-14 border-l-4 border-l-transparent transition hover:border-l-[var(--zolf-accent)] hover:bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0f172a]"
                   >
                     <td className="whitespace-nowrap px-4 py-3 font-bold text-[var(--zolf-accent)]">
-                      {String(idx + 1).padStart(2, "0")}
+                      {String(pageOffset + idx + 1).padStart(2, "0")}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
                       <div className="flex items-center gap-2">
@@ -396,6 +418,14 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
           const item = filtered[idx];
           if (item) setSelectedId(item.id);
         }}
+      />
+      <IndexPagination
+        currentPage={page}
+        totalItems={filtered.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={setPageSize}
+        itemLabel="RECORDS"
       />
     </div>
   );

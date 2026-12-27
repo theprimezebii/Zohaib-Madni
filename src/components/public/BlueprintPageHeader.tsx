@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useState, type ReactNode } from "react";
@@ -32,7 +32,7 @@ export function BlueprintPageHeader({
   }
 
   return (
-    <motion.header
+    <div className="eid-hero-shell relative"><motion.header
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -86,7 +86,7 @@ export function BlueprintPageHeader({
 
         {rightSlot && <div className="shrink-0">{rightSlot}</div>}
       </div>
-    </motion.header>
+    </motion.header></div>
   );
 }
 

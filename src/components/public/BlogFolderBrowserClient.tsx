@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { IndexPagination } from "@/components/public/IndexPagination";
 import Link from "next/link";
 import {
   FolderOpen,
@@ -54,6 +55,10 @@ export function BlogFolderBrowserClient({
   const [view, setView] = useState<"GRID" | "SPEC">("GRID");
   // "DESC" = highest number first (default original behavior), "ASC" = lowest number first
   const [sortOrder, setSortOrder] = useState<"DESC" | "ASC">("DESC");
+  const [folderPage, setFolderPage] = useState(1);
+  const [folderPageSize, setFolderPageSize] = useState(6);
+  const [postPage, setPostPage] = useState(1);
+  const [postPageSize, setPostPageSize] = useState(6);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -112,6 +117,31 @@ export function BlogFolderBrowserClient({
   }, [posts, category, q, sortOrder]);
 
   const totalCount = filteredFolders.length + filteredPosts.length;
+
+  useEffect(() => {
+    setFolderPage(1);
+    setPostPage(1);
+  }, [category, searchInput, sortOrder]);
+
+  useEffect(() => {
+    setFolderPage(1);
+  }, [folderPageSize]);
+
+  useEffect(() => {
+    setPostPage(1);
+  }, [postPageSize]);
+
+  const folderOffset = (folderPage - 1) * folderPageSize;
+  const paginatedFolders = useMemo(
+    () => filteredFolders.slice(folderOffset, folderOffset + folderPageSize),
+    [filteredFolders, folderOffset, folderPageSize]
+  );
+
+  const postOffset = (postPage - 1) * postPageSize;
+  const paginatedPosts = useMemo(
+    () => filteredPosts.slice(postOffset, postOffset + postPageSize),
+    [filteredPosts, postOffset, postPageSize]
+  );
 
   return (
     <div className="space-y-8">
@@ -186,7 +216,7 @@ export function BlogFolderBrowserClient({
                     : "space-y-3"
                 }
               >
-                {filteredFolders.map((folder) => (
+                {paginatedFolders.map((folder) => (
                   <Link
                     key={folder.slug}
                     href={`/blog/${currentPath}/${folder.slug}`}
@@ -205,6 +235,15 @@ export function BlogFolderBrowserClient({
                   </Link>
                 ))}
               </div>
+            
+              <IndexPagination
+                currentPage={folderPage}
+                totalItems={filteredFolders.length}
+                pageSize={folderPageSize}
+                onPageChange={setFolderPage}
+                onPageSizeChange={setFolderPageSize}
+                itemLabel="SUBCATEGORIES"
+              />
             </section>
           )}
 
@@ -252,7 +291,7 @@ export function BlogFolderBrowserClient({
                     : "space-y-3"
                 }
               >
-                {filteredPosts.map((post) => (
+                {paginatedPosts.map((post) => (
                   <Link
                     key={post.id}
                     href={`/blog/${currentPath}/${post.slug}`}
@@ -306,6 +345,15 @@ export function BlogFolderBrowserClient({
                   </Link>
                 ))}
               </div>
+            
+              <IndexPagination
+                currentPage={postPage}
+                totalItems={filteredPosts.length}
+                pageSize={postPageSize}
+                onPageChange={setPostPage}
+                onPageSizeChange={setPostPageSize}
+                itemLabel="BRIEFINGS"
+              />
             </section>
           )}
         </>

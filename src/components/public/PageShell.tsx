@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { type ReactNode } from "react";
@@ -37,7 +37,7 @@ export function PageHero({
         Back to Overview
       </Link>
 
-      <HeroSpotlight>
+      <div className="eid-hero-shell relative"><HeroSpotlight>
         <div className="space-y-3">
           <div className="inline-flex items-center border border-[var(--zolf-accent)]/40 bg-[var(--zolf-accent)]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--zolf-accent)]">
             {eyebrow}
@@ -51,7 +51,7 @@ export function PageHero({
             {description}
           </p>
         </div>
-      </HeroSpotlight>
+      </HeroSpotlight></div>
     </div>
   );
 }
