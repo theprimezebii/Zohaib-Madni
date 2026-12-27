@@ -5,11 +5,10 @@ export const runtime = "edge";
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const title = (searchParams.get("title") || "Zohaib Madni").slice(0, 72);
-  const tag = (searchParams.get("tag") || "ZOLF // NEXUS").slice(0, 28);
+  const tag = (searchParams.get("tag") || "SECURITY PORTFOLIO").slice(0, 28);
   const square = searchParams.get("square") === "1";
   const width = square ? 1080 : 1200;
   const height = square ? 1080 : 630;
-  const box = square ? 860 : 560;
 
   return new ImageResponse(
     (
@@ -20,8 +19,8 @@ export async function GET(req: Request) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#050911",
-          color: "#f8fafc",
+          background: "#070c14",
+          padding: square ? "48px" : "36px",
           position: "relative",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
@@ -29,55 +28,91 @@ export async function GET(req: Request) {
         <div
           style={{
             position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.16), rgba(5, 9, 17, 0.96) 70%)",
+            right: square ? 34 : 26,
+            bottom: square ? 34 : 26,
+            width: "100%",
+            height: "100%",
+            border: "3px solid #00d4ff",
+            pointerEvents: "none",
           }}
         />
         <div
           style={{
-            width: box,
-            height: box,
+            width: "100%",
+            height: "100%",
+            background: "#0b1220",
+            border: "1px solid #1e293b",
+            padding: square ? "52px" : "44px 52px",
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            textAlign: "center",
-            padding: 32,
-            position: "relative",
+            justifyContent: "space-between",
           }}
         >
-          <div
-            style={{
-              fontSize: square ? 24 : 18,
-              letterSpacing: "0.24em",
-              textTransform: "uppercase",
-              color: "#34d399",
-              marginBottom: 18,
-            }}
-          >
-            {tag}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <div
+                style={{
+                  width: 52,
+                  height: 52,
+                  border: "2px solid #334155",
+                  boxShadow: "4px 4px 0 #00d4ff",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#ffffff",
+                  fontSize: 26,
+                  fontWeight: 800,
+                }}
+              >
+                Z
+              </div>
+              <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "0.14em", color: "#ffffff" }}>
+                ZOLF // NEXUS
+              </div>
+            </div>
+            <div
+              style={{
+                background: "#00d4ff",
+                color: "#050911",
+                fontSize: 14,
+                fontWeight: 800,
+                letterSpacing: "0.16em",
+                padding: "10px 18px",
+              }}
+            >
+              {tag}
+            </div>
           </div>
+
           <div
             style={{
-              fontSize: square ? 78 : 64,
-              fontWeight: 800,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.08,
-              color: "#ffffff",
+              width: square ? 780 : 620,
+              maxWidth: "100%",
+              margin: "0 auto",
+              borderLeft: "5px solid #00d4ff",
+              paddingLeft: 28,
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
             }}
           >
-            {title}
+            <div style={{ fontSize: square ? 76 : 64, fontWeight: 800, color: "#ffffff", lineHeight: 1.06 }}>
+              {title}
+            </div>
           </div>
+
           <div
             style={{
-              marginTop: 26,
-              fontSize: square ? 24 : 18,
-              color: "#64748b",
-              letterSpacing: "0.08em",
+              borderTop: "1px solid #1e293b",
+              paddingTop: 18,
+              display: "flex",
+              justifyContent: "space-between",
+              fontSize: 18,
+              color: "#00d4ff",
             }}
           >
-            zohaibmadni.pages.dev
+            <span>zohaibmadni.pages.dev</span>
+            <span style={{ color: "#64748b" }}>SYS.SPEC</span>
           </div>
         </div>
       </div>
