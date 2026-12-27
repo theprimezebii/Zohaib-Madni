@@ -46,6 +46,12 @@ export interface IProfile {
   unitCards: IUnitCard[];
   socialChannels?: ISocialChannel[];
   navLinks?: INavLink[];
+  snowConfig?: {
+    enabled: boolean;
+    count: number;
+    speed: number;
+    caps: boolean;
+  };
 }
 
 const SocialChannelSchema = new Schema<ISocialChannel>(
@@ -131,9 +137,16 @@ const ProfileSchema = new Schema<IProfile>(
     unitCards: { type: [UnitCardSchema], default: DEFAULT_UNITS },
     socialChannels: { type: [SocialChannelSchema], default: [] },
     navLinks: { type: [NavLinkSchema], default: [] },
+    snowConfig: {
+      enabled: { type: Boolean, default: true },
+      count: { type: Number, default: 55 },
+      speed: { type: Number, default: 1 },
+      caps: { type: Boolean, default: true },
+    },
   },
   { timestamps: true }
 );
 
 export const Profile: Model<IProfile> =
   mongoose.models.Profile || mongoose.model<IProfile>("Profile", ProfileSchema);
+

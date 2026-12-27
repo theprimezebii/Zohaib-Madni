@@ -9,6 +9,7 @@ import { Profile } from "@/lib/models/Profile";
 import { Navbar } from "@/components/shared/Navbar";
 import { Footer } from "@/components/shared/Footer";
 import { SignalCanvas } from "@/components/public/SignalCanvas";
+import { SnowOverlay } from "@/components/public/SnowOverlay";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,7 @@ export default async function PublicLayout({
 }) {
   await connectDB();
   const profile = await Profile.findOne({ key: "primary" })
-    .select("brandTitle navLinks socialChannels")
+    .select("brandTitle navLinks socialChannels snowConfig")
     .lean();
 
   const brandTitle = profile?.brandTitle || undefined;
@@ -48,6 +49,12 @@ export default async function PublicLayout({
         <NavigationProgressBar />
       </Suspense>
       <SignalCanvas />
+      <SnowOverlay
+        enabled={profile?.snowConfig?.enabled ?? true}
+        count={profile?.snowConfig?.count ?? 55}
+        speed={profile?.snowConfig?.speed ?? 1}
+        caps={profile?.snowConfig?.caps ?? true}
+      />
       <Navbar brandTitle={brandTitle} navLinks={navLinks} />
       <BlueprintCursor />
       <VisitorCertificate />
@@ -63,5 +70,7 @@ export default async function PublicLayout({
     </div>
   );
 }
+
+
 
 
