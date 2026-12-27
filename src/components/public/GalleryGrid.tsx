@@ -76,7 +76,7 @@ const categories = useMemo(() => {
       filteredItems.map((i) => ({
         id: i.id,
         title: i.title,
-        subtitle: [i.eventDate, i.location].filter(Boolean).join(" Â· ") || undefined,
+        subtitle: [i.eventDate, i.location].filter(Boolean).join(" · ") || undefined,
         category: (i.eventName || i.category || "GALLERY").toUpperCase(),
         meta: i.subEvent || i.category || undefined,
         summary: i.caption || undefined,

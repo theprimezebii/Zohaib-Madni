@@ -1,6 +1,6 @@
 ﻿export const SITE_CONFIG = {
   name: "ZOLF // NEXUS",
-  title: "ZOLF // NEXUS â€” Zohaib Madni",
+  title: "ZOLF // NEXUS — Zohaib Madni",
   description:
     "Offensive security tooling, SOC workflows, MAPTA agents, and full-stack Next.js systems.",
   url:

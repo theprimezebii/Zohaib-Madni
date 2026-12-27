@@ -42,7 +42,7 @@ type SortKey = "FEATURED" | "TITLE" | "STATUS";
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "FEATURED", label: "Featured First" },
-  { value: "TITLE", label: "Title Aâ€“Z" },
+  { value: "TITLE", label: "Title A–Z" },
   { value: "STATUS", label: "Status" },
 ];
 
@@ -111,7 +111,7 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
       filtered.map((p) => ({
         id: p.id,
         title: p.title,
-        subtitle: p.techStack.join(" Â· ") || undefined,
+        subtitle: p.techStack.join(" · ") || undefined,
         category: (p.category || "SYSTEM").toUpperCase(),
         meta: p.status || undefined,
         summary: p.description || p.summary,
@@ -302,7 +302,7 @@ export function ProjectsIndex({ projects }: { projects: IndexedProject[] }) {
           <div className="flex items-center justify-between border-b border-slate-700 bg-[#0b1120] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
             <span>PROJECT INDEX // {String(filtered.length).padStart(2, "0")} MODULES</span>
             <span className="text-[var(--zolf-accent)]">
-              <span className="md:hidden">SWIPE â†’</span>
+              <span className="md:hidden">SWIPE →</span>
               <span className="hidden md:inline">SORT: {activeSortLabel}</span>
             </span>
           </div>

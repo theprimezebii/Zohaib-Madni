@@ -145,7 +145,7 @@ export function RecordDetailModal({
               <ul className="space-y-1.5 border-t border-slate-200 pt-4 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
                 {item.highlights.map((h, i) => (
                   <li key={i} className="flex gap-2">
-                    <span className="font-mono text-[var(--zolf-accent)]">â†’</span>
+                    <span className="font-mono text-[var(--zolf-accent)]">→</span>
                     <span>{h}</span>
                   </li>
                 ))}

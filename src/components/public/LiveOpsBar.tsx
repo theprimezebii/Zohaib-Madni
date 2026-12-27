@@ -5,8 +5,8 @@ import { Radio, ShieldCheck, Server, GraduationCap } from "lucide-react";
 const ITEMS = [
   { label: "HTB RANK", value: "#345 // 17.3K PTS", Icon: ShieldCheck },
   { label: "THM LABS", value: "ACTIVE DAILY OPS", Icon: Radio },
-  { label: "HOME LAB", value: "VMWARE Â· KALI Â· UBUNTU", Icon: Server },
-  { label: "DEGREE", value: "BSSE Â· PMAS-AAUR (3.51)", Icon: GraduationCap },
+  { label: "HOME LAB", value: "VMWARE · KALI · UBUNTU", Icon: Server },
+  { label: "DEGREE", value: "BSSE · PMAS-AAUR (3.51)", Icon: GraduationCap },
 ];
 
 export function LiveOpsBar() {

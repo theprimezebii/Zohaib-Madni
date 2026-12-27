@@ -51,7 +51,7 @@ export function ProjectShowcase({
       filtered.map((p) => ({
         id: p.id,
         title: p.title,
-        subtitle: p.techStack.join(" Â· "),
+        subtitle: p.techStack.join(" · "),
         category: p.category.toUpperCase(),
         meta: p.status,
         summary: p.description || p.summary,

@@ -1,5 +1,7 @@
 "use client";
 
+import { BlueprintVisual } from "@/components/public/BlueprintVisual";
+
 import { useEffect, useMemo, useState } from "react";
 import { IndexPagination } from "@/components/public/IndexPagination";
 import Link from "next/link";
@@ -291,7 +293,7 @@ export function BlogFolderBrowserClient({
                     : "space-y-3"
                 }
               >
-                {paginatedPosts.map((post) => (
+                {paginatedPosts.map((post, idx) => (
                   <Link
                     key={post.id}
                     href={`/blog/${currentPath}/${post.slug}`}
@@ -301,14 +303,14 @@ export function BlogFolderBrowserClient({
                         : "flex flex-col"
                     }`}
                   >
-                    {view === "GRID" && post.coverImage && (
-                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b-2 border-[#0f172a] bg-slate-100 dark:border-slate-700 dark:bg-[#0b1120]">
-                        <img
-                          src={post.coverImage}
-                          alt={post.title}
-                          loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                        />
-                      </div>
+                    {view === "GRID" && (
+                      <BlueprintVisual
+                        title={post.title}
+                        category={post.category || "WRITEUP"}
+                        imageUrl={post.coverImage || undefined}
+                        kind="blog" index={idx}
+                        heightClass="aspect-[16/9] w-full"
+                      />
                     )}
                     <div className="flex flex-1 flex-col justify-between gap-3 p-5">
                       <div className="space-y-2">

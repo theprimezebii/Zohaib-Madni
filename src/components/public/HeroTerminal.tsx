@@ -42,14 +42,14 @@ function addBudgetTokens(tokens: number): number {
 }
 
 const INITIAL_LINES: Line[] = [
-  { type: "out", text: "ZOLF // NEXUS Console â€” Low-Token Mode (Groq -> Gemini Failover)" },
+  { type: "out", text: "ZOLF // NEXUS Console — Low-Token Mode (Groq -> Gemini Failover)" },
   { type: "out", text: "Type `help` (0 tokens) or ask a short question (capped per device/day)." },
 ];
 
 const BUILTIN_COMMANDS: Record<string, string> = {
   help: "Commands: whoami, projects, about, blog, gallery, contact, clear. Short questions use AI.",
-  whoami: "Zohaib Madni (ZOLF) â€” Security & Full-Stack. See [About](/about).",
-  projects: "Builds at [Projects](/projects) â€” GuardLoop, CyberSaathi, EZO.",
+  whoami: "Zohaib Madni (ZOLF) — Security & Full-Stack. See [About](/about).",
+  projects: "Builds at [Projects](/projects) — GuardLoop, CyberSaathi, EZO.",
   about: "Dossier & certs: [About](/about).",
   blog: "Notes: [Briefings](/blog).",
   gallery: "Shots: [Gallery](/gallery).",

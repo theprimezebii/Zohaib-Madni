@@ -280,7 +280,7 @@ export async function POST(req: Request) {
     ]);
 
     const compactCtx = [
-      `Who: ${profile?.fullName || "Zohaib Malik"} (${profile?.handle || "ZOLF"}) - ${profile?.headline || "Security & Full-Stack"}`,
+      `Who: ${profile?.fullName || "Zohaib Madni"} (${profile?.handle || "ZOLF"}) - ${profile?.headline || "Security & Full-Stack"}`,
       `Loc: ${profile?.location || "Rawalpindi"} | Status: ${profile?.availability || "Open"}`,
       `Top projects: ${projects.map((p) => `${p.title} [${p.category}]`).join(", ") || "GuardLoop, CyberSaathi, EZO"}`,
       `Exp: ${experiences.map((e) => `${e.role} @ ${e.organization}`).join("; ") || "MGC Developments, DevelopersHub"}`,

@@ -396,7 +396,7 @@ export default function AdminGalleryPage() {
         <div className="flex flex-wrap gap-2">
           {activeList.length === 0 ? (
             <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              No saved items yet â€” add one above and it will stay in the dropdown permanently.
+              No saved items yet — add one above and it will stay in the dropdown permanently.
             </p>
           ) : (
             activeList.map((opt) => (
@@ -479,7 +479,7 @@ export default function AdminGalleryPage() {
             onChange={(e) => setForm({ ...form, eventName: e.target.value })}
             className="w-full border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-[#0f172a] outline-none focus:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white"
           >
-            <option value="">â€” No Event Album â€”</option>
+            <option value="">— No Event Album —</option>
             {events.map((ev) => (
               <option key={ev._id} value={ev.name}>
                 {ev.name}
@@ -497,7 +497,7 @@ export default function AdminGalleryPage() {
             onChange={(e) => setForm({ ...form, subEvent: e.target.value })}
             className="w-full border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-[#0f172a] outline-none focus:border-[#ff4d00] dark:border-slate-700 dark:bg-[#0b1120] dark:text-white"
           >
-            <option value="">â€” None â€”</option>
+            <option value="">— None —</option>
             {subEvents.map((sub) => (
               <option key={sub._id} value={sub.name}>
                 {sub.name}
@@ -636,7 +636,7 @@ export default function AdminGalleryPage() {
                 <div className="min-w-0">
                   <p className="truncate font-mono text-[10px] font-bold uppercase text-[#ff4d00]">
                     {item.category}
-                    {item.eventName ? ` Â· ${item.eventName}` : ""}
+                    {item.eventName ? ` · ${item.eventName}` : ""}
                     {item.subEvent ? ` / ${item.subEvent}` : ""}
                   </p>
                   <h2 className="truncate text-sm font-bold text-[#0f172a] dark:text-white">
