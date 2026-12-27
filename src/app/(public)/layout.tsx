@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import { PublicPageTracker } from "@/components/public/PublicPageTracker";
 import { NexusAssistant } from "@/components/public/NexusAssistant";
 import { VisitorCertificate } from "@/components/public/VisitorCertificate";
@@ -52,7 +52,20 @@ export default async function PublicLayout({
         <NavigationProgressBar />
       </Suspense>
       <SignalCanvas />
-      <FlavorThemeSync theme={profile?.flavorTheme ?? "original"} />
+      <FlavorThemeSync
+        theme={profile?.flavorTheme ?? "original"}
+        activeFlavor={
+          profile?.snowConfig?.enabled
+            ? "snow"
+            : profile?.cyberConfig?.enabled
+            ? "cyber"
+            : profile?.embersConfig?.enabled
+            ? "embers"
+            : ["eid-fitr", "eid-adha", "scanline"].includes(profile?.flavorTheme ?? "")
+            ? profile?.flavorTheme
+            : "none"
+        }
+      />
       <EmbersOverlay
         enabled={profile?.embersConfig?.enabled ?? false}
         count={profile?.embersConfig?.count ?? 42}

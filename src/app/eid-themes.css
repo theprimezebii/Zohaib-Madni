@@ -17,14 +17,14 @@ html.dark {
 }
 
 /* Snow */
-html[data-flavor-theme="snow"] {
+html[data-color-theme="snow"] {
   --zolf-accent: #0284c7;
   --zolf-accent-hover: #0369a1;
   --zolf-accent-text: #0369a1;
   --zolf-accent-border: rgba(2, 132, 199, 0.38);
   --zolf-accent-soft: rgba(2, 132, 199, 0.12);
 }
-html.dark[data-flavor-theme="snow"] {
+html.dark[data-color-theme="snow"] {
   --zolf-accent: #38bdf8;
   --zolf-accent-hover: #7dd3fc;
   --zolf-accent-text: #7dd3fc;
@@ -33,14 +33,14 @@ html.dark[data-flavor-theme="snow"] {
 }
 
 /* Cyber */
-html[data-flavor-theme="cyber"] {
+html[data-color-theme="cyber"] {
   --zolf-accent: #0891b2;
   --zolf-accent-hover: #0e7490;
   --zolf-accent-text: #0e7490;
   --zolf-accent-border: rgba(8, 145, 178, 0.40);
   --zolf-accent-soft: rgba(8, 145, 178, 0.12);
 }
-html.dark[data-flavor-theme="cyber"] {
+html.dark[data-color-theme="cyber"] {
   --zolf-accent: #00ff66;
   --zolf-accent-hover: #9fef00;
   --zolf-accent-text: #00ff66;
@@ -49,14 +49,14 @@ html.dark[data-flavor-theme="cyber"] {
 }
 
 /* Embers */
-html[data-flavor-theme="embers"] {
+html[data-color-theme="embers"] {
   --zolf-accent: #ea580c;
   --zolf-accent-hover: #c2410c;
   --zolf-accent-text: #c2410c;
   --zolf-accent-border: rgba(234, 88, 12, 0.40);
   --zolf-accent-soft: rgba(234, 88, 12, 0.12);
 }
-html.dark[data-flavor-theme="embers"] {
+html.dark[data-color-theme="embers"] {
   --zolf-accent: #fb923c;
   --zolf-accent-hover: #fdba74;
   --zolf-accent-text: #fdba74;
@@ -65,14 +65,14 @@ html.dark[data-flavor-theme="embers"] {
 }
 
 /* Emerald */
-html[data-flavor-theme="emerald"] {
+html[data-color-theme="emerald"] {
   --zolf-accent: #059669;
   --zolf-accent-hover: #047857;
   --zolf-accent-text: #047857;
   --zolf-accent-border: rgba(5, 150, 105, 0.38);
   --zolf-accent-soft: rgba(5, 150, 105, 0.12);
 }
-html.dark[data-flavor-theme="emerald"] {
+html.dark[data-color-theme="emerald"] {
   --zolf-accent: #34d399;
   --zolf-accent-hover: #6ee7b7;
   --zolf-accent-text: #6ee7b7;
@@ -81,14 +81,14 @@ html.dark[data-flavor-theme="emerald"] {
 }
 
 /* CAD */
-html[data-flavor-theme="cad"] {
+html[data-color-theme="cad"] {
   --zolf-accent: #2563eb;
   --zolf-accent-hover: #1d4ed8;
   --zolf-accent-text: #1d4ed8;
   --zolf-accent-border: rgba(37, 99, 235, 0.38);
   --zolf-accent-soft: rgba(37, 99, 235, 0.12);
 }
-html.dark[data-flavor-theme="cad"] {
+html.dark[data-color-theme="cad"] {
   --zolf-accent: #60a5fa;
   --zolf-accent-hover: #93c5fd;
   --zolf-accent-text: #93c5fd;
@@ -97,14 +97,14 @@ html.dark[data-flavor-theme="cad"] {
 }
 
 /* Eid-ul-Fitr */
-html[data-flavor-theme="eid-fitr"] {
+html[data-color-theme="eid-fitr"] {
   --zolf-accent: #059669;
   --zolf-accent-hover: #047857;
   --zolf-accent-text: #047857;
   --zolf-accent-border: rgba(5, 150, 105, 0.45);
   --zolf-accent-soft: rgba(5, 150, 105, 0.14);
 }
-html.dark[data-flavor-theme="eid-fitr"] {
+html.dark[data-color-theme="eid-fitr"] {
   --zolf-accent: #d4af37;
   --zolf-accent-hover: #facc15;
   --zolf-accent-text: #f3d26b;
@@ -113,14 +113,14 @@ html.dark[data-flavor-theme="eid-fitr"] {
 }
 
 /* Eid-ul-Adha */
-html[data-flavor-theme="eid-adha"] {
+html[data-color-theme="eid-adha"] {
   --zolf-accent: #b45309;
   --zolf-accent-hover: #92400e;
   --zolf-accent-text: #92400e;
   --zolf-accent-border: rgba(180, 83, 9, 0.45);
   --zolf-accent-soft: rgba(180, 83, 9, 0.14);
 }
-html.dark[data-flavor-theme="eid-adha"] {
+html.dark[data-color-theme="eid-adha"] {
   --zolf-accent: #f59e0b;
   --zolf-accent-hover: #fbbf24;
   --zolf-accent-text: #fcd34d;
@@ -166,7 +166,7 @@ html.dark[data-flavor-theme="eid-adha"] {
 }
 
 /* Shared base geometry for the single right-side Eid fanoos lantern */
-html[data-flavor-theme^="eid-"] body::after {
+html[data-flavor^="eid-"] body::after {
   content: "";
   position: fixed;
   top: var(--header-height, 64px);
@@ -182,7 +182,7 @@ html[data-flavor-theme^="eid-"] body::after {
 }
 
 /* Light mode: ornate Eid fanoos, inner bulb/core turned OFF (no swing, no aura) */
-html:not(.dark)[data-flavor-theme^="eid-"] body::after {
+html:not(.dark)[data-flavor^="eid-"] body::after {
   opacity: 0.88;
   animation: none;
   filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.16));
@@ -190,34 +190,34 @@ html:not(.dark)[data-flavor-theme^="eid-"] body::after {
 }
 
 /* Dark mode: lit Eid fanoos ON with swing + warm surrounding halo */
-html.dark[data-flavor-theme^="eid-"] body::after {
+html.dark[data-flavor^="eid-"] body::after {
   opacity: 1;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 156'%3E%3Cdefs%3E%3CradialGradient id='aura' cx='50%25' cy='48%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23fef9c3' stop-opacity='0.98'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b' stop-opacity='0.76'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='45' cy='72' r='40' fill='url(%23aura)'/%3E%3Cline x1='45' y1='0' x2='45' y2='14' stroke='%23fbbf24' stroke-width='2.4'/%3E%3Cpath d='M49 7 A5 5 0 1 0 49 17 A3.6 3.6 0 1 1 49 7 Z' fill='%23fcd34d'/%3E%3Cpath d='M32 24 L45 14 L58 24 Z' fill='%23d97706' stroke='%23fef08a' stroke-width='1.8'/%3E%3Cpath d='M25 32 L65 32 L74 84 L62 110 L28 110 L16 84 Z' fill='%23f59e0b' fill-opacity='0.92' stroke='%23fef08a' stroke-width='2.3'/%3E%3Cpath d='M45 32 L45 110 M21 58 L69 58 M23 84 L67 84' stroke='%2378350f' stroke-width='1.9' opacity='0.7'/%3E%3Cpolygon points='45,42 57,71 45,100 33,71' fill='none' stroke='%23fef9c3' stroke-width='1.6' opacity='0.8'/%3E%3Cellipse cx='45' cy='71' rx='11' ry='17' fill='%23fef9c3' opacity='0.88'/%3E%3Cpath d='M28 110 L62 110 L54 120 L36 120 Z' fill='%23b45309' stroke='%23fde68a' stroke-width='1.4'/%3E%3Cline x1='45' y1='120' x2='45' y2='144' stroke='%23fbbf24' stroke-width='2.2'/%3E%3Ccircle cx='45' cy='148' r='4.5' fill='%23fcd34d'/%3E%3C/svg%3E");
   animation: eidLanternSwing 4.6s ease-in-out infinite, eidLanternGlow 3.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.dark[data-flavor-theme^="eid-"] body::after {
+  html.dark[data-flavor^="eid-"] body::after {
     animation: none;
     filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.65));
   }
 }
 
 /* Top hero only: Eid Mubarak badge inside + animals image outside top-left corner */
-html[data-flavor-theme="eid-fitr"] .eid-hero-shell,
-html[data-flavor-theme="eid-adha"] .eid-hero-shell {
+html[data-flavor="eid-fitr"] .eid-hero-shell,
+html[data-flavor="eid-adha"] .eid-hero-shell {
   position: relative;
 }
 
-html:not(.dark)[data-flavor-theme="eid-fitr"] .eid-hero-shell {
+html:not(.dark)[data-flavor="eid-fitr"] .eid-hero-shell {
   box-shadow: 0 12px 32px -18px rgba(5, 150, 105, 0.35);
 }
 
-html:not(.dark)[data-flavor-theme="eid-adha"] .eid-hero-shell {
+html:not(.dark)[data-flavor="eid-adha"] .eid-hero-shell {
   box-shadow: 0 12px 32px -18px rgba(180, 83, 9, 0.35);
 }
 
-html[data-flavor-theme="eid-fitr"] .eid-hero-shell::before {
+html[data-flavor="eid-fitr"] .eid-hero-shell::before {
   content: "EID MUBARAK // EID-UL-FITR";
   position: absolute;
   top: 14px;
@@ -234,7 +234,7 @@ html[data-flavor-theme="eid-fitr"] .eid-hero-shell::before {
   z-index: 15;
 }
 
-html[data-flavor-theme="eid-adha"] .eid-hero-shell::before {
+html[data-flavor="eid-adha"] .eid-hero-shell::before {
   content: "EID MUBARAK // EID-UL-ADHA";
   position: absolute;
   top: 14px;
@@ -252,7 +252,7 @@ html[data-flavor-theme="eid-adha"] .eid-hero-shell::before {
 }
 
 /* Animals image outside top-left corner of hero with subtle motion + hover lift */
-html[data-flavor-theme="eid-adha"] .eid-hero-shell::after {
+html[data-flavor="eid-adha"] .eid-hero-shell::after {
   content: "";
   position: absolute;
   top: -54px;
@@ -271,7 +271,7 @@ html[data-flavor-theme="eid-adha"] .eid-hero-shell::after {
   transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
-html[data-flavor-theme="eid-adha"] .eid-hero-shell:hover::after {
+html[data-flavor="eid-adha"] .eid-hero-shell:hover::after {
   opacity: 1;
   animation-play-state: paused;
   transform: translateY(-6px) scale(1.05);
@@ -279,11 +279,11 @@ html[data-flavor-theme="eid-adha"] .eid-hero-shell:hover::after {
 }
 
 /* Footer only: kids / extra artwork with subtle motion + hover lift */
-html[data-flavor-theme="eid-adha"] footer {
+html[data-flavor="eid-adha"] footer {
   position: relative;
 }
 
-html[data-flavor-theme="eid-adha"] footer::after {
+html[data-flavor="eid-adha"] footer::after {
   content: "";
   position: absolute;
   top: -56px;
@@ -301,15 +301,15 @@ html[data-flavor-theme="eid-adha"] footer::after {
   transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
-html[data-flavor-theme="eid-adha"] footer:hover::after {
+html[data-flavor="eid-adha"] footer:hover::after {
   animation-play-state: paused;
   transform: translateY(-5px) scale(1.04);
   filter: drop-shadow(0 12px 18px rgba(245, 158, 11, 0.45));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-flavor-theme="eid-adha"] .eid-hero-shell::after,
-  html[data-flavor-theme="eid-adha"] footer::after {
+  html[data-flavor="eid-adha"] .eid-hero-shell::after,
+  html[data-flavor="eid-adha"] footer::after {
     animation: none;
   }
 }
@@ -319,7 +319,7 @@ html[data-flavor-theme="eid-adha"] footer:hover::after {
    ========================================================= */
 
 /* Meethi Eid (eid-fitr) — Crescent moons, 8-point stars & geometric trellis */
-html[data-flavor-theme="eid-fitr"] body {
+html[data-flavor="eid-fitr"] body {
   background-color: #f3faf6;
   background-image:
     radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.16), transparent 36%),
@@ -328,7 +328,7 @@ html[data-flavor-theme="eid-fitr"] body {
   background-size: 100% 100%, 100% 100%, 180px 180px;
 }
 
-html.dark[data-flavor-theme="eid-fitr"] body {
+html.dark[data-flavor="eid-fitr"] body {
   background-color: #05140f;
   background-image:
     radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.2), transparent 40%),
@@ -338,7 +338,7 @@ html.dark[data-flavor-theme="eid-fitr"] body {
 }
 
 /* Bakra Eid (eid-adha) — Islamic arched lattice, hanging fanoos lanterns & stars */
-html[data-flavor-theme="eid-adha"] body {
+html[data-flavor="eid-adha"] body {
   background-color: #fbf6ee;
   background-image:
     radial-gradient(circle at 12% 10%, rgba(217, 119, 6, 0.16), transparent 38%),
@@ -347,11 +347,151 @@ html[data-flavor-theme="eid-adha"] body {
   background-size: 100% 100%, 100% 100%, 190px 190px;
 }
 
-html.dark[data-flavor-theme="eid-adha"] body {
+html.dark[data-flavor="eid-adha"] body {
   background-color: #120b05;
   background-image:
     radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.2), transparent 40%),
     radial-gradient(circle at 88% 12%, rgba(180, 83, 9, 0.18), transparent 38%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpath d='M90 12 L106 36 L106 68 L90 80 L74 68 L74 36 Z'/%3E%3Cline x1='90' y1='0' x2='90' y2='12'/%3E%3Ccircle cx='90' cy='86' r='2.5' fill='%23fbbf24' fill-opacity='0.18'/%3E%3Cpath d='M30 120 Q45 92 60 120 T90 120 T120 120 T150 120' stroke-opacity='0.1'/%3E%3C/g%3E%3Cpath d='M30 34 A9 9 0 1 0 38 46 A7 7 0 1 1 30 34 Z' fill='%23fcd34d' fill-opacity='0.18'/%3E%3Cpolygon points='148,136 150,141 155,141 151,144 152,149 148,146 144,149 145,144 141,141 146,141' fill='%23f59e0b' fill-opacity='0.22'/%3E%3C/svg%3E");
   background-size: 100% 100%, 100% 100%, 190px 190px;
+}
+
+/* =========================================================
+   Extended Scoped Theme Artwork Backgrounds
+   (Each theme stays strictly isolated to its data-flavor-theme)
+   ========================================================= */
+
+/* Frost Cyan (snow) — subtle crystalline snowflakes & frost grid */
+html[data-flavor="snow"] body {
+  background-color: #f4f9fc;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 14%, rgba(14, 165, 233, 0.12), transparent 36%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg stroke='%230284c7' stroke-opacity='0.14' stroke-width='1.1' fill='none'%3E%3Cpath d='M40 20v32M24 36h32M29 25l22 22M51 25L29 47'/%3E%3Cpath d='M120 96v24M108 108h24M112 100l16 16M128 100l-16 16'/%3E%3Ccircle cx='120' cy='34' r='2' fill='%230284c7' fill-opacity='0.18'/%3E%3Ccircle cx='36' cy='116' r='1.8' fill='%2338bdf8' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 170px 170px;
+}
+
+html.dark[data-flavor="snow"] body {
+  background-color: #06131f;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.18), transparent 40%),
+    radial-gradient(circle at 85% 14%, rgba(14, 165, 233, 0.14), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg stroke='%2338bdf8' stroke-opacity='0.14' stroke-width='1.1' fill='none'%3E%3Cpath d='M40 20v32M24 36h32M29 25l22 22M51 25L29 47'/%3E%3Cpath d='M120 96v24M108 108h24M112 100l16 16M128 100l-16 16'/%3E%3Ccircle cx='120' cy='34' r='2' fill='%237dd3fc' fill-opacity='0.2'/%3E%3Ccircle cx='36' cy='116' r='1.8' fill='%2338bdf8' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 170px 170px;
+}
+
+/* Neon Green (cyber) — circuit traces & terminal crosshairs */
+html[data-flavor="cyber"] body {
+  background-color: #f3fbf6;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 36%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg stroke='%23059669' stroke-opacity='0.14' stroke-width='1' fill='none'%3E%3Cpath d='M0 30h34l12 12h40'/%3E%3Cpath d='M140 100H98l-10-10H54'/%3E%3Ccircle cx='86' cy='42' r='2.5' fill='%23059669' fill-opacity='0.16'/%3E%3Ccircle cx='54' cy='90' r='2.5' fill='%23059669' fill-opacity='0.16'/%3E%3Cpath d='M20 96v12M14 102h12'/%3E%3Cpath d='M116 24v12M110 30h12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 150px 150px;
+}
+
+html.dark[data-flavor="cyber"] body {
+  background-color: #030f08;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(0, 255, 102, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(0, 212, 255, 0.08), transparent 34%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg stroke='%2300ff66' stroke-opacity='0.13' stroke-width='1' fill='none'%3E%3Cpath d='M0 30h34l12 12h40'/%3E%3Cpath d='M140 100H98l-10-10H54'/%3E%3Ccircle cx='86' cy='42' r='2.5' fill='%2300ff66' fill-opacity='0.18'/%3E%3Ccircle cx='54' cy='90' r='2.5' fill='%2300ff66' fill-opacity='0.18'/%3E%3Cpath d='M20 96v12M14 102h12'/%3E%3Cpath d='M116 24v12M110 30h12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 150px 150px;
+}
+
+/* Molten Amber (embers) — rising geometric sparks & diagonal ember lines */
+html[data-flavor="embers"] body {
+  background-color: #fdf6f0;
+  background-image:
+    radial-gradient(circle at 16% 12%, rgba(249, 115, 22, 0.15), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23ea580c' fill-opacity='0.15'%3E%3Cpolygon points='30,22 34,30 30,38 26,30'/%3E%3Cpolygon points='108,82 111,88 108,94 105,88'/%3E%3Ccircle cx='82' cy='28' r='2'/%3E%3Ccircle cx='48' cy='106' r='2.4'/%3E%3Ccircle cx='120' cy='26' r='1.5'/%3E%3C/g%3E%3Cpath d='M24 126 L44 96 M96 118 L112 94' stroke='%23ea580c' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 150px 150px;
+}
+
+html.dark[data-flavor="embers"] body {
+  background-color: #160a04;
+  background-image:
+    radial-gradient(circle at 16% 12%, rgba(249, 115, 22, 0.18), transparent 40%),
+    radial-gradient(circle at 86% 14%, rgba(234, 88, 12, 0.14), transparent 36%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23f97316' fill-opacity='0.16'%3E%3Cpolygon points='30,22 34,30 30,38 26,30'/%3E%3Cpolygon points='108,82 111,88 108,94 105,88'/%3E%3Ccircle cx='82' cy='28' r='2'/%3E%3Ccircle cx='48' cy='106' r='2.4'/%3E%3Ccircle cx='120' cy='26' r='1.5'/%3E%3C/g%3E%3Cpath d='M24 126 L44 96 M96 118 L112 94' stroke='%23fb923c' stroke-opacity='0.13' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 150px 150px;
+}
+
+/* Emerald Green (emerald) — refined hexagonal tech mesh */
+html[data-flavor="emerald"] body {
+  background-color: #f2fbf7;
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.14), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Cpath d='M24 2 L72 2 L94 42 L72 82 L24 82 L2 42 Z' fill='none' stroke='%23059669' stroke-opacity='0.11' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 110px 96px;
+}
+
+html.dark[data-flavor="emerald"] body {
+  background-color: #051610;
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.18), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Cpath d='M24 2 L72 2 L94 42 L72 82 L24 82 L2 42 Z' fill='none' stroke='%2310b981' stroke-opacity='0.13' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 110px 96px;
+}
+
+/* Blueprint Blue (cad) — precision architectural CAD grid + crosshairs */
+html[data-flavor="cad"] body {
+  background-color: #f2f7fd;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(59, 130, 246, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+html.dark[data-flavor="cad"] body {
+  background-color: #061224;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.09) 1px, transparent 1px),
+    linear-gradient(to right, rgba(96, 165, 250, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+/* =========================================================
+   Tactical Scanline Scoped Visuals (HUD + CRT Grid)
+   ========================================================= */
+html[data-flavor="scanline"] body {
+  background-color: #f1f5f9;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(15, 23, 42, 0.04) 0px,
+      rgba(15, 23, 42, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+  background-size: 100% 4px, 32px 32px, 32px 32px;
+}
+
+html.dark[data-flavor="scanline"] body {
+  background-color: #05080f;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 212, 255, 0.05) 0px,
+      rgba(0, 212, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(to right, rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+  background-size: 100% 4px, 32px 32px, 32px 32px;
+}
+
+html[data-flavor="scanline"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  box-shadow: inset 0 0 110px rgba(0, 212, 255, 0.12);
 }

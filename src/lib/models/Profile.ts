@@ -62,7 +62,7 @@ export interface IProfile {
     count: number;
     speed: number;
   };
-  flavorTheme?: "original" | "snow" | "cyber" | "embers" | "emerald" | "cad" | "eid-fitr" | "eid-adha";
+  flavorTheme?: "original" | "snow" | "cyber" | "embers" | "emerald" | "cad" | "eid-fitr" | "eid-adha" | "scanline";
 }
 
 const SocialChannelSchema = new Schema<ISocialChannel>(
@@ -164,7 +164,7 @@ const ProfileSchema = new Schema<IProfile>(
       count: { type: Number, default: 42 },
       speed: { type: Number, default: 1 },
     },
-    flavorTheme: { type: String, enum: ["original", "snow", "cyber", "embers", "emerald", "cad", "eid-fitr", "eid-adha"], default: "original" },
+    flavorTheme: { type: String, enum: ["original", "snow", "cyber", "embers", "emerald", "cad", "eid-fitr", "eid-adha", "scanline"], default: "original" },
   },
   { timestamps: true }
 );
